@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { applyInjectionUse, costInCop, entryStockAmount, normalizeName, remainingAfterEdit, uid, unitLabel, unitsMatch, upsertCatalog, upsertPurchaseForEntry, usesPackageSize } from '../lib/calc'
 import { loadPharmacy, savePharmacy } from '../lib/storage'
 import type { CostCurrency, DismissedAlert, FarmStage, Injection, InjectionLine, InjectionUseAllocation, MedicationEntry, PharmacyState, StockUnit } from '../lib/types'
@@ -42,6 +42,12 @@ type PharmacyContextValue = {
   ) => string | null
   deleteUse: (id: string) => void
   dismissRestockAlerts: (items: DismissedAlert[]) => void
+  recordSettingsMedications: (
+    date: string,
+    lines: Array<NewEntryInput & { linkedId?: string }>,
+    previousLinkedIds?: string[],
+  ) => { linkedIds: string[] } | string
+  clearSettingsMedications: (linkedIds: string[]) => void
 }
 
 function parseAllocations(
@@ -117,6 +123,8 @@ function validLines(lines: InjectionLine[]): InjectionLine[] | string {
 
 export function PharmacyProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<PharmacyState>(loadPharmacy)
+  const stateRef = useRef(state)
+  stateRef.current = state
 
   useEffect(() => {
     savePharmacy(state)
@@ -229,6 +237,92 @@ export function PharmacyProvider({ children }: { children: ReactNode }) {
           item.entryId && removed.has(item.entryId) ? { ...item, entryId: undefined } : item,
         ),
       }
+    })
+  }, [])
+
+  const recordSettingsMedications = useCallback(
+    (
+      date: string,
+      lines: Array<NewEntryInput & { linkedId?: string }>,
+      previousLinkedIds: string[] = [],
+    ): { linkedIds: string[] } | string => {
+      const parsed: Array<Exclude<ReturnType<typeof parseEntry>, string> & { id: string }> = []
+      for (const line of lines) {
+        const result = parseEntry({ ...line, date })
+        if (typeof result === 'string') return result
+        const current = line.linkedId
+          ? stateRef.current.entries.find((item) => item.id === line.linkedId)
+          : undefined
+        parsed.push({ ...result, id: current?.id ?? uid() })
+      }
+      const keep = new Set(parsed.map((item) => item.id))
+      const drop = previousLinkedIds.filter((id) => !keep.has(id))
+      setState((s) => {
+        let entries = s.entries.filter((item) => !drop.includes(item.id))
+        let catalog = s.catalog ?? []
+        let purchases = s.purchases ?? []
+        let lastUsdRate = s.lastUsdRate
+        for (const row of parsed) {
+          const current = entries.find((item) => item.id === row.id)
+          const remaining = current
+            ? Number(
+                remainingAfterEdit(current, {
+                  quantity: row.quantity,
+                  size: row.size,
+                  unit: row.unit,
+                }).toFixed(6),
+              )
+            : row.total
+          const entry: MedicationEntry = {
+            id: row.id,
+            name: row.name,
+            date: row.date,
+            quantity: row.quantity,
+            size: row.size,
+            unit: row.unit,
+            cost: row.cost,
+            remaining,
+            costCurrency: row.costCurrency,
+            usdAmount: row.usdAmount,
+            usdRate: row.usdRate,
+          }
+          entries = current
+            ? entries.map((item) => (item.id === row.id ? entry : item))
+            : [entry, ...entries]
+          catalog = upsertCatalog(catalog, {
+            name: row.name,
+            unit: row.unit,
+            size: row.size,
+            lastQuantity: row.quantity,
+            lastCost: row.cost,
+          })
+          purchases = upsertPurchaseForEntry(purchases, entry)
+          if (row.costCurrency === 'USD') lastUsdRate = row.usdRate
+        }
+        purchases = purchases.map((item) =>
+          item.entryId && drop.includes(item.entryId) ? { ...item, entryId: undefined } : item,
+        )
+        const next = { ...s, entries, catalog, purchases, lastUsdRate }
+        savePharmacy(next)
+        return next
+      })
+      return { linkedIds: parsed.map((item) => item.id) }
+    },
+    [],
+  )
+
+  const clearSettingsMedications = useCallback((linkedIds: string[]) => {
+    if (linkedIds.length === 0) return
+    setState((s) => {
+      const next = {
+        ...s,
+        entries: s.entries.filter((item) => !linkedIds.includes(item.id)),
+        purchases: (s.purchases ?? []).map((item) =>
+          item.entryId && linkedIds.includes(item.entryId) ? { ...item, entryId: undefined } : item,
+        ),
+      }
+      savePharmacy(next)
+      return next
     })
   }, [])
 
@@ -440,6 +534,8 @@ export function PharmacyProvider({ children }: { children: ReactNode }) {
       updateUse,
       deleteUse,
       dismissRestockAlerts,
+      recordSettingsMedications,
+      clearSettingsMedications,
     }),
     [
       state,
@@ -456,6 +552,8 @@ export function PharmacyProvider({ children }: { children: ReactNode }) {
       updateUse,
       deleteUse,
       dismissRestockAlerts,
+      recordSettingsMedications,
+      clearSettingsMedications,
     ],
   )
 

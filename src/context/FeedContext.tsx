@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { uid, usdToPesos, feedAvailableKg, feedKgFromSacks, formatKg, latestFeedPrice, normalizeFeedStorage, normalizeSackWeightKg } from '../lib/calc'
 import { loadFeed, saveFeed } from '../lib/storage'
 import type { FarmStage, FeedCurrency, FeedProduct, FeedPurchase, FeedState, FeedStorage, FeedUse, FeedUseAllocation } from '../lib/types'
@@ -45,6 +45,13 @@ type FeedContextValue = {
   addUse: (input: FeedUseInput) => string | null
   updateUse: (id: string, input: FeedUseInput) => string | null
   deleteUse: (id: string) => void
+  recordSettingsFeeds: (
+    date: string,
+    invoiceNumber: string,
+    lines: Array<FeedMoneyInput & { linkedId?: string; name: string; quantityKg: number; storage: FeedStorage }>,
+    previousLinkedIds?: string[],
+  ) => { linkedIds: string[] } | string
+  clearSettingsFeeds: (linkedIds: string[]) => void
 }
 
 const FeedContext = createContext<FeedContextValue | null>(null)
@@ -167,6 +174,8 @@ function rememberRate(state: FeedState, money: { priceCurrency: FeedCurrency; us
 
 export function FeedProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<FeedState>(loadFeed)
+  const stateRef = useRef(state)
+  stateRef.current = state
 
   useEffect(() => {
     saveFeed(state)
@@ -264,6 +273,109 @@ export function FeedProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, uses: (s.uses ?? []).filter((item) => item.id !== id) }))
   }, [])
 
+  const recordSettingsFeeds = useCallback(
+    (
+      date: string,
+      invoiceNumber: string,
+      lines: Array<FeedMoneyInput & { linkedId?: string; name: string; quantityKg: number; storage: FeedStorage }>,
+      previousLinkedIds: string[] = [],
+    ): { linkedIds: string[] } | string => {
+      if (!date) return 'Indica la fecha de la compra.'
+      const invoice = invoiceNumber.trim()
+      if (!invoice) return 'Indica el número de factura.'
+      const prepared: Array<{
+        id: string
+        name: string
+        quantityKg: number
+        storage: FeedStorage
+        money: Exclude<ReturnType<typeof parseMoney>, string>
+      }> = []
+      for (const line of lines) {
+        const name = line.name.trim()
+        if (!name) return 'Indica el nombre del alimento.'
+        if (!(line.quantityKg > 0)) return 'La cantidad de alimento debe ser mayor a 0.'
+        const money = parseMoney(line)
+        if (typeof money === 'string') return money
+        const current = line.linkedId
+          ? stateRef.current.purchases.find((item) => item.id === line.linkedId)
+          : undefined
+        prepared.push({
+          id: current?.id ?? uid(),
+          name,
+          quantityKg: line.quantityKg,
+          storage: normalizeFeedStorage(line.storage),
+          money,
+        })
+      }
+      const keep = new Set(prepared.map((item) => item.id))
+      const drop = previousLinkedIds.filter((id) => !keep.has(id))
+      setState((s) => {
+        let products = [...s.products]
+        let purchases = s.purchases.filter((item) => !drop.includes(item.id))
+        let lastUsdRate = s.lastUsdRate
+        for (const row of prepared) {
+          const existing = products.find(
+            (item) => item.name.trim().toLowerCase() === row.name.toLowerCase(),
+          )
+          const product: FeedProduct = existing
+            ? {
+                ...existing,
+                pricePerKg: row.money.pricePerKg,
+                priceCurrency: row.money.priceCurrency,
+                usdAmount: row.money.usdAmount,
+                usdRate: row.money.usdRate,
+              }
+            : {
+                id: uid(),
+                name: row.name,
+                pricePerKg: row.money.pricePerKg,
+                priceCurrency: row.money.priceCurrency,
+                usdAmount: row.money.usdAmount,
+                usdRate: row.money.usdRate,
+              }
+          products = existing
+            ? products.map((item) => (item.id === product.id ? product : item))
+            : [product, ...products]
+          const purchase: FeedPurchase = {
+            id: row.id,
+            feedId: product.id,
+            feedName: product.name,
+            date,
+            invoiceNumber: invoice,
+            quantityKg: row.quantityKg,
+            storage: row.storage,
+            pricePerKg: row.money.pricePerKg,
+            priceCurrency: row.money.priceCurrency,
+            usdAmount: row.money.usdAmount,
+            usdRate: row.money.usdRate,
+          }
+          purchases = purchases.some((item) => item.id === row.id)
+            ? purchases.map((item) => (item.id === row.id ? purchase : item))
+            : [purchase, ...purchases]
+          lastUsdRate = rememberRate({ ...s, lastUsdRate }, row.money)
+        }
+        const next = { ...s, products, purchases, lastUsdRate, feedUnit: 'kg' as const }
+        saveFeed(next)
+        return next
+      })
+      return { linkedIds: prepared.map((item) => item.id) }
+    },
+    [],
+  )
+
+  const clearSettingsFeeds = useCallback((linkedIds: string[]) => {
+    if (linkedIds.length === 0) return
+    setState((s) => {
+      const next = {
+        ...s,
+        purchases: s.purchases.filter((item) => !linkedIds.includes(item.id)),
+        feedUnit: 'kg' as const,
+      }
+      saveFeed(next)
+      return next
+    })
+  }, [])
+
   return (
     <FeedContext.Provider
       value={{
@@ -277,6 +389,8 @@ export function FeedProvider({ children }: { children: ReactNode }) {
         addUse,
         updateUse,
         deleteUse,
+        recordSettingsFeeds,
+        clearSettingsFeeds,
       }}
     >
       {children}

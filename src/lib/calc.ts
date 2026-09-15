@@ -19,6 +19,8 @@ import type {
   MedicationProfile,
   MedicationPurchase,
   PharmacyState,
+  SaleAnimalType,
+  SalePriceMode,
   StockUnit,
 } from './types'
 
@@ -52,12 +54,190 @@ export function usdToPesos(usdAmount: number, usdRate: number): number {
   return Number(((usdAmount || 0) * (usdRate || 0)).toFixed(2))
 }
 
+export const SETTINGS_PURCHASE_KINDS: Array<{ value: 'alimento' | 'farmacia'; label: string }> = [
+  { value: 'alimento', label: 'Alimento' },
+  { value: 'farmacia', label: 'Farmacia' },
+]
+
+export function settingsPurchaseKindLabel(kind: 'alimento' | 'farmacia'): string {
+  return kind === 'farmacia' ? 'Farmacia' : 'Alimento'
+}
+
+export function settingsPurchaseLinesTotal(
+  kind: 'alimento' | 'farmacia',
+  lines: Array<{ quantity: number; cost: number }>,
+): number {
+  if (kind === 'alimento') {
+    return Number(lines.reduce((sum, line) => sum + line.quantity * line.cost, 0).toFixed(2))
+  }
+  return Number(lines.reduce((sum, line) => sum + line.cost, 0).toFixed(2))
+}
+
 export function formatDop(amount: number): string {
   return new Intl.NumberFormat('es-DO', {
     style: 'currency',
     currency: 'DOP',
     maximumFractionDigits: 0,
   }).format(amount)
+}
+
+export const SALE_ANIMAL_TYPES: Array<{ value: SaleAnimalType; label: string }> = [
+  { value: 'lechon', label: 'Lechón' },
+  { value: 'engorde', label: 'Engorde' },
+  { value: 'marrana', label: 'Marrana' },
+  { value: 'cerda', label: 'Cerda' },
+  { value: 'verraco', label: 'Verraco' },
+  { value: 'rechazo', label: 'Rechazo' },
+]
+
+export function saleAnimalTypeLabel(type: SaleAnimalType): string {
+  return SALE_ANIMAL_TYPES.find((item) => item.value === type)?.label ?? type
+}
+
+export function saleAvgWeightKg(totalWeightKg: number, count: number): number {
+  if (!(count > 0) || !(totalWeightKg > 0)) return 0
+  return Number((totalWeightKg / count).toFixed(4))
+}
+
+export function saleTotal(input: { priceMode: SalePriceMode; unitPrice: number; count: number; totalWeightKg: number }): number {
+  const amount = input.priceMode === 'animal' ? input.count * input.unitPrice : input.totalWeightKg * input.unitPrice
+  return Number(amount.toFixed(2))
+}
+
+export function saleImpliedPricePerKg(sale: { total: number; totalWeightKg: number }): number {
+  if (!(sale.totalWeightKg > 0)) return 0
+  return Number((sale.total / sale.totalWeightKg).toFixed(4))
+}
+
+export function saleInventoryStage(type: SaleAnimalType): FarmStage {
+  return type === 'lechon' ? 'destete' : 'engorde'
+}
+
+export type SaleHead = {
+  id?: string
+  cepaId?: string
+  date: string
+  count: number
+  animalType: SaleAnimalType
+}
+
+export function desteteSalesAsMovements(sales: SaleHead[] = []): HeadMovement[] {
+  return sales.flatMap((item) => {
+    if (!item.cepaId || saleInventoryStage(item.animalType) !== 'destete') return []
+    return [{ id: item.id, cepaId: item.cepaId, date: item.date, count: item.count }]
+  })
+}
+
+export function desteteOutflows(
+  lots: Array<{ id?: string; sourceCepaId: string; date: string; pigCount: number }> = [],
+  sales: SaleHead[] = [],
+): HeadMovement[] {
+  return [...engordeLotsAsMovements(lots), ...desteteSalesAsMovements(sales)]
+}
+
+export function engordeSalesAllocatedToLot(
+  lotId: string,
+  lots: Array<{ id: string; sourceCepaId: string; date: string; pigCount: number }>,
+  deaths: Array<{ id?: string; lotId?: string; date: string; count: number; stage?: FarmStage }> = [],
+  sales: SaleHead[] = [],
+  date?: string,
+  exceptSaleId?: string,
+): number {
+  const lot = lots.find((item) => item.id === lotId)
+  if (!lot) return 0
+  const cepaLots = lots
+    .filter((item) => item.sourceCepaId === lot.sourceCepaId)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
+  const taken = new Map(cepaLots.map((item) => [item.id, 0]))
+  const cepaSales = sales
+    .filter(
+      (item) =>
+        item.cepaId === lot.sourceCepaId &&
+        saleInventoryStage(item.animalType) === 'engorde' &&
+        item.id !== exceptSaleId &&
+        (!date || item.date <= date),
+    )
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.id ?? '').localeCompare(b.id ?? ''))
+  for (const sale of cepaSales) {
+    let left = sale.count
+    for (const row of cepaLots) {
+      if (left <= 0) break
+      if (sale.date < row.date) continue
+      const remaining = Math.max(0, row.pigCount - engordeDeathsUpTo(deaths, row.id, date) - (taken.get(row.id) ?? 0))
+      const take = Math.min(remaining, left)
+      taken.set(row.id, (taken.get(row.id) ?? 0) + take)
+      left -= take
+    }
+  }
+  return taken.get(lotId) ?? 0
+}
+
+export function cepaEngordeLiveOnDate(
+  cepaId: string,
+  lots: Array<{ id: string; sourceCepaId: string; date: string; pigCount: number }>,
+  deaths: Array<{ id?: string; lotId?: string; date: string; count: number; stage?: FarmStage }> = [],
+  sales: SaleHead[] = [],
+  date?: string,
+  exceptSaleId?: string,
+): number {
+  return lots
+    .filter((item) => item.sourceCepaId === cepaId)
+    .reduce(
+      (sum, item) => sum + engordeLotLiveOnDate(item, deaths, date, undefined, lots, sales, exceptSaleId),
+      0,
+    )
+}
+
+export function cepaAvailableForSale(
+  cepa: { id: string; pigletCount: number },
+  animalType: SaleAnimalType,
+  deaths: Array<{ cepaId: string; date: string; count: number; id?: string; stage?: FarmStage }>,
+  lots: Array<{ id: string; sourceCepaId: string; date: string; pigCount: number }>,
+  sales: SaleHead[],
+  date?: string,
+  exceptSaleId?: string,
+): number {
+  if (saleInventoryStage(animalType) === 'destete') {
+    return cepaLiveOnDate(cepa, deaths, date, undefined, desteteOutflows(lots, sales), exceptSaleId)
+  }
+  return cepaEngordeLiveOnDate(cepa.id, lots, deaths, sales, date, exceptSaleId)
+}
+
+export function saleCepaChoices(input: {
+  animalType: SaleAnimalType
+  date: string
+  cepas: Array<{ id: string; date: string; supplierName: string; location: string; pigletCount: number }>
+  deaths: Array<{ cepaId: string; date: string; count: number; id?: string; stage?: FarmStage }>
+  lots: Array<{ id: string; sourceCepaId: string; date: string; pigCount: number }>
+  sales: SaleHead[]
+  exceptSaleId?: string
+}): Array<{ id: string; label: string; live: number; date: string }> {
+  return input.cepas
+    .map((cepa) => ({
+      id: cepa.id,
+      date: cepa.date,
+      live: cepaAvailableForSale(
+        cepa,
+        input.animalType,
+        input.deaths,
+        input.lots,
+        input.sales,
+        input.date,
+        input.exceptSaleId,
+      ),
+      label: `${cepa.date} · ${cepa.supplierName} · ${cepa.location}`,
+    }))
+    .filter((item) => item.live > 0)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label, 'es'))
+}
+
+export function oldestCepaIdForSale(
+  choices: Array<{ id: string; live: number; date: string }>,
+  count: number,
+): string | null {
+  if (choices.length === 0) return null
+  const enough = choices.find((item) => item.live >= count)
+  return enough?.id ?? choices[0]?.id ?? null
 }
 
 export function formatDopUnit(amount: number): string {
@@ -135,6 +315,32 @@ export function formatAgeDays(days: number): string {
   return `${days} días (${weekLabel})`
 }
 
+export function ageDaysToWeeks(days: number): number {
+  if (!(days > 0)) return 0
+  return Math.round((days / 7) * 10) / 10
+}
+
+export function formatSaleAgeWeeks(weeks?: number): string {
+  if (!(weeks && weeks > 0)) return '—'
+  const label = Number.isInteger(weeks) ? String(weeks) : String(weeks)
+  return `${label} sem.`
+}
+
+export function saleAgeWeeksFromCepa(
+  cepa: { date: string; arrivalAgeDays?: number },
+  date: string,
+): number | undefined {
+  const weeks = ageDaysToWeeks(cepaAgeOnDate(cepa, date).ageDays)
+  return weeks > 0 ? weeks : undefined
+}
+
+export function parseSaleAgeWeeks(value?: number): number | undefined | string {
+  if (value == null || Number.isNaN(value) || value === 0) return undefined
+  if (value < 0) return 'La edad en semanas no puede ser negativa.'
+  if (value > 80) return 'La edad en semanas no parece correcta.'
+  return Math.round(value * 10) / 10
+}
+
 export function cepaAgeOnDate(
   cepa: { date: string; arrivalAgeDays?: number },
   date: string,
@@ -201,8 +407,15 @@ export function engordeLotLiveOnDate(
   deaths: Array<{ id?: string; lotId?: string; date: string; count: number; stage?: FarmStage }>,
   date?: string,
   exceptId?: string,
+  lots: Array<{ id: string; sourceCepaId: string; date: string; pigCount: number }> = [],
+  sales: SaleHead[] = [],
+  exceptSaleId?: string,
 ): number {
-  return Math.max(0, lot.pigCount - engordeDeathsUpTo(deaths, lot.id, date, exceptId))
+  const sold =
+    lot.id && lots.length > 0
+      ? engordeSalesAllocatedToLot(lot.id, lots, deaths, sales, date, exceptSaleId)
+      : 0
+  return Math.max(0, lot.pigCount - engordeDeathsUpTo(deaths, lot.id, date, exceptId) - sold)
 }
 
 export function engordeLotsAsMovements(
@@ -255,12 +468,14 @@ export function mergeLocationCatalogs(...lists: Array<Array<{ id: string; name: 
 
 export function engordeLocationLiveCount(
   locationId: string,
-  lots: Array<{ id: string; locationId: string; pigCount: number }>,
+  lots: Array<{ id: string; locationId: string; pigCount: number; sourceCepaId?: string; date?: string }>,
   deaths: Array<{ id?: string; lotId?: string; date: string; count: number; stage?: FarmStage }> = [],
+  sales: SaleHead[] = [],
 ): number {
-  return lots
+  const lotRows = lots as Array<{ id: string; sourceCepaId: string; date: string; pigCount: number; locationId: string }>
+  return lotRows
     .filter((item) => item.locationId === locationId)
-    .reduce((sum, item) => sum + engordeLotLiveOnDate(item, deaths), 0)
+    .reduce((sum, item) => sum + engordeLotLiveOnDate(item, deaths, undefined, undefined, lotRows, sales), 0)
 }
 
 export function feedStorageLabel(storage: FeedStorage): string {

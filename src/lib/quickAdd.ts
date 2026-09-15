@@ -35,12 +35,17 @@ export const QUICK_ADD_GROUPS: QuickAddGroup[] = [
     ],
   },
   {
+    label: 'Ventas',
+    items: [{ id: 'venta', label: 'Registrar venta', to: '/ventas' }],
+  },
+  {
     label: 'Alimento',
     items: [{ id: 'compra', label: 'Registrar compra de alimento', to: '/alimento' }],
   },
   {
     label: 'Ajustes',
     items: [
+      { id: 'compra-ajustes', label: 'Registrar compra', to: '/ajustes' },
       { id: 'suplidor', label: 'Crear suplidor', to: '/ajustes' },
       { id: 'catalogo', label: 'Crear alimento', to: '/ajustes' },
       { id: 'ubicacion', label: 'Crear ubicación destete', to: '/ajustes' },

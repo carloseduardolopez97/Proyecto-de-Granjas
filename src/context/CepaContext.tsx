@@ -5,14 +5,14 @@ import {
   cepaCountUpTo,
   cepaDeathsUpTo,
   cepaLiveOnDate,
+  desteteOutflows,
   engordeDeathsUpTo,
   engordeLotLiveOnDate,
-  engordeLotsAsMovements,
   resolveCepaWeighingMass,
   uid,
   usdToPesos,
 } from '../lib/calc'
-import { loadCepa, saveCepa } from '../lib/storage'
+import { loadCepa, loadSales, saveCepa } from '../lib/storage'
 import type {
   Cepa,
   CepaCostBasis,
@@ -97,7 +97,7 @@ type CepaContextValue = {
 }
 
 function transfersOf(state: CepaState) {
-  return engordeLotsAsMovements(state.engordeLots ?? [])
+  return desteteOutflows(state.engordeLots ?? [], loadSales().sales)
 }
 
 const CepaContext = createContext<CepaContextValue | null>(null)
@@ -170,7 +170,7 @@ function parseCepa(
   suppliers: CepaSupplier[],
   locations: CepaLocation[],
   deaths: CepaDeath[],
-  transfers: ReturnType<typeof engordeLotsAsMovements>,
+  transfers: ReturnType<typeof desteteOutflows>,
   previous?: Cepa,
 ): Cepa | string {
   if (!input.date) return 'Indica la fecha de compra.'
@@ -216,7 +216,7 @@ function parseWeighing(
   cepas: Cepa[],
   weighings: CepaWeighing[],
   deaths: CepaDeath[],
-  transfers: ReturnType<typeof engordeLotsAsMovements>,
+  transfers: ReturnType<typeof desteteOutflows>,
   previous?: CepaWeighing,
 ): CepaWeighing | string {
   const cepa = cepas.find((item) => item.id === input.cepaId)
@@ -267,7 +267,7 @@ function parseDeath(
   input: CepaDeathInput,
   cepas: Cepa[],
   deaths: CepaDeath[],
-  transfers: ReturnType<typeof engordeLotsAsMovements>,
+  transfers: ReturnType<typeof desteteOutflows>,
   lots: EngordeLot[],
   previous?: CepaDeath,
 ): CepaDeath | string {
@@ -283,7 +283,14 @@ function parseDeath(
     const cepa = cepas.find((item) => item.id === lot.sourceCepaId)
     if (!cepa) return 'No se encontró la cepa de ese traslado.'
     if (input.date < lot.date) return 'La fecha no puede ser anterior al traslado.'
-    const live = engordeLotLiveOnDate(lot, deaths, input.date, previous?.id)
+    const live = engordeLotLiveOnDate(
+      lot,
+      deaths,
+      input.date,
+      previous?.id,
+      lots,
+      loadSales().sales,
+    )
     if (input.count > live) {
       return `Solo hay ${live} cerdos vivos ese día en ese traslado.`
     }
@@ -345,7 +352,7 @@ function parseEngordeLot(
   if (!Number.isInteger(input.pigCount) || input.pigCount <= 0) {
     return 'La cantidad de cerdos debe ser un número entero mayor a 0.'
   }
-  const transfers = engordeLotsAsMovements(lots)
+  const transfers = desteteOutflows(lots, loadSales().sales)
   const live = cepaLiveOnDate(cepa, deaths, input.date, undefined, transfers, previous?.id)
   if (input.pigCount > live) {
     return `En destete solo quedan ${live} lechones vivos ese día.`

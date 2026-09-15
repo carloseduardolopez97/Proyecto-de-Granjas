@@ -10,6 +10,7 @@ import {
   type HeadMovement,
 } from '../lib/calc'
 import type { Cepa, CepaDeath, EngordeLot, FarmStage } from '../lib/types'
+import { useSales } from '../context/SalesContext'
 import Modal, { afterSaveReadyForNext, SavedNotice } from './Modal'
 
 export default function DeathForm({
@@ -40,6 +41,8 @@ export default function DeathForm({
   onDeleteDeath: (id: string) => void
 }) {
   const isEngorde = stage === 'engorde'
+  const { state: salesState } = useSales()
+  const sales = salesState.sales
   const orderedCepas = [...cepas].sort(
     (a, b) => b.date.localeCompare(a.date) || a.location.localeCompare(b.location, 'es'),
   )
@@ -54,7 +57,7 @@ export default function DeathForm({
   const [date, setDate] = useState(initialDeath?.date ?? todayIso())
   const live = isEngorde
     ? lot
-      ? engordeLotLiveOnDate(lot, deaths, date, initialDeath?.id)
+      ? engordeLotLiveOnDate(lot, deaths, date, initialDeath?.id, lots, sales)
       : 0
     : cepa
       ? cepaLiveOnDate(cepa, deaths, date, initialDeath?.id, transfers)

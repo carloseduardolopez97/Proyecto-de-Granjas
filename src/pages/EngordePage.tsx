@@ -8,11 +8,13 @@ import Modal, { afterSaveReadyForNext, SavedNotice } from '../components/Modal'
 import { useCepa, type EngordeLotInput } from '../context/CepaContext'
 import { useFeed } from '../context/FeedContext'
 import { usePharmacy } from '../context/PharmacyContext'
+import { useSales } from '../context/SalesContext'
 import {
   cepaAgeOnDate,
   cepaAvgWeightKg,
   cepaLiveOnDate,
   deathStage,
+  desteteOutflows,
   engordeDeathsUpTo,
   engordeLocationLiveCount,
   engordeLotLiveOnDate,
@@ -36,6 +38,7 @@ export default function EngordePage() {
   const { state, addEngordeLots, updateEngordeLot, deleteEngordeLot, addDeath, updateDeath, deleteDeath } = useCepa()
   const feed = useFeed()
   const pharmacy = usePharmacy()
+  const { state: salesState } = useSales()
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<EngordeLot | null>(null)
   const [removing, setRemoving] = useState<EngordeLot | null>(null)
@@ -86,6 +89,7 @@ export default function EngordePage() {
     [lots, locationFilter, fromDate, toDate, rooms],
   )
   const deaths = state.deaths ?? []
+  const sales = salesState.sales
   const byRoom = useMemo(() => {
     const map = new Map<
       string,
@@ -117,7 +121,7 @@ export default function EngordePage() {
         kg: 0,
         capacity: catalog?.capacity || 0,
       }
-      const live = engordeLotLiveOnDate(row, deaths)
+      const live = engordeLotLiveOnDate(row, deaths, undefined, undefined, lots, sales)
       const dead = engordeDeathsUpTo(deaths, row.id)
       const ratio = row.pigCount > 0 ? live / row.pigCount : 0
       current.pigs += live
@@ -127,7 +131,7 @@ export default function EngordePage() {
       map.set(key, current)
     }
     return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'))
-  }, [lots, rooms, deaths])
+  }, [lots, rooms, deaths, sales])
   const costLedger = useMemo(
     () =>
       cepaCostSheets({
@@ -165,7 +169,7 @@ export default function EngordePage() {
     () =>
       visibleRows.reduce(
         (acc, row) => {
-          const live = engordeLotLiveOnDate(row, deaths)
+          const live = engordeLotLiveOnDate(row, deaths, undefined, undefined, lots, sales)
           const ratio = row.pigCount > 0 ? live / row.pigCount : 0
           acc.pigs += live
           acc.kg += row.totalWeightKg * ratio
@@ -173,14 +177,14 @@ export default function EngordePage() {
         },
         { pigs: 0, kg: 0 },
       ),
-    [visibleRows, deaths],
+    [visibleRows, deaths, lots, sales],
   )
-  const allPigs = lots.reduce((sum, row) => sum + engordeLotLiveOnDate(row, deaths), 0)
+  const allPigs = lots.reduce((sum, row) => sum + engordeLotLiveOnDate(row, deaths, undefined, undefined, lots, sales), 0)
   const allDead = deaths
     .filter((item) => deathStage(item) === 'engorde')
     .reduce((sum, item) => sum + item.count, 0)
   const desteteWithLive = state.cepas.some(
-    (row) => cepaLiveOnDate(row, deaths, undefined, undefined, engordeLotsAsMovements(lots)) > 0,
+    (row) => cepaLiveOnDate(row, deaths, undefined, undefined, desteteOutflows(lots, sales)) > 0,
   )
 
   return (
@@ -467,7 +471,7 @@ export default function EngordePage() {
                 </thead>
                 <tbody>
                   {visibleRows.map((row) => {
-                    const live = engordeLotLiveOnDate(row, deaths)
+                    const live = engordeLotLiveOnDate(row, deaths, undefined, undefined, lots, sales)
                     const dead = engordeDeathsUpTo(deaths, row.id)
                     return (
                     <tr key={row.id} className="border-t border-[var(--line)]">
@@ -678,7 +682,9 @@ function TransferForm({
   onClose: () => void
   onSave: (inputs: EngordeLotInput[]) => string | null
 }) {
-  const transfers = engordeLotsAsMovements(lots)
+  const { state: salesState } = useSales()
+  const sales = salesState.sales
+  const transfers = desteteOutflows(lots, sales)
   const ordered = [...cepas].sort((a, b) => b.date.localeCompare(a.date) || a.location.localeCompare(b.location, 'es'))
   const [date, setDate] = useState(initial?.date ?? todayIso())
   const initialCepa = cepas.find((item) => item.id === initial?.sourceCepaId) ?? ordered[0] ?? null
@@ -706,8 +712,8 @@ function TransferForm({
     if (!row.locationId || heads <= 0) return []
     const location = rooms.find((item) => item.id === row.locationId)
     if (!location?.capacity) return []
-    const current = engordeLocationLiveCount(row.locationId, lots, deaths)
-    const already = initial && initial.locationId === row.locationId ? engordeLotLiveOnDate(initial, deaths) : 0
+    const current = engordeLocationLiveCount(row.locationId, lots, deaths, sales)
+    const already = initial && initial.locationId === row.locationId ? engordeLotLiveOnDate(initial, deaths, undefined, undefined, lots, sales) : 0
     const deadOnLot = initial && initial.locationId === row.locationId ? engordeDeathsUpTo(deaths, initial.id) : 0
     const placedLive = Math.max(0, heads - deadOnLot)
     const projected = current - already + placedLive
@@ -829,8 +835,8 @@ function TransferForm({
             {placements.map((row, index) => {
               const location = rooms.find((item) => item.id === row.locationId)
               const heads = counts[index]
-              const current = row.locationId ? engordeLocationLiveCount(row.locationId, lots, deaths) : 0
-              const already = initial && initial.locationId === row.locationId ? engordeLotLiveOnDate(initial, deaths) : 0
+              const current = row.locationId ? engordeLocationLiveCount(row.locationId, lots, deaths, sales) : 0
+              const already = initial && initial.locationId === row.locationId ? engordeLotLiveOnDate(initial, deaths, undefined, undefined, lots, sales) : 0
               const deadOnLot = initial && initial.locationId === row.locationId ? engordeDeathsUpTo(deaths, initial.id) : 0
               const placedLive = Math.max(0, heads - deadOnLot)
               const projected = current - already + placedLive

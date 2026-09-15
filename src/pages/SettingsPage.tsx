@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
+import SettingsPurchases from '../components/SettingsPurchases'
 import FeedPriceFields from '../components/FeedPriceFields'
 import FeedQtyModeFields from '../components/FeedQtyModeFields'
 import Modal, { afterSaveReadyForNext, SavedNotice } from '../components/Modal'
@@ -68,7 +69,8 @@ export default function SettingsPage() {
           <h2 className="font-display text-4xl">Ajustes</h2>
           <p className="mt-2 max-w-2xl text-[var(--muted)]">
             Prepara aquí el catálogo: suplidores, alimentos, jaulas de destete y salas de engorde. Así el
-            registro solo elige lo que ya está creado. Si luego cambias el precio de un alimento, las compras ya
+            registro solo elige lo que ya está creado. Las compras de alimento y farmacia se anotan aquí
+            con su factura y moneda. Si luego cambias el precio de un alimento, las compras ya
             registradas no se modifican.
           </p>
         </div>
@@ -116,7 +118,9 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      <div className="surface rounded-3xl p-5">
+      <SettingsPurchases />
+
+      <div className="mt-8 surface rounded-3xl p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3 className="font-display text-2xl">Suplidores</h3>

@@ -102,7 +102,65 @@ export type PharmacyState = {
 export const STORAGE_KEY = 'porcigranja.farmacia.v1'
 export const FEED_STORAGE_KEY = 'porcigranja.alimento.v1'
 export const CEPA_STORAGE_KEY = 'porcigranja.cepa.v1'
+export const SALES_STORAGE_KEY = 'porcigranja.ventas.v1'
+export const SETTINGS_PURCHASES_STORAGE_KEY = 'porcigranja.compras.v1'
 export const THEME_KEY = 'porcigranja.theme'
+
+export type SettingsPurchaseKind = 'alimento' | 'farmacia'
+
+export type SettingsPurchaseLine = {
+  id: string
+  name: string
+  quantity: number
+  size: number
+  unit?: StockUnit
+  storage?: FeedStorage
+  cost: number
+  usdAmount?: number
+  linkedId?: string
+}
+
+export type SettingsPurchase = {
+  id: string
+  date: string
+  invoiceNumber: string
+  kind: SettingsPurchaseKind
+  currency: FeedCurrency
+  usdRate?: number
+  usdTotal?: number
+  total: number
+  lines: SettingsPurchaseLine[]
+}
+
+export type SettingsPurchasesState = {
+  purchases: SettingsPurchase[]
+  lastUsdRate?: number
+}
+
+export type SaleAnimalType = 'lechon' | 'engorde' | 'marrana' | 'cerda' | 'verraco' | 'rechazo'
+
+export type SalePriceMode = 'kg' | 'animal'
+
+export type Sale = {
+  id: string
+  date: string
+  invoiceNumber: string
+  animalType: SaleAnimalType
+  count: number
+  totalWeightKg: number
+  avgWeightKg: number
+  priceMode: SalePriceMode
+  unitPrice: number
+  total: number
+  cepaId?: string
+  cepaName?: string
+  cepaChosen?: boolean
+  ageWeeks?: number
+}
+
+export type SalesState = {
+  sales: Sale[]
+}
 
 export type FeedCurrency = 'DOP' | 'USD'
 

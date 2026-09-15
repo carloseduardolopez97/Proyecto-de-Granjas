@@ -9,6 +9,7 @@ import Modal, { afterSaveReadyForNext, SavedNotice } from '../components/Modal'
 import { useCepa, type CepaInput, type CepaWeighingInput } from '../context/CepaContext'
 import { useFeed } from '../context/FeedContext'
 import { usePharmacy } from '../context/PharmacyContext'
+import { useSales } from '../context/SalesContext'
 import {
   cepaAgeOnDate,
   cepaAvgWeightKg,
@@ -17,6 +18,8 @@ import {
   cepaLiveOnDate,
   cepaTotalCost,
   cepaWeightPoints,
+  desteteOutflows,
+  desteteSalesAsMovements,
   dailyGainKg,
   engordeLotsAsMovements,
   formatAgeDays,
@@ -122,9 +125,18 @@ export default function CepaPage() {
   )
   const weighings = state.weighings ?? []
   const deaths = state.deaths ?? []
-  const transfers = engordeLotsAsMovements(state.engordeLots ?? [])
-  const totals = useMemo(() => summarizeCepas(visibleRows, weighings, deaths, transfers), [visibleRows, weighings, deaths, transfers])
-  const allTotals = useMemo(() => summarizeCepas(rows, weighings, deaths, transfers), [rows, weighings, deaths, transfers])
+  const { state: salesState } = useSales()
+  const lotMoves = engordeLotsAsMovements(state.engordeLots ?? [])
+  const transfers = desteteOutflows(state.engordeLots ?? [], salesState.sales)
+  const saleMoves = desteteSalesAsMovements(salesState.sales)
+  const totals = useMemo(
+    () => summarizeCepas(visibleRows, weighings, deaths, transfers, lotMoves),
+    [visibleRows, weighings, deaths, transfers, lotMoves],
+  )
+  const allTotals = useMemo(
+    () => summarizeCepas(rows, weighings, deaths, transfers, lotMoves),
+    [rows, weighings, deaths, transfers, lotMoves],
+  )
   const byLocation = useMemo(() => {
     const map = new Map<
       string,
@@ -158,13 +170,13 @@ export default function CepaPage() {
       }
       current.piglets += cepaLiveOnDate(row, deaths, undefined, undefined, transfers)
       current.dead += cepaDeathsUpTo(deaths, row.id)
-      current.moved += cepaCountUpTo(transfers, row.id)
+      current.moved += cepaCountUpTo(lotMoves, row.id)
       current.cost += cepaTotalCost(row)
       current.cepas += 1
       map.set(key, current)
     }
     return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'))
-  }, [rows, deaths, locationCatalog, transfers])
+  }, [rows, deaths, locationCatalog, transfers, lotMoves])
   const costLedger = useMemo(
     () =>
       cepaCostSheets({
@@ -539,7 +551,8 @@ export default function CepaPage() {
                     const current = latestCepaWeight(row, weighings)
                     const live = cepaLiveOnDate(row, deaths, undefined, undefined, transfers)
                     const dead = cepaDeathsUpTo(deaths, row.id)
-                    const moved = cepaCountUpTo(transfers, row.id)
+                    const moved = cepaCountUpTo(lotMoves, row.id)
+                    const sold = cepaCountUpTo(saleMoves, row.id)
                     const total = cepaTotalCost(row)
                     const sheet = sheetById.get(row.id) ?? emptyCepaCostSheet(row.id)
                     const gainKg = current.avgWeightKg - cepaAvgWeightKg(row.totalWeightKg, row.pigletCount)
@@ -555,6 +568,7 @@ export default function CepaPage() {
                           <span className="mt-0.5 block text-xs text-[var(--muted)]">
                             {row.pigletCount} comprados
                             {dead > 0 ? ` · ${dead} muertos` : ''}
+                            {sold > 0 ? ` · ${sold} vendidos` : ''}
                             {moved > 0 ? ` · ${moved} a engorde` : ''}
                           </span>
                         </td>
@@ -1643,14 +1657,20 @@ function WeightForm({
   )
 }
 
-function summarizeCepas(rows: Cepa[], weighings: CepaWeighing[], deaths: CepaDeath[], transfers: HeadMovement[]) {
+function summarizeCepas(
+  rows: Cepa[],
+  weighings: CepaWeighing[],
+  deaths: CepaDeath[],
+  transfers: HeadMovement[],
+  lotMoves: HeadMovement[],
+) {
   return rows.reduce(
     (acc, row) => {
       const current = latestCepaWeight(row, weighings)
       const live = cepaLiveOnDate(row, deaths, undefined, undefined, transfers)
       acc.piglets += live
       acc.dead += cepaDeathsUpTo(deaths, row.id)
-      acc.moved += cepaCountUpTo(transfers, row.id)
+      acc.moved += cepaCountUpTo(lotMoves, row.id)
       acc.kg += current.avgWeightKg * live
       acc.cost += cepaTotalCost(row)
       return acc

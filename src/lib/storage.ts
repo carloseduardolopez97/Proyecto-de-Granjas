@@ -1,7 +1,9 @@
-import { catalogFromEntries, cepaAvgWeightKg, emptyPharmacy, KG_PER_QQ, lbToKg, mergeCatalog, mergePurchases, normalizeFeedStorage, resolveCepaWeighingMass, uid, withEntryDefaults, withInjectionLineDefaults, withUseDefaults } from './calc'
+import { catalogFromEntries, cepaAvgWeightKg, emptyPharmacy, KG_PER_QQ, lbToKg, mergeCatalog, mergePurchases, normalizeFeedStorage, resolveCepaWeighingMass, saleAvgWeightKg, saleTotal, uid, withEntryDefaults, withInjectionLineDefaults, withUseDefaults } from './calc'
 import {
   CEPA_STORAGE_KEY,
   FEED_STORAGE_KEY,
+  SALES_STORAGE_KEY,
+  SETTINGS_PURCHASES_STORAGE_KEY,
   STORAGE_KEY,
   type Cepa,
   type CepaDeath,
@@ -15,6 +17,10 @@ import {
   type FeedState,
   type FeedUse,
   type PharmacyState,
+  type Sale,
+  type SalesState,
+  type SettingsPurchase,
+  type SettingsPurchasesState,
 } from './types'
 
 export function emptyFeed(): FeedState {
@@ -401,4 +407,105 @@ export function loadCepa(): CepaState {
 
 export function saveCepa(state: CepaState): void {
   localStorage.setItem(CEPA_STORAGE_KEY, JSON.stringify(state))
+}
+
+const ANIMAL_TYPES = new Set(['lechon', 'engorde', 'marrana', 'cerda', 'verraco', 'rechazo'])
+
+function withSaleDefaults(item: Sale): Sale {
+  const animalType = ANIMAL_TYPES.has(item.animalType) ? item.animalType : 'engorde'
+  const totalWeightKg = item.totalWeightKg || 0
+  let count = item.count || 0
+  if (count <= 0 && totalWeightKg > 0 && item.avgWeightKg > 0) {
+    count = Math.max(1, Math.round(totalWeightKg / item.avgWeightKg))
+  }
+  const priceMode = animalType === 'lechon' && item.priceMode === 'animal' ? 'animal' : 'kg'
+  const unitPrice = item.unitPrice || 0
+  const avgWeightKg = item.avgWeightKg && item.avgWeightKg > 0 ? item.avgWeightKg : saleAvgWeightKg(totalWeightKg, count)
+  const total =
+    item.total && item.total > 0
+      ? item.total
+      : saleTotal({ priceMode, unitPrice, count, totalWeightKg })
+  return {
+    id: item.id,
+    date: item.date,
+    invoiceNumber: item.invoiceNumber?.trim() || '',
+    animalType,
+    count,
+    totalWeightKg,
+    avgWeightKg,
+    priceMode,
+    unitPrice,
+    total,
+    cepaId: item.cepaId || undefined,
+    cepaName: item.cepaName?.trim() || undefined,
+    cepaChosen: item.cepaChosen ? true : undefined,
+    ageWeeks: item.ageWeeks && item.ageWeeks > 0 ? item.ageWeeks : undefined,
+  }
+}
+
+export function emptySales(): SalesState {
+  return { sales: [] }
+}
+
+export function loadSales(): SalesState {
+  try {
+    const raw = localStorage.getItem(SALES_STORAGE_KEY)
+    if (!raw) return emptySales()
+    const parsed = JSON.parse(raw) as Partial<SalesState>
+    return { sales: (parsed.sales ?? []).map(withSaleDefaults) }
+  } catch {
+    return emptySales()
+  }
+}
+
+export function saveSales(state: SalesState): void {
+  localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(state))
+}
+
+function withSettingsPurchaseDefaults(item: SettingsPurchase): SettingsPurchase {
+  const kind = item.kind === 'farmacia' ? 'farmacia' : 'alimento'
+  const currency = item.currency === 'USD' ? 'USD' : 'DOP'
+  return {
+    id: item.id,
+    date: item.date,
+    invoiceNumber: item.invoiceNumber?.trim() || '',
+    kind,
+    currency,
+    usdRate: currency === 'USD' && item.usdRate && item.usdRate > 0 ? item.usdRate : undefined,
+    usdTotal: currency === 'USD' && item.usdTotal != null ? item.usdTotal : undefined,
+    total: item.total || 0,
+    lines: (item.lines ?? []).map((line) => ({
+      id: line.id,
+      name: line.name?.trim() || '',
+      quantity: line.quantity || 0,
+      size: line.size || 1,
+      unit: line.unit,
+      storage: line.storage,
+      cost: line.cost || 0,
+      usdAmount: line.usdAmount,
+      linkedId: line.linkedId,
+    })),
+  }
+}
+
+export function emptySettingsPurchases(): SettingsPurchasesState {
+  return { purchases: [] }
+}
+
+export function loadSettingsPurchases(): SettingsPurchasesState {
+  try {
+    const raw = localStorage.getItem(SETTINGS_PURCHASES_STORAGE_KEY)
+    if (!raw) return emptySettingsPurchases()
+    const parsed = JSON.parse(raw) as Partial<SettingsPurchasesState>
+    return {
+      purchases: (parsed.purchases ?? []).map(withSettingsPurchaseDefaults),
+      lastUsdRate: parsed.lastUsdRate,
+    }
+  } catch {
+    return emptySettingsPurchases()
+  }
+}
+
+export function saveSettingsPurchases(state: SettingsPurchasesState): void {
+  localStorage.setItem(SETTINGS_PURCHASES_STORAGE_KEY, JSON.stringify(state))
 }

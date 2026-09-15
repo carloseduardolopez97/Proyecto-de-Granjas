@@ -6,6 +6,7 @@ const TITLES: Record<string, string> = {
   '/': 'Farmacia',
   '/cepa': 'Cepa',
   '/engorde': 'Engorde',
+  '/ventas': 'Ventas',
   '/alimento': 'Alimento',
   '/ajustes': 'Ajustes',
 }
@@ -55,6 +56,16 @@ export default function Layout() {
             }
           >
             Engorde
+          </NavLink>
+          <NavLink
+            to="/ventas"
+            className={({ isActive }) =>
+              `rounded-full px-3 py-1.5 text-sm font-semibold ${
+                isActive ? 'nav-active bg-[var(--moss)]' : 'text-[var(--muted)] hover:bg-[var(--bg-muted)]'
+              }`
+            }
+          >
+            Ventas
           </NavLink>
           <NavLink
             to="/alimento"
