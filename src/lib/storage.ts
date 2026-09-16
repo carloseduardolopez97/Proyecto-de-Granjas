@@ -1,4 +1,4 @@
-import { catalogFromEntries, cepaAvgWeightKg, emptyPharmacy, KG_PER_QQ, lbToKg, mergeCatalog, mergePurchases, normalizeFeedStorage, resolveCepaWeighingMass, saleAvgWeightKg, saleTotal, uid, withEntryDefaults, withInjectionLineDefaults, withUseDefaults } from './calc'
+import { catalogFromEntries, cepaAvgWeightKg, emptyPharmacy, KG_PER_QQ, lbToKg, mergeCatalog, mergePurchases, normalizeFeedStorage, normalizeSaleAnimalType, resolveCepaWeighingMass, saleAvgWeightKg, saleTotal, uid, withEntryDefaults, withInjectionLineDefaults, withUseDefaults } from './calc'
 import {
   CEPA_STORAGE_KEY,
   FEED_STORAGE_KEY,
@@ -409,10 +409,8 @@ export function saveCepa(state: CepaState): void {
   localStorage.setItem(CEPA_STORAGE_KEY, JSON.stringify(state))
 }
 
-const ANIMAL_TYPES = new Set(['lechon', 'engorde', 'marrana', 'cerda', 'verraco', 'rechazo'])
-
 function withSaleDefaults(item: Sale): Sale {
-  const animalType = ANIMAL_TYPES.has(item.animalType) ? item.animalType : 'engorde'
+  const animalType = normalizeSaleAnimalType(item.animalType)
   const totalWeightKg = item.totalWeightKg || 0
   let count = item.count || 0
   if (count <= 0 && totalWeightKg > 0 && item.avgWeightKg > 0) {

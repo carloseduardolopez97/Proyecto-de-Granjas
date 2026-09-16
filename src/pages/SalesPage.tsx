@@ -2,6 +2,8 @@ import { useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react
 import { ClearFiltersButton, FilterField, HistoryFilterBar, inDateRange } from '../components/HistoryFilters'
 import Modal, { afterSaveReadyForNext, SavedNotice } from '../components/Modal'
 import { useCepa } from '../context/CepaContext'
+import { useFeed } from '../context/FeedContext'
+import { usePharmacy } from '../context/PharmacyContext'
 import { useSales, type SaleInput } from '../context/SalesContext'
 import {
   formatDop,
@@ -15,6 +17,7 @@ import {
   saleAvgWeightKg,
   saleCepaChoices,
   saleImpliedPricePerKg,
+  saleMargin,
   saleTotal,
   todayIso,
 } from '../lib/calc'
@@ -24,6 +27,8 @@ import type { Sale, SaleAnimalType, SalePriceMode } from '../lib/types'
 export default function SalesPage() {
   const { state, addSale, updateSale, deleteSale } = useSales()
   const farm = useCepa().state
+  const feedUses = useFeed().state.uses
+  const injectionUses = usePharmacy().state.uses
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<Sale | null>(null)
   const [removing, setRemoving] = useState<Sale | null>(null)
@@ -50,6 +55,29 @@ export default function SalesPage() {
       ),
     [rows, typeFilter, fromDate, toDate],
   )
+  const margins = useMemo(
+    () =>
+      new Map(
+        rows.map((row) => [
+          row.id,
+          saleMargin({
+            income: row.total,
+            count: row.count,
+            animalType: row.animalType,
+            date: row.date,
+            cepaId: row.cepaId,
+            exceptSaleId: row.id,
+            cepas: farm.cepas,
+            deaths: farm.deaths ?? [],
+            lots: farm.engordeLots ?? [],
+            sales: state.sales,
+            feedUses,
+            injectionUses,
+          }),
+        ]),
+      ),
+    [farm.cepas, farm.deaths, farm.engordeLots, feedUses, injectionUses, rows, state.sales],
+  )
   const totals = useMemo(
     () =>
       rows.reduce(
@@ -57,11 +85,12 @@ export default function SalesPage() {
           acc.count += row.count
           acc.kg += row.totalWeightKg
           acc.income += row.total
+          acc.profit += margins.get(row.id)?.profit ?? 0
           return acc
         },
-        { count: 0, kg: 0, income: 0 },
+        { count: 0, kg: 0, income: 0, profit: 0 },
       ),
-    [rows],
+    [margins, rows],
   )
   const filtered = useMemo(
     () =>
@@ -70,25 +99,32 @@ export default function SalesPage() {
           acc.count += row.count
           acc.kg += row.totalWeightKg
           acc.income += row.total
+          acc.profit += margins.get(row.id)?.profit ?? 0
           return acc
         },
-        { count: 0, kg: 0, income: 0 },
+        { count: 0, kg: 0, income: 0, profit: 0 },
       ),
-    [visibleRows],
+    [margins, visibleRows],
   )
   const byType = useMemo(() => {
-    const map = new Map<SaleAnimalType, { type: SaleAnimalType; count: number; kg: number; income: number }>()
+    const map = new Map<
+      SaleAnimalType,
+      { type: SaleAnimalType; count: number; kg: number; income: number; profit: number }
+    >()
     for (const row of rows) {
-      const current = map.get(row.animalType) ?? { type: row.animalType, count: 0, kg: 0, income: 0 }
+      const current = map.get(row.animalType) ?? { type: row.animalType, count: 0, kg: 0, income: 0, profit: 0 }
       current.count += row.count
       current.kg += row.totalWeightKg
       current.income += row.total
+      current.profit += margins.get(row.id)?.profit ?? 0
       map.set(row.animalType, current)
     }
     return SALE_ANIMAL_TYPES.map((item) => map.get(item.value)).filter(
-      (row): row is { type: SaleAnimalType; count: number; kg: number; income: number } => Boolean(row),
+      (
+        row,
+      ): row is { type: SaleAnimalType; count: number; kg: number; income: number; profit: number } => Boolean(row),
     )
-  }, [rows])
+  }, [margins, rows])
 
   return (
     <section>
@@ -97,9 +133,9 @@ export default function SalesPage() {
           <p className="chip mb-3">Salidas</p>
           <h2 className="font-display text-4xl">Ventas</h2>
           <p className="mt-2 max-w-2xl text-[var(--muted)]">
-            Registra cada factura: fecha, tipo de animal, cantidad, kilos y el precio. El total y el promedio
-            se calculan solos. Elige de qué cepa se sacan para ver la edad en semanas, o déjala en automático
-            y anota la edad si quieres. En lechones puedes cobrar por kilo o por lechón; los kilos se anotan igual.
+            Solo lechones de destete y cerdos de engorde. Cada factura descuenta de la cepa que elijas, o de
+            la más antigua si no eliges. El ingreso es lo cobrado; la ganancia resta el costo de esos
+            animales (compra + alimento y farmacia de esa etapa).
           </p>
         </div>
         <button
@@ -114,7 +150,7 @@ export default function SalesPage() {
         </button>
       </div>
 
-      <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <HoverStat
           label="Animales vendidos"
           value={String(totals.count)}
@@ -147,6 +183,17 @@ export default function SalesPage() {
             key: `${row.type}-income`,
             name: saleAnimalTypeLabel(row.type),
             value: formatDop(row.income),
+          }))}
+        />
+        <HoverStat
+          label="Ganancia"
+          value={formatDop(totals.profit)}
+          empty="Aún no hay ventas."
+          valueClass={totals.profit < 0 ? 'text-[var(--danger)]' : ''}
+          breakdown={byType.map((row) => ({
+            key: `${row.type}-profit`,
+            name: saleAnimalTypeLabel(row.type),
+            value: formatDop(row.profit),
           }))}
         />
       </div>
@@ -190,7 +237,7 @@ export default function SalesPage() {
             {visibleRows.length === 0 ? (
               <p className="mt-3 text-[var(--muted)]">Ninguna venta coincide con esos filtros.</p>
             ) : (
-              <table className="mt-4 w-full min-w-[980px] text-left text-sm">
+              <table className="mt-4 w-full min-w-[1100px] text-left text-sm">
                 <thead className="text-xs tracking-wide text-[var(--muted)] uppercase">
                   <tr>
                     <th className="pb-2 font-semibold">Fecha</th>
@@ -202,12 +249,15 @@ export default function SalesPage() {
                     <th className="pb-2 font-semibold">Kilos</th>
                     <th className="pb-2 font-semibold">Prom. / animal</th>
                     <th className="pb-2 font-semibold">Precio</th>
-                    <th className="pb-2 font-semibold">Total</th>
+                    <th className="pb-2 font-semibold">Ingreso</th>
+                    <th className="pb-2 font-semibold">Ganancia</th>
                     <th className="pb-2 font-semibold" />
                   </tr>
                 </thead>
                 <tbody>
-                  {visibleRows.map((row) => (
+                  {visibleRows.map((row) => {
+                    const margin = margins.get(row.id)
+                    return (
                     <tr key={row.id} className="border-t border-[var(--line)]">
                       <td className="py-3">{row.date}</td>
                       <td className="py-3">{row.invoiceNumber}</td>
@@ -230,6 +280,12 @@ export default function SalesPage() {
                         )}
                       </td>
                       <td className="py-3">{formatDop(row.total)}</td>
+                      <td className={`py-3 ${margin && margin.profit < 0 ? 'text-[var(--danger)]' : ''}`}>
+                        {formatDop(margin?.profit ?? 0)}
+                        {margin?.note && (
+                          <div className="mt-0.5 text-xs font-normal text-[var(--muted)]">Estimado parcial</div>
+                        )}
+                      </td>
                       <td className="py-3">
                         <div className="flex justify-end gap-1">
                           <IconButton
@@ -247,7 +303,8 @@ export default function SalesPage() {
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    )
+                  })}
                 </tbody>
                 <tfoot>
                   <tr className="border-t-2 border-[var(--line)]">
@@ -259,6 +316,7 @@ export default function SalesPage() {
                     <td className="py-3" />
                     <td className="py-3" />
                     <td className="py-3 font-semibold">{formatDop(filtered.income)}</td>
+                    <td className="py-3 font-semibold">{formatDop(filtered.profit)}</td>
                     <td className="py-3" />
                   </tr>
                 </tfoot>
@@ -274,6 +332,8 @@ export default function SalesPage() {
           initial={editing}
           farm={farm}
           sales={state.sales}
+          feedUses={feedUses}
+          injectionUses={injectionUses}
           onClose={() => {
             setFormOpen(false)
             setEditing(null)
@@ -312,12 +372,16 @@ function SaleForm({
   initial,
   farm,
   sales,
+  feedUses,
+  injectionUses,
   onClose,
   onSave,
 }: {
   initial: Sale | null
   farm: ReturnType<typeof useCepa>['state']
   sales: Sale[]
+  feedUses: ReturnType<typeof useFeed>['state']['uses']
+  injectionUses: ReturnType<typeof usePharmacy>['state']['uses']
   onClose: () => void
   onSave: (input: SaleInput) => string | null
 }) {
@@ -352,6 +416,20 @@ function SaleForm({
   const computedAgeWeeks = selectedCepa ? saleAgeWeeksFromCepa(selectedCepa, date) : undefined
   const avg = saleAvgWeightKg(kg, heads)
   const total = saleTotal({ priceMode: mode, unitPrice: price, count: heads, totalWeightKg: kg })
+  const margin = saleMargin({
+    income: total,
+    count: heads,
+    animalType,
+    date,
+    cepaId: cepaId || undefined,
+    exceptSaleId: initial?.id,
+    cepas: farm.cepas,
+    deaths: farm.deaths ?? [],
+    lots: farm.engordeLots ?? [],
+    sales,
+    feedUses,
+    injectionUses,
+  })
 
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -544,8 +622,23 @@ function SaleForm({
               <strong>{avg > 0 ? `${formatKg(avg)} kg` : '—'}</strong>
             </p>
             <p className="mt-1">
-              Precio de venta: <strong>{formatDop(total)}</strong>
+              Ingreso: <strong>{formatDop(total)}</strong>
             </p>
+            <p className="mt-1">
+              Costo estimado: <strong>{formatDop(margin.cost)}</strong>
+            </p>
+            <p className={`mt-1 ${margin.profit < 0 ? 'text-[var(--danger)]' : ''}`}>
+              Ganancia: <strong>{formatDop(margin.profit)}</strong>
+              {heads > 0 && (
+                <span className="ml-1 text-xs text-[var(--muted)]">
+                  ({formatDopUnit(margin.profit / heads)} / animal
+                  {kg > 0 ? ` · ${formatDopUnit(margin.profit / kg)} / kg` : ''})
+                </span>
+              )}
+            </p>
+            {margin.note && (
+              <p className="mt-1 text-xs text-[var(--muted)]">{margin.note}</p>
+            )}
             {mode === 'animal' && kg > 0 && total > 0 && (
               <p className="mt-1 text-xs text-[var(--muted)]">
                 Equivale a {formatDopUnit(saleImpliedPricePerKg({ total, totalWeightKg: kg }))} / kg
@@ -577,17 +670,19 @@ function HoverStat({
   value,
   breakdown,
   empty,
+  valueClass = '',
 }: {
   label: string
   value: string
   breakdown: Array<{ key: string; name: string; value: string }>
   empty: string
+  valueClass?: string
 }) {
   return (
     <div className="group relative">
       <div className="surface cursor-default rounded-3xl p-4">
         <p className="text-xs font-semibold tracking-wide text-[var(--muted)] uppercase">{label}</p>
-        <p className="mt-1 font-display text-2xl">{value}</p>
+        <p className={`mt-1 font-display text-2xl ${valueClass}`}>{value}</p>
       </div>
       <div className="pointer-events-none invisible absolute top-full left-0 z-20 mt-2 w-72 rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] p-3 text-sm shadow-lg group-hover:visible">
         {breakdown.length === 0 ? (

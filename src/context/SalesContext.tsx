@@ -3,6 +3,7 @@ import {
   cepaAvailableForSale,
   cepaGroupLabel,
   oldestCepaIdForSale,
+  normalizeSaleAnimalType,
   parseSaleAgeWeeks,
   saleAgeWeeksFromCepa,
   saleAvgWeightKg,
@@ -47,7 +48,7 @@ function parseSale(
   if (!input.date) return 'Indica la fecha de la venta.'
   const invoiceNumber = input.invoiceNumber.trim()
   if (!invoiceNumber) return 'Indica el número de factura.'
-  const animalType = input.animalType
+  const animalType = normalizeSaleAnimalType(input.animalType)
   if (!animalType) return 'Elige el tipo de animal.'
   if (!Number.isInteger(input.count) || input.count <= 0) {
     return 'La cantidad de animales debe ser un número entero mayor a 0.'

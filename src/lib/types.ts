@@ -137,7 +137,7 @@ export type SettingsPurchasesState = {
   lastUsdRate?: number
 }
 
-export type SaleAnimalType = 'lechon' | 'engorde' | 'marrana' | 'cerda' | 'verraco' | 'rechazo'
+export type SaleAnimalType = 'lechon' | 'engorde'
 
 export type SalePriceMode = 'kg' | 'animal'
 

@@ -19,6 +19,7 @@ import type {
   MedicationProfile,
   MedicationPurchase,
   PharmacyState,
+  Sale,
   SaleAnimalType,
   SalePriceMode,
   StockUnit,
@@ -84,14 +85,15 @@ export function formatDop(amount: number): string {
 export const SALE_ANIMAL_TYPES: Array<{ value: SaleAnimalType; label: string }> = [
   { value: 'lechon', label: 'Lechón' },
   { value: 'engorde', label: 'Engorde' },
-  { value: 'marrana', label: 'Marrana' },
-  { value: 'cerda', label: 'Cerda' },
-  { value: 'verraco', label: 'Verraco' },
-  { value: 'rechazo', label: 'Rechazo' },
 ]
 
-export function saleAnimalTypeLabel(type: SaleAnimalType): string {
-  return SALE_ANIMAL_TYPES.find((item) => item.value === type)?.label ?? type
+export function normalizeSaleAnimalType(type?: string): SaleAnimalType {
+  return type === 'lechon' ? 'lechon' : 'engorde'
+}
+
+export function saleAnimalTypeLabel(type: SaleAnimalType | string): string {
+  const normalized = normalizeSaleAnimalType(type)
+  return SALE_ANIMAL_TYPES.find((item) => item.value === normalized)?.label ?? normalized
 }
 
 export function saleAvgWeightKg(totalWeightKg: number, count: number): number {
@@ -238,6 +240,99 @@ export function oldestCepaIdForSale(
   if (choices.length === 0) return null
   const enough = choices.find((item) => item.live >= count)
   return enough?.id ?? choices[0]?.id ?? null
+}
+
+export type SaleMargin = {
+  income: number
+  cost: number
+  profit: number
+  hasCepa: boolean
+  hasRearingCost: boolean
+  note: string | null
+}
+
+export function saleMargin(input: {
+  income: number
+  count: number
+  animalType: SaleAnimalType
+  date: string
+  cepaId?: string
+  exceptSaleId?: string
+  cepas: Cepa[]
+  deaths: Array<{ cepaId: string; date: string; count: number; id?: string; stage?: FarmStage; lotId?: string }>
+  lots: EngordeLot[]
+  sales: SaleHead[]
+  feedUses: FeedUse[]
+  injectionUses: InjectionUse[]
+}): SaleMargin {
+  const income = Number(input.income.toFixed(2))
+  const empty = (note: string): SaleMargin => ({
+    income,
+    cost: 0,
+    profit: income,
+    hasCepa: false,
+    hasRearingCost: false,
+    note,
+  })
+  if (!(input.count > 0)) return empty('Indica la cantidad para estimar el costo.')
+  const animalType = normalizeSaleAnimalType(input.animalType)
+  const choices = saleCepaChoices({
+    animalType,
+    date: input.date,
+    cepas: input.cepas,
+    deaths: input.deaths,
+    lots: input.lots,
+    sales: input.sales,
+    exceptSaleId: input.exceptSaleId,
+  })
+  const cepaId = input.cepaId?.trim() || oldestCepaIdForSale(choices, input.count)
+  const cepa = input.cepas.find((item) => item.id === cepaId)
+  if (!cepa) return empty('Sin cepa no se estima el costo del lote.')
+  const desteteLive = cepaAvailableForSale(
+    cepa,
+    'lechon',
+    input.deaths,
+    input.lots,
+    input.sales,
+    input.date,
+    input.exceptSaleId,
+  )
+  const engordeLive = cepaAvailableForSale(
+    cepa,
+    'engorde',
+    input.deaths,
+    input.lots,
+    input.sales,
+    input.date,
+    input.exceptSaleId,
+  )
+  const remaining = desteteLive + engordeLive
+  const stageLive = animalType === 'lechon' ? desteteLive : engordeLive
+  const sheet =
+    cepaCostSheets({
+      cepas: input.cepas,
+      lots: input.lots,
+      feedUses: input.feedUses,
+      injectionUses: input.injectionUses,
+    }).sheets.find((item) => item.cepaId === cepa.id) ?? emptyCepaCostSheet(cepa.id)
+  const rearing =
+    animalType === 'lechon'
+      ? sheet.desteteFeedCost + sheet.destetePharmacyCost
+      : sheet.engordeFeedCost + sheet.engordePharmacyCost
+  const purchaseShare = remaining > 0 ? (sheet.purchaseCost / remaining) * input.count : 0
+  const rearingShare = stageLive > 0 ? (rearing / stageLive) * input.count : 0
+  const cost = Number((purchaseShare + rearingShare).toFixed(2))
+  return {
+    income,
+    cost,
+    profit: Number((income - cost).toFixed(2)),
+    hasCepa: true,
+    hasRearingCost: rearing > 0,
+    note:
+      rearing > 0
+        ? null
+        : 'El costo de cría (alimento o farmacia) aún no está asignado a esta cepa. El estimado usa la compra.',
+  }
 }
 
 export function formatDopUnit(amount: number): string {
