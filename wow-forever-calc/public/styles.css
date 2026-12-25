@@ -1,39 +1,39 @@
 /* ============================================================
-   CALCULADORA WoW: FOREVER  —  paleta cálida, madera oscura
+   CALCULADORA WoW: FOREVER  —  paleta minimalista zinc/slate
    ============================================================ */
 :root {
-  /* ── Fondos: marrón-ámbar oscuro, claramente distintos entre capas ── */
-  --bg:       #1e170f;   /* base oscura cálida  rgb(30,23,15) */
-  --panel:    #271e12;   /* paneles laterales   rgb(39,30,18) */
-  --panel-2:  #31261a;   /* paneles secundarios rgb(49,38,26) */
-  --panel-3:  #3c2f20;   /* cabeceras de tabla  rgb(60,47,32) */
-  --borde:    #52401e;   /* bordes ámbar visibles */
-  --borde-2:  #7a6030;   /* bordes fuertes */
+  /* ── Fondos: escala zinc, negro → gris oscuro ── */
+  --bg:       #09090b;   /* zinc-950 */
+  --panel:    #111117;   /* panel lateral */
+  --panel-2:  #17171f;   /* panel secundario */
+  --panel-3:  #21212e;   /* cabeceras de tabla */
+  --borde:    #2a2a3a;   /* borde sutil */
+  --borde-2:  #3a3a52;   /* borde visible */
   /* ── Texto ── */
-  --texto:    #f4e6cc;   /* crema cálida */
-  --suave:    #c0a07c;   /* ámbar medio — legible sobre fondos oscuros */
-  --gris:     #8c6e54;   /* ámbar oscuro */
-  /* ── Dorado brand ── */
-  --dorado:   #c88010;
-  --dorado-2: #f5b030;
-  /* ── Encantamiento: lavanda violeta cálida ── */
-  --enc:      #a78bfa;
-  --enc-2:    #c4b5fd;
-  --enc-bg:   rgba(167,139,250,.13);
-  /* ── Sastrería: esmeralda cálido ── */
-  --tai:      #34d399;
-  --tai-2:    #6ee7b7;
-  --tai-bg:   rgba(52,211,153,.11);
-  /* ── Cocina: naranja ámbar ── */
-  --cook:     #f97316;
-  --cook-2:   #fdba74;
-  --cook-bg:  rgba(249,115,22,.11);
+  --texto:    #f4f4f8;   /* casi blanco */
+  --suave:    #9090b0;   /* gris-morado medio */
+  --gris:     #56566e;   /* gris oscuro */
+  /* ── Acento brand: índigo ── */
+  --dorado:   #818cf8;
+  --dorado-2: #a5b4fc;
+  /* ── Encantamiento: violeta suave ── */
+  --enc:      #c084fc;
+  --enc-2:    #d8b4fe;
+  --enc-bg:   rgba(192,132,252,.07);
+  /* ── Sastrería: azul cielo ── */
+  --tai:      #38bdf8;
+  --tai-2:    #7dd3fc;
+  --tai-bg:   rgba(56,189,248,.07);
+  /* ── Cocina: esmeralda suave ── */
+  --cook:     #34d399;
+  --cook-2:   #6ee7b7;
+  --cook-bg:  rgba(52,211,153,.07);
   /* ── Estados ── */
-  --ok:       #34d399;
-  --ok-bg:    rgba(52,211,153,.09);
+  --ok:       #4ade80;
+  --ok-bg:    rgba(74,222,128,.07);
   --mal:      #f87171;
-  --mal-bg:   rgba(248,113,113,.09);
-  --aviso:    #fb923c;
+  --mal-bg:   rgba(248,113,113,.07);
+  --aviso:    #fbbf24;
   --azul:     #38bdf8;
   /* ── Layout ── */
   --cabecera-h: 64px;
@@ -62,8 +62,8 @@ em { color: var(--suave); font-style: normal; }
   gap: 8px 20px;
   align-items: center;
   padding: 8px 20px;
-  background: linear-gradient(180deg, #3a2c1a 0%, #271e12 100%);
-  border-bottom: 2px solid var(--borde-2);
+  background: var(--panel);
+  border-bottom: 1px solid var(--borde-2);
   height: var(--cabecera-h);
 }
 .cabecera-logo { flex: 1 1 200px; overflow: hidden; }
@@ -184,7 +184,7 @@ main { height: calc(100vh - var(--cabecera-h) - var(--nav-h)); overflow: hidden;
 
 .mat-item {
   padding: 7px 10px;
-  border-bottom: 1px solid rgba(82,64,30,.4);
+  border-bottom: 1px solid var(--borde);
   display: flex; flex-direction: column; gap: 4px;
   transition: background .1s;
 }
@@ -394,7 +394,7 @@ tr.tr-detalle > td { padding: 0; border-bottom: 2px solid var(--pc, var(--borde-
 .tabla-det { overflow-x: auto; }
 .tabla-det table { min-width: 540px; }
 .tabla-det thead th { position: static; background: var(--panel-3); font-size: .76rem; padding: 4px 8px; }
-.tabla-det td { padding: 5px 8px; border-bottom: 1px solid rgba(82,64,30,.4); font-size: .85rem; }
+.tabla-det td { padding: 5px 8px; border-bottom: 1px solid var(--borde); font-size: .85rem; }
 .tree-ind { display: inline-block; }
 .tree-arr { color: var(--suave); font-size: .78em; margin-right: 2px; }
 .item-es  { font-weight: 500; }
