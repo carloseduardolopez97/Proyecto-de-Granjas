@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>⚗️ Calculadora de recetas · WoW: Forever</title>
+  <title>⚗️ Calculadora WoW: Forever</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,150 +11,142 @@
 
 <header class="cabecera">
   <div class="cabecera-logo">
-    <h1>⚗️ Calculadora de recetas <span class="marca">WoW: Forever</span></h1>
+    <h1>⚗️ <span class="marca">WoW: Forever</span> — Calculadora de recetas</h1>
     <p class="cabecera-sub" id="sub-datos">Cargando datos…</p>
   </div>
-  <label class="comision-label" title="Casa de tu facción: 5% · Casa neutral Blackwater: 15% · No aplica a encantamientos (servicios)">
+  <label class="comision-label" title="Casa de tu facción: 5% · Casa neutral Blackwater: 15% · No aplica a encantamientos">
     🏛️ Comisión de subasta
     <span class="comision-row">
-      <input id="f-comision" type="number" min="0" max="100" step="0.5" value="5" />
-      <span>%</span>
+      <input id="f-comision" type="number" min="0" max="100" step="0.5" value="5" />%
     </span>
   </label>
   <div class="cabecera-acciones">
-    <button id="btn-csv" title="Exportar recetas filtradas como CSV">📊 CSV</button>
-    <button id="btn-exportar" title="Guardar todos tus precios en un archivo JSON">💾 Guardar</button>
-    <label class="btn-archivo" title="Cargar precios desde un archivo JSON guardado">📂 Cargar<input id="inp-importar" type="file" accept="application/json" hidden /></label>
+    <button id="btn-csv"      title="Exportar recetas como CSV">📊 CSV</button>
+    <button id="btn-exportar" title="Guardar precios en un archivo">💾 Guardar</button>
+    <label  class="btn-archivo" title="Cargar precios desde archivo">📂 Cargar<input id="inp-importar" type="file" accept="application/json" hidden /></label>
     <button id="btn-reset" class="btn-peligro" title="Borrar todos los precios">🗑️</button>
   </div>
 </header>
 
-<nav class="nav-tabs" role="tablist" aria-label="Navegación principal">
+<nav class="nav-tabs" role="tablist" aria-label="Profesiones y secciones">
   <div class="nav-tabs-izq">
+    <button role="tab" data-tab="tailoring"  aria-selected="true"  class="tab-btn tab-tai">
+      <span class="tab-emoji">🧵</span>
+      <span class="tab-label">Sastrería</span>
+      <span class="tab-badge" id="badge-tailoring">415</span>
+    </button>
     <button role="tab" data-tab="enchanting" aria-selected="false" class="tab-btn tab-enc">
       <span class="tab-emoji">✨</span>
       <span class="tab-label">Encantamiento</span>
       <span class="tab-badge" id="badge-enchanting">226</span>
     </button>
-    <button role="tab" data-tab="tailoring" aria-selected="true" class="tab-btn tab-tai">
-      <span class="tab-emoji">🧵</span>
-      <span class="tab-label">Sastrería</span>
-      <span class="tab-badge" id="badge-tailoring">415</span>
-    </button>
   </div>
   <div class="nav-tabs-der">
-    <button role="tab" data-tab="precios" aria-selected="false" class="tab-btn tab-util">💰 Ingredientes</button>
     <button role="tab" data-tab="fuentes" aria-selected="false" class="tab-btn tab-util">ℹ️ Fuentes</button>
   </div>
 </nav>
 
 <main>
 
-  <!-- ✨ ENCANTAMIENTO -->
-  <section id="tab-enchanting" class="tab-content" hidden>
-    <div id="chips-enchanting" class="chips-row"></div>
-    <div class="barra-filtros">
-      <input id="q-enchanting" type="search" class="buscador" placeholder="🔍  Buscar encantamiento…" />
-      <label class="filtro-num">Hab. máx.<input id="skill-enchanting" type="number" min="1" max="400" /></label>
-      <label class="filtro-check"><input id="ok-enchanting" type="checkbox" /> ✅ Solo completas</label>
-      <label class="filtro-check"><input id="gana-enchanting" type="checkbox" /> 📈 Solo rentables</label>
-    </div>
-    <div id="resumen-enchanting" class="resumen-cards"></div>
-    <p class="tip-panel tip-enc">
-      💡 Los encantamientos son <strong>servicios</strong>: se aplican en el equipo de otro jugador y no crean un objeto para la casa de subastas.
-      Escribe el <strong>precio que cobras</strong> por el servicio en la columna "Precio servicio" (sin comisión de subasta).
-    </p>
-    <div class="tabla-wrap">
-      <table class="tabla-recetas" data-prof="enchanting">
-        <thead><tr>
-          <th data-sort="nombre" class="th-nombre">✨ Encantamiento / Receta</th>
-          <th data-sort="skill" class="num">Hab.</th>
-          <th data-sort="costo" class="num">💰 Costo</th>
-          <th data-sort="venta" class="num">🏷️ Precio servicio</th>
-          <th data-sort="ganancia" class="num">📈 Ganancia</th>
-          <th data-sort="margen" class="num">Margen</th>
-          <th data-sort="roi" class="num">ROI</th>
-          <th class="th-estado">Estado</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 🧵 SASTRERÍA -->
+  <!-- ══════════════════════════════════════════════════════
+       🧵 SASTRERÍA
+  ══════════════════════════════════════════════════════ -->
   <section id="tab-tailoring" class="tab-content">
-    <div id="chips-tailoring" class="chips-row"></div>
-    <div class="barra-filtros">
-      <input id="q-tailoring" type="search" class="buscador" placeholder="🔍  Buscar receta de sastrería…" />
-      <label class="filtro-num">Hab. máx.<input id="skill-tailoring" type="number" min="1" max="400" /></label>
-      <label class="filtro-check"><input id="ok-tailoring" type="checkbox" /> ✅ Solo completas</label>
-      <label class="filtro-check"><input id="gana-tailoring" type="checkbox" /> 📈 Solo rentables</label>
-    </div>
-    <div id="resumen-tailoring" class="resumen-cards"></div>
-    <p class="tip-panel tip-tai">
-      💡 Escribe los precios en <strong>oro</strong> (ej. <code>12.5</code> = 12g 50s) o con unidades (ej. <code>1g 50s 3c</code>).
-      Haz clic en cualquier fila para ver el desglose completo y elegir si <strong>crear o comprar</strong> cada ingrediente.
-    </p>
-    <div class="tabla-wrap">
-      <table class="tabla-recetas" data-prof="tailoring">
-        <thead><tr>
-          <th data-sort="nombre" class="th-nombre">🧵 Receta / Pieza</th>
-          <th data-sort="skill" class="num">Hab.</th>
-          <th data-sort="costo" class="num">💰 Costo crear</th>
-          <th data-sort="venta" class="num">🏷️ Precio venta</th>
-          <th data-sort="ganancia" class="num">📈 Ganancia</th>
-          <th data-sort="margen" class="num">Margen</th>
-          <th data-sort="roi" class="num">ROI</th>
-          <th class="th-estado">Estado</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
+    <div class="prof-layout">
+
+      <!-- ─── Sidebar: materias primas ─── -->
+      <aside class="mat-sidebar" id="mat-sidebar-tailoring">
+        <div class="mat-sidebar-hdr">
+          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-prog" id="mat-prog-tailoring"></span>
+        </div>
+        <div class="mat-sidebar-filtro">
+          <input type="search" id="mat-q-tailoring" class="buscador buscador-sm" placeholder="🔍 Buscar ingrediente…" />
+        </div>
+        <div class="mat-body" id="mat-body-tailoring"></div>
+      </aside>
+
+      <!-- ─── Panel principal: recetas ─── -->
+      <div class="recetas-main">
+        <div id="chips-tailoring" class="chips-row"></div>
+        <div class="barra-filtros">
+          <input id="q-tailoring" type="search" class="buscador" placeholder="🔍  Buscar receta…" />
+          <label class="filtro-num">Hab. máx.<input id="skill-tailoring" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-tailoring"   type="checkbox" /> ✅ Solo completas</label>
+          <label class="filtro-check"><input id="gana-tailoring" type="checkbox" /> 📈 Solo rentables</label>
+        </div>
+        <div id="resumen-tailoring" class="resumen-cards"></div>
+        <div class="tabla-wrap">
+          <table class="tabla-recetas" data-prof="tailoring">
+            <thead><tr>
+              <th data-sort="nombre" class="th-nombre">🧵 Receta</th>
+              <th data-sort="skill" class="num">Hab.</th>
+              <th data-sort="costo" class="num">💰 Costo crear</th>
+              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
+              <th data-sort="ganancia" class="num">📈 Ganancia</th>
+              <th data-sort="margen" class="num">Margen</th>
+              <th data-sort="roi" class="num">ROI</th>
+              <th class="th-estado">Estado</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- .prof-layout -->
   </section>
 
-  <!-- 💰 INGREDIENTES -->
-  <section id="tab-precios" class="tab-content" hidden>
-    <div class="barra-filtros">
-      <input id="p-buscar" type="search" class="buscador" placeholder="🔍  Buscar ingrediente…" />
-      <label class="filtro-num">Mostrar
-        <select id="p-tipo">
-          <option value="faltan">❓ Los que me faltan</option>
-          <option value="materias">🌿 Materias primas</option>
-          <option value="intermedios">⚒️ Crafteados</option>
-          <option value="productos">📦 Objetos finales</option>
-          <option value="todos">📋 Todos</option>
-        </select>
-      </label>
-      <label class="filtro-num">Profesión
-        <select id="p-prof">
-          <option value="">✨🧵 Ambas</option>
-          <option value="enchanting">✨ Encantamiento</option>
-          <option value="tailoring">🧵 Sastrería</option>
-        </select>
-      </label>
-    </div>
-    <p class="tip-panel">
-      💡 Para los ingredientes que se pueden <strong>craftear</strong> dentro de Encantamiento o Sastrería
-      (paños de tela, Tela lunar, Mota de magia…), elige si el programa debe
-      <strong>decidir</strong> (elige el más barato automáticamente), <strong>siempre crear</strong> o <strong>siempre comprar</strong>.
-      Los marcados como <em>"Crafteado por otra profesión"</em> no tienen receta aquí: pon su precio de mercado.
-    </p>
-    <div class="tabla-wrap">
-      <table id="tabla-precios">
-        <thead><tr>
-          <th>Ingrediente</th>
-          <th>Tipo</th>
-          <th class="num">Precio de mercado</th>
-          <th>¿Crafteable?</th>
-          <th class="num">Costo de crear</th>
-          <th class="num">Costo que se usa</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
+  <!-- ══════════════════════════════════════════════════════
+       ✨ ENCANTAMIENTO
+  ══════════════════════════════════════════════════════ -->
+  <section id="tab-enchanting" class="tab-content" hidden>
+    <div class="prof-layout">
+
+      <!-- ─── Sidebar ─── -->
+      <aside class="mat-sidebar" id="mat-sidebar-enchanting">
+        <div class="mat-sidebar-hdr">
+          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-prog" id="mat-prog-enchanting"></span>
+        </div>
+        <div class="mat-sidebar-filtro">
+          <input type="search" id="mat-q-enchanting" class="buscador buscador-sm" placeholder="🔍 Buscar ingrediente…" />
+        </div>
+        <div class="mat-body" id="mat-body-enchanting"></div>
+      </aside>
+
+      <!-- ─── Recetas ─── -->
+      <div class="recetas-main">
+        <div id="chips-enchanting" class="chips-row"></div>
+        <div class="barra-filtros">
+          <input id="q-enchanting" type="search" class="buscador" placeholder="🔍  Buscar encantamiento…" />
+          <label class="filtro-num">Hab. máx.<input id="skill-enchanting" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-enchanting"   type="checkbox" /> ✅ Solo completas</label>
+          <label class="filtro-check"><input id="gana-enchanting" type="checkbox" /> 📈 Solo rentables</label>
+        </div>
+        <div id="resumen-enchanting" class="resumen-cards"></div>
+        <div class="tabla-wrap">
+          <table class="tabla-recetas" data-prof="enchanting">
+            <thead><tr>
+              <th data-sort="nombre" class="th-nombre">✨ Encantamiento</th>
+              <th data-sort="skill" class="num">Hab.</th>
+              <th data-sort="costo" class="num">💰 Costo reactivos</th>
+              <th data-sort="venta" class="num">🏷️ Precio servicio</th>
+              <th data-sort="ganancia" class="num">📈 Ganancia</th>
+              <th data-sort="margen" class="num">Margen</th>
+              <th data-sort="roi" class="num">ROI</th>
+              <th class="th-estado">Estado</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- .prof-layout -->
   </section>
 
-  <!-- ℹ️ FUENTES -->
+  <!-- ═══════════════════════════════
+       ℹ️ FUENTES
+  ═══════════════════════════════ -->
   <section id="tab-fuentes" class="tab-content" hidden></section>
 
 </main>

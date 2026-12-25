@@ -111,16 +111,18 @@ await inpVenta.fill("abc"); await page.keyboard.press("Enter"); await pausa(300)
 assert.ok(await inpVenta.evaluate((el) => el.classList.contains("invalido")));
 await inpVenta.fill("80"); await page.keyboard.press("Enter"); await pausa(300);
 
-// --- Pestaña Ingredientes
+// --- Sidebar de ingredientes (enchanting tab)
 await page.fill("#q-enchanting", "");
-await clic("button[data-tab='precios']");
-await pausa(500);
-const filasP = await page.locator("#tabla-precios tbody tr").count();
-console.log("filas en 'me faltan':", filasP);
-await page.selectOption("#p-tipo", "intermedios"); await pausa(400);
-console.log("intermedios:", await page.locator("#tabla-precios tbody tr").count());
-await page.fill("#p-buscar", "motas"); await pausa(400);
-await page.fill("#p-buscar", "");
+// El sidebar debe mostrar materias primas de encantamiento
+const matItems = await page.locator("#mat-body-enchanting .mat-item").count();
+console.log("items en sidebar encantamiento:", matItems);
+assert.ok(matItems >= 5, `sidebar enchanting tiene ${matItems} items (esperado >=5)`);
+// Buscar en el sidebar
+await page.fill("#mat-q-enchanting", "dust"); await pausa(300);
+const matFiltrado = await page.locator("#mat-body-enchanting .mat-item").count();
+console.log("items filtrados con 'dust':", matFiltrado);
+assert.ok(matFiltrado >= 1);
+await page.fill("#mat-q-enchanting", ""); await pausa(200);
 
 // --- Reporte / persistencia
 await clic("button[data-tab='tailoring']"); await pausa(300);

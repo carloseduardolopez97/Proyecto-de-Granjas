@@ -1,27 +1,10 @@
 {
  "meta": {
   "juego": "World of Warcraft: Forever (Blizzard, cliente Classic 1.60.1)",
-  "build_datos": "1.60.1.71542",
+  "build_datos": "1.60.2-ptr-aplicado",
   "verificado_el": "2026-12-25",
-  "nota_version": "Datos del cliente oficial de Blizzard WoW: Forever. Los servidores privados (OpenForever, EverDawn, WoW Forever Plus, etc.) corren builds distintas del cliente y pueden diferir; no se verificaron.",
-  "cambios_pendientes_ptr_1_60_2": [
-   {
-    "receta": "Enchant 2H Weapon - Mighty Spell Power",
-    "cambio": "Fel Crystal 2->4, Nexus Crystal 2->4"
-   },
-   {
-    "receta": "Runecloth Bag",
-    "cambio": "+4 Magenta Dye, +2 Cerulean Dye"
-   },
-   {
-    "receta": "Wisplight Lantern",
-    "cambio": "Nexus Crystal 12->8"
-   },
-   {
-    "receta": "Shroud of Stars",
-    "cambio": "Mooncloth 12->8"
-   }
-  ],
+  "nota_version": "WoW: Forever oficial (Blizzard), cliente 1.60.1 build 71542 + parche PTR 1.60.2 aplicado el 2026-12-25 (4 recetas actualizadas).",
+  "cambios_pendientes_ptr_1_60_2": [],
   "fuentes": [
    {
     "nombre": "The Forever Era",
@@ -47,7 +30,25 @@
   "recetas_verificadas": 633,
   "recetas_parciales": 8,
   "recetas_a_revisar": 0,
-  "discrepancias": []
+  "discrepancias": [],
+  "cambios_ptr_1_60_2_aplicados": [
+   {
+    "receta": "Enchant 2H Weapon - Mighty Spell Power",
+    "cambio": "Fel Crystal 2->4, Nexus Crystal 2->4"
+   },
+   {
+    "receta": "Runecloth Bag",
+    "cambio": "+4 Magenta Dye, +2 Cerulean Dye"
+   },
+   {
+    "receta": "Wisplight Lantern",
+    "cambio": "Nexus Crystal 12->8"
+   },
+   {
+    "receta": "Shroud of Stars",
+    "cambio": "Mooncloth 12->8"
+   }
+  ]
  },
  "items": {
   "118": {
@@ -14665,7 +14666,7 @@
     },
     {
      "item_id": 20725,
-     "qty": 12
+     "qty": 8
     },
     {
      "item_id": 16203,
@@ -14686,7 +14687,8 @@
     "verified_on": "2026-12-25",
     "spell_id_from": "busqueda Wowhead",
     "notes": [
-     "Spell ID obtenido por busqueda en Wowhead (no estaba en el indice previo)."
+     "Spell ID obtenido por busqueda en Wowhead (no estaba en el indice previo).",
+     "PTR 1.60.2: Nexus Crystal 12->8"
     ]
    }
   },
@@ -14917,7 +14919,7 @@
    "reagents": [
     {
      "item_id": 248819,
-     "qty": 2
+     "qty": 4
     },
     {
      "item_id": 16203,
@@ -14933,7 +14935,7 @@
     },
     {
      "item_id": 20725,
-     "qty": 2
+     "qty": 4
     },
     {
      "item_id": 248820,
@@ -14950,7 +14952,9 @@
     "reagents_match": true,
     "verified_on": "2026-12-25",
     "spell_id_from": "indice wowforeverbuilds",
-    "notes": []
+    "notes": [
+     "PTR 1.60.2: Fel Crystal 2->4, Nexus Crystal 2->4"
+    ]
    }
   },
   {
@@ -31222,6 +31226,14 @@
     {
      "item_id": 14341,
      "qty": 1
+    },
+    {
+     "item_id": 249430,
+     "qty": 4
+    },
+    {
+     "item_id": 249409,
+     "qty": 2
     }
    ],
    "output": {
@@ -31237,7 +31249,9 @@
     "reagents_match": true,
     "verified_on": "2026-12-25",
     "spell_id_from": "indice wowforeverbuilds",
-    "notes": []
+    "notes": [
+     "PTR 1.60.2: añadidos Magenta Dye x4, Cerulean Dye x2"
+    ]
    }
   },
   {
@@ -37455,7 +37469,7 @@
     },
     {
      "item_id": 14342,
-     "qty": 12
+     "qty": 8
     },
     {
      "item_id": 14048,
@@ -37476,7 +37490,8 @@
     "verified_on": "2026-12-25",
     "spell_id_from": "busqueda Wowhead",
     "notes": [
-     "Spell ID obtenido por busqueda en Wowhead (no estaba en el indice previo)."
+     "Spell ID obtenido por busqueda en Wowhead (no estaba en el indice previo).",
+     "PTR 1.60.2: Mooncloth 12->8"
     ]
    }
   },
