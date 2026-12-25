@@ -120,6 +120,8 @@ const ui = {
   },
   abiertas: new Set(),
   veces: 1,
+  matAbiertos: new Set(),   // item IDs con panel de uso expandido en sidebar
+  resaltada:   { prof: null, id: null }, // receta resaltada desde sidebar
 };
 
 // ── persistencia ──────────────────────────────────────────────────────────────
@@ -205,7 +207,7 @@ function renderMateriales(prof) {
     if (!ids.length) return "";
     const filtrados = q ? ids.filter((id) => normalizar(nombreItem(id)).includes(q) || normalizar(nombreItemEn(id)).includes(q)) : ids;
     if (!filtrados.length) return "";
-    return `<div class="mat-seccion">${titulo}</div>` + filtrados.map((id) => htmlItemMat(id)).join("");
+    return `<div class="mat-seccion">${titulo}</div>` + filtrados.map((id) => htmlItemMat(id, prof)).join("");
   };
 
   partes.push(grupo("🌿 Materias primas", materias));
@@ -217,7 +219,32 @@ function renderMateriales(prof) {
   if (body) body.innerHTML = html || `<p class="vacio" style="font-size:.82rem">Sin resultados.</p>`;
 }
 
-function htmlItemMat(id) {
+function htmlUsoPanel(id, prof) {
+  const recetas = indice.lista.filter(
+    (r) => r.profession === prof && r.reagents.some((g) => g.item_id === id)
+  );
+  if (!recetas.length) return "";
+  const filas = recetas.map((r) => {
+    const qty = r.reagents.find((g) => g.item_id === id)?.qty ?? 1;
+    const a   = calc.analizar(r.id);
+    const costoStr  = a.costo    != null ? formatPrecio(a.costo)    : "—";
+    const ganStr    = a.ganancia != null
+      ? `<span class="${a.ganancia > 0 ? "ok" : a.ganancia < 0 ? "mal" : "suave"}">${formatPrecio(a.ganancia)}</span>`
+      : "—";
+    const resaltada = ui.resaltada.prof === prof && ui.resaltada.id === r.id;
+    return `<div class="mat-uso-receta${resaltada ? " activa" : ""}"
+      data-uso-receta-id="${r.id}" data-uso-prof="${prof}">
+      <span class="mat-uso-nom">${esc(r.name_es)}</span>
+      <span class="mat-uso-det">×${qty} · costo ${costoStr} · gan. ${ganStr}</span>
+    </div>`;
+  });
+  return `<div class="mat-uso-panel">
+    <div class="mat-uso-hdr">Usada en ${recetas.length} receta${recetas.length > 1 ? "s" : ""}:</div>
+    ${filas.join("")}
+  </div>`;
+}
+
+function htmlItemMat(id, prof) {
   const it          = indice.items.get(id);
   const crafteable  = esCrafteable(indice, id);
   const externo     = !!it?.crafted_by_other_profession;
@@ -225,18 +252,24 @@ function htmlItemMat(id) {
   const costoCrear  = crafteable ? calc.costoCrearItem(id) : null;
   const costoUsado  = calc.costoItem(id);
   const tienePrecio = estado.precios[id] != null;
+  const abierto     = ui.matAbiertos.has(id);
 
   const nomEs = esc(it?.name_es || it?.name_en || `#${id}`);
   const nomEn = esc(it?.name_en || "");
 
-  let html = `<div class="mat-item${tienePrecio ? " tiene-precio" : ""}${crafteable ? " mat-crafteable" : ""}">`;
+  let html = `<div class="mat-item${tienePrecio ? " tiene-precio" : ""}${crafteable ? " mat-crafteable" : ""}${abierto ? " mat-abierta" : ""}"
+    data-mat-id="${id}" data-mat-prof="${prof || ""}">`;
 
   if (externo) {
     html += `<span class="mat-ext-tag">⚗️ ${esc(OTRAS_PROF[it.crafted_by_other_profession] || it.crafted_by_other_profession)}</span>`;
   }
 
-  html += `<div class="mat-nombre">${nomEs}</div>`;
-  if (nomEn && nomEn !== nomEs) html += `<div class="mat-nombre-en">${nomEn}</div>`;
+  html += `<div class="mat-cabecera">
+    <div class="mat-nombres">
+      <div class="mat-nombre">${nomEs} <span class="mat-toggle">${abierto ? "▾" : "▸"}</span></div>
+      ${nomEn && nomEn !== nomEs ? `<div class="mat-nombre-en">${nomEn}</div>` : ""}
+    </div>
+  </div>`;
 
   if (crafteable) {
     html += `<div class="mat-modo-row">
@@ -263,6 +296,8 @@ function htmlItemMat(id) {
     }
     html += `</div>`;
   }
+
+  if (abierto) html += htmlUsoPanel(id, prof);
 
   html += `</div>`;
   return html;
@@ -386,8 +421,9 @@ function filaReceta({ r, a }, prof) {
     (cambio === "New in Forever"       ? `<span class="badge-cambio badge-nuevo">Nuevo</span>` : "") +
     (cambio === "Changed from Classic" ? `<span class="badge-cambio badge-cambiado">Cambiado</span>` : "");
 
+  const esResaltada = ui.resaltada.prof === prof && ui.resaltada.id === r.id;
   const filas = [
-    `<tr class="fila-receta${abierta ? " abierta" : ""}${a.ganancia > 0 ? " rentable" : a.ganancia < 0 ? " perdida" : ""}"
+    `<tr class="fila-receta${abierta ? " abierta" : ""}${a.ganancia > 0 ? " rentable" : a.ganancia < 0 ? " perdida" : ""}${esResaltada ? " resaltada" : ""}"
         data-id="${r.id}" data-prof="${prof}">
       <td>${flecha}<span class="nombre-es">${esc(r.name_es)}${badges}</span>
           <span class="nombre-en">${esc(r.name_en)} · ${esc(CATEGORIAS[r.category] || r.category)}</span></td>
@@ -599,6 +635,13 @@ function render(preservarFoco = true) {
     const el = document.querySelector(sel);
     if (el && el !== document.activeElement) el.focus();
   }
+  // Scroll a receta resaltada desde sidebar
+  if (ui.resaltada.id != null) {
+    requestAnimationFrame(() => {
+      const tr = document.querySelector(`tr.fila-receta.resaltada[data-id="${ui.resaltada.id}"]`);
+      tr?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
 }
 
 function aplicarCambio(el) {
@@ -698,6 +741,37 @@ function iniciarEventos() {
       ui.cats[chip.dataset.prof] = chip.dataset.cat;
       setTimeout(render, 0);
     }
+  });
+
+  // Click en receta del panel de uso (sidebar) → resaltar en tabla
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest(".mat-uso-receta[data-uso-receta-id]");
+    if (!link) return;
+    e.stopPropagation();
+    const id   = Number(link.dataset.usoRecetaId);
+    const prof = link.dataset.usoProf;
+    if (ui.resaltada.prof === prof && ui.resaltada.id === id) {
+      ui.resaltada = { prof: null, id: null }; // quitar resaltado en segundo click
+    } else {
+      ui.resaltada = { prof, id };
+      // Mostrar la receta aunque esté filtrada: limpiar filtro de categoría
+      const r = indice.lista.find((x) => x.id === id);
+      if (r && ui.cats[prof] && ui.cats[prof] !== r.category) ui.cats[prof] = "";
+      if (ui.qs[prof]) ui.qs[prof] = "";
+    }
+    setTimeout(render, 0);
+  });
+
+  // Click en mat-item (cabecera) → expandir/colapsar panel de uso
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("input, select, label, .mat-uso-panel")) return;
+    const item = e.target.closest(".mat-item[data-mat-id]");
+    if (!item) return;
+    const id = Number(item.dataset.matId);
+    if (ui.matAbiertos.has(id)) ui.matAbiertos.delete(id);
+    else ui.matAbiertos.add(id);
+    const prof = item.dataset.matProf;
+    if (prof) renderMateriales(prof);
   });
 
   // Expandir/colapsar detalle de receta

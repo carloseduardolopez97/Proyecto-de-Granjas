@@ -187,9 +187,14 @@ main { height: calc(100vh - var(--cabecera-h) - var(--nav-h)); overflow: hidden;
   border-bottom: 1px solid var(--borde);
   display: flex; flex-direction: column; gap: 4px;
   transition: background .1s;
+  cursor: pointer;
 }
 .mat-item:hover { background: rgba(255,255,255,.025); }
 .mat-item.tiene-precio { border-left: 3px solid var(--ok); }
+.mat-item.mat-abierta  { background: rgba(255,255,255,.02); border-left: 3px solid var(--pc, var(--dorado)); }
+.mat-toggle { font-size: .65em; color: var(--suave); margin-left: 3px; }
+.mat-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.mat-nombres  { flex: 1; min-width: 0; }
 .mat-item.mat-crafteable { background: rgba(255,255,255,.01); }
 .mat-nombre     { font-size: .86rem; font-weight: 500; color: var(--texto); line-height: 1.2; }
 .mat-nombre-en  { font-size: .73rem; color: var(--suave); line-height: 1.2; }
@@ -201,6 +206,30 @@ main { height: calc(100vh - var(--cabecera-h) - var(--nav-h)); overflow: hidden;
 .mat-usado-row  { font-size: .74rem; color: var(--suave); margin-top: 1px; }
 .mat-usado-row .ok  { color: var(--ok); }
 .mat-usado-row .mal { color: var(--mal); }
+
+/* ── Panel de uso (desglose de recetas que usan el ingrediente) ── */
+.mat-uso-panel {
+  margin-top: 4px; padding: 5px 0 2px;
+  border-top: 1px dashed var(--borde-2);
+}
+.mat-uso-hdr {
+  font-size: .71rem; font-weight: 700; color: var(--suave);
+  text-transform: uppercase; letter-spacing: .4px;
+  padding: 0 0 4px;
+}
+.mat-uso-receta {
+  padding: 4px 6px; border-radius: 5px; margin-bottom: 2px;
+  cursor: pointer; transition: background .12s;
+  display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid transparent;
+}
+.mat-uso-receta:hover { background: rgba(255,255,255,.06); border-color: var(--borde); }
+.mat-uso-receta.activa {
+  background: var(--pcbg, rgba(129,140,248,.1));
+  border-color: var(--pc, var(--dorado));
+}
+.mat-uso-nom { font-size: .82rem; font-weight: 500; color: var(--texto); line-height: 1.2; }
+.mat-uso-det { font-size: .73rem; color: var(--suave); }
 
 /* ── Panel de recetas ── */
 .recetas-main {
@@ -286,7 +315,10 @@ tr.fila-receta.rentable > td:first-child { border-left: 3px solid var(--ok); }
 tr.fila-receta.rentable { background: var(--ok-bg); }
 tr.fila-receta.perdida  > td:first-child { border-left: 3px solid var(--mal); }
 tr.fila-receta.perdida  { background: var(--mal-bg); }
-tr.fila-receta.abierta  > td { background: rgba(255,255,255,.025); border-bottom: none; }
+tr.fila-receta.abierta   > td { background: rgba(255,255,255,.025); border-bottom: none; }
+tr.fila-receta.resaltada > td { background: rgba(165,180,252,.09) !important; }
+tr.fila-receta.resaltada > td:first-child { border-left: 3px solid var(--pc, var(--dorado)); }
+tr.fila-receta.resaltada { outline: 1px solid var(--pc, var(--dorado)); outline-offset: -1px; }
 
 .flecha { color: var(--pc, var(--suave)); margin-right: 4px; font-size: .72em; transition: transform .15s; display: inline-block; }
 .flecha.open { transform: rotate(90deg); }
