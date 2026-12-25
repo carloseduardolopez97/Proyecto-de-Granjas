@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>⚗️ Calculadora WoW: Forever</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -14,7 +15,7 @@
     <h1>⚗️ <span class="marca">WoW: Forever</span> — Calculadora de recetas</h1>
     <p class="cabecera-sub" id="sub-datos">Cargando datos…</p>
   </div>
-  <label class="comision-label" title="Casa de tu facción: 5% · Casa neutral Blackwater: 15% · No aplica a encantamientos">
+  <label class="comision-label" title="Casa de tu facción: 5% · Casa neutral Blackwater: 15% · No aplica a encantamientos ni comida">
     🏛️ Comisión de subasta
     <span class="comision-row">
       <input id="f-comision" type="number" min="0" max="100" step="0.5" value="5" />%
@@ -28,17 +29,19 @@
   </div>
 </header>
 
-<nav class="nav-tabs" role="tablist" aria-label="Profesiones y secciones">
+<nav class="nav-tabs" role="tablist" aria-label="Profesiones">
   <div class="nav-tabs-izq">
     <button role="tab" data-tab="tailoring"  aria-selected="true"  class="tab-btn tab-tai">
-      <span class="tab-emoji">🧵</span>
-      <span class="tab-label">Sastrería</span>
-      <span class="tab-badge" id="badge-tailoring">415</span>
+      <span class="tab-emoji">🧵</span><span class="tab-label">Sastrería</span>
+      <span class="tab-badge" id="badge-tailoring">—</span>
     </button>
     <button role="tab" data-tab="enchanting" aria-selected="false" class="tab-btn tab-enc">
-      <span class="tab-emoji">✨</span>
-      <span class="tab-label">Encantamiento</span>
-      <span class="tab-badge" id="badge-enchanting">226</span>
+      <span class="tab-emoji">✨</span><span class="tab-label">Encantamiento</span>
+      <span class="tab-badge" id="badge-enchanting">—</span>
+    </button>
+    <button role="tab" data-tab="cooking"    aria-selected="false" class="tab-btn tab-cook">
+      <span class="tab-emoji">🍖</span><span class="tab-label">Cocina</span>
+      <span class="tab-badge" id="badge-cooking">—</span>
     </button>
   </div>
   <div class="nav-tabs-der">
@@ -48,13 +51,9 @@
 
 <main>
 
-  <!-- ══════════════════════════════════════════════════════
-       🧵 SASTRERÍA
-  ══════════════════════════════════════════════════════ -->
+  <!-- 🧵 SASTRERÍA -->
   <section id="tab-tailoring" class="tab-content">
     <div class="prof-layout">
-
-      <!-- ─── Sidebar: materias primas ─── -->
       <aside class="mat-sidebar" id="mat-sidebar-tailoring">
         <div class="mat-sidebar-hdr">
           <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
@@ -65,8 +64,6 @@
         </div>
         <div class="mat-body" id="mat-body-tailoring"></div>
       </aside>
-
-      <!-- ─── Panel principal: recetas ─── -->
       <div class="recetas-main">
         <div id="chips-tailoring" class="chips-row"></div>
         <div class="barra-filtros">
@@ -92,17 +89,12 @@
           </table>
         </div>
       </div>
-
-    </div><!-- .prof-layout -->
+    </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════
-       ✨ ENCANTAMIENTO
-  ══════════════════════════════════════════════════════ -->
+  <!-- ✨ ENCANTAMIENTO -->
   <section id="tab-enchanting" class="tab-content" hidden>
     <div class="prof-layout">
-
-      <!-- ─── Sidebar ─── -->
       <aside class="mat-sidebar" id="mat-sidebar-enchanting">
         <div class="mat-sidebar-hdr">
           <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
@@ -113,8 +105,6 @@
         </div>
         <div class="mat-body" id="mat-body-enchanting"></div>
       </aside>
-
-      <!-- ─── Recetas ─── -->
       <div class="recetas-main">
         <div id="chips-enchanting" class="chips-row"></div>
         <div class="barra-filtros">
@@ -140,16 +130,54 @@
           </table>
         </div>
       </div>
-
-    </div><!-- .prof-layout -->
+    </div>
   </section>
 
-  <!-- ═══════════════════════════════
-       ℹ️ FUENTES
-  ═══════════════════════════════ -->
+  <!-- 🍖 COCINA -->
+  <section id="tab-cooking" class="tab-content" hidden>
+    <div class="prof-layout">
+      <aside class="mat-sidebar" id="mat-sidebar-cooking">
+        <div class="mat-sidebar-hdr">
+          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-prog" id="mat-prog-cooking"></span>
+        </div>
+        <div class="mat-sidebar-filtro">
+          <input type="search" id="mat-q-cooking" class="buscador buscador-sm" placeholder="🔍 Buscar ingrediente…" />
+        </div>
+        <div class="mat-body" id="mat-body-cooking"></div>
+      </aside>
+      <div class="recetas-main">
+        <div id="chips-cooking" class="chips-row"></div>
+        <div class="barra-filtros">
+          <input id="q-cooking" type="search" class="buscador" placeholder="🔍  Buscar receta de cocina…" />
+          <label class="filtro-num">Hab. máx.<input id="skill-cooking" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-cooking"   type="checkbox" /> ✅ Solo completas</label>
+          <label class="filtro-check"><input id="gana-cooking" type="checkbox" /> 📈 Solo rentables</label>
+        </div>
+        <div id="resumen-cooking" class="resumen-cards"></div>
+        <div class="tabla-wrap">
+          <table class="tabla-recetas" data-prof="cooking">
+            <thead><tr>
+              <th data-sort="nombre" class="th-nombre">🍖 Receta de cocina</th>
+              <th data-sort="skill" class="num">Hab.</th>
+              <th data-sort="costo" class="num">💰 Costo crear</th>
+              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
+              <th data-sort="ganancia" class="num">📈 Ganancia</th>
+              <th data-sort="margen" class="num">Margen</th>
+              <th data-sort="roi" class="num">ROI</th>
+              <th class="th-estado">Estado</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ℹ️ FUENTES -->
   <section id="tab-fuentes" class="tab-content" hidden></section>
 
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

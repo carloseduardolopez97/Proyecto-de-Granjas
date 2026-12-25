@@ -5,6 +5,24 @@
   "verificado_el": "2026-12-25",
   "nota_version": "WoW: Forever oficial (Blizzard), cliente 1.60.1 build 71542 + parche PTR 1.60.2 aplicado el 2026-12-25 (4 recetas actualizadas).",
   "cambios_pendientes_ptr_1_60_2": [],
+  "cambios_ptr_1_60_2_aplicados": [
+   {
+    "receta": "Enchant 2H Weapon - Mighty Spell Power",
+    "cambio": "Fel Crystal 2->4, Nexus Crystal 2->4"
+   },
+   {
+    "receta": "Runecloth Bag",
+    "cambio": "+4 Magenta Dye, +2 Cerulean Dye"
+   },
+   {
+    "receta": "Wisplight Lantern",
+    "cambio": "Nexus Crystal 12->8"
+   },
+   {
+    "receta": "Shroud of Stars",
+    "cambio": "Mooncloth 12->8"
+   }
+  ],
   "fuentes": [
    {
     "nombre": "The Forever Era",
@@ -24,31 +42,14 @@
   ],
   "profesiones": {
    "enchanting": "Encantamiento",
-   "tailoring": "Sastrería"
+   "tailoring": "Sastrería",
+   "cooking": "Cocina"
   },
-  "total_recetas": 641,
-  "recetas_verificadas": 633,
+  "total_recetas": 767,
+  "recetas_verificadas": 757,
   "recetas_parciales": 8,
-  "recetas_a_revisar": 0,
-  "discrepancias": [],
-  "cambios_ptr_1_60_2_aplicados": [
-   {
-    "receta": "Enchant 2H Weapon - Mighty Spell Power",
-    "cambio": "Fel Crystal 2->4, Nexus Crystal 2->4"
-   },
-   {
-    "receta": "Runecloth Bag",
-    "cambio": "+4 Magenta Dye, +2 Cerulean Dye"
-   },
-   {
-    "receta": "Wisplight Lantern",
-    "cambio": "Nexus Crystal 12->8"
-   },
-   {
-    "receta": "Shroud of Stars",
-    "cambio": "Mooncloth 12->8"
-   }
-  ]
+  "recetas_a_revisar": 2,
+  "discrepancias": []
  },
  "items": {
   "118": {
@@ -58,12 +59,146 @@
    "quality": 1,
    "icon": "inv_potion_49"
   },
+  "159": {
+   "id": 159,
+   "name_en": "Refreshing Spring Water",
+   "name_es": "Agua de manantial refrescante",
+   "quality": 1,
+   "icon": "inv_drink_07"
+  },
+  "723": {
+   "id": 723,
+   "name_en": "Goretusk Liver",
+   "name_es": "Hígado de Dentosangre",
+   "quality": 1,
+   "icon": "inv_misc_organ_04"
+  },
+  "724": {
+   "id": 724,
+   "name_en": "Goretusk Liver Pie",
+   "name_es": "Pastel de hígado de Dentosangre",
+   "quality": 1,
+   "icon": "inv_misc_food_10",
+   "produced_by": [
+    2542
+   ]
+  },
+  "729": {
+   "id": 729,
+   "name_en": "Stringy Vulture Meat",
+   "name_es": "Carne fibrosa de buitre",
+   "quality": 1,
+   "icon": "inv_misc_food_16"
+  },
+  "730": {
+   "id": 730,
+   "name_en": "Murloc Eye",
+   "name_es": "Ojo de múrloc",
+   "quality": 1,
+   "icon": "inv_misc_eye_01"
+  },
+  "731": {
+   "id": 731,
+   "name_en": "Goretusk Snout",
+   "name_es": "Morro de dentrosangre",
+   "quality": 1,
+   "icon": "spell_magic_polymorphpig"
+  },
+  "733": {
+   "id": 733,
+   "name_en": "Westfall Stew",
+   "name_es": "Estofado de Páramos de Poniente",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    2543
+   ]
+  },
+  "769": {
+   "id": 769,
+   "name_en": "Chunk of Boar Meat",
+   "name_es": "Trozo de carne de jabalí",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "785": {
+   "id": 785,
+   "name_en": "Mageroyal",
+   "name_es": "Marregal",
+   "quality": 1,
+   "icon": "inv_jewelry_talisman_03"
+  },
+  "787": {
+   "id": 787,
+   "name_en": "Slitherskin Mackerel",
+   "name_es": "Caballa de piel escurridiza",
+   "quality": 1,
+   "icon": "inv_misc_fish_24",
+   "produced_by": [
+    7752
+   ]
+  },
   "929": {
    "id": 929,
    "name_en": "Healing Potion",
    "name_es": "Poción de curación",
    "quality": 1,
    "icon": "inv_potion_51"
+  },
+  "1015": {
+   "id": 1015,
+   "name_en": "Lean Wolf Flank",
+   "name_es": "Costillar de lobo magro",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "1017": {
+   "id": 1017,
+   "name_en": "Seasoned Wolf Kabob",
+   "name_es": "Kebab de lobo salpimentado",
+   "quality": 1,
+   "icon": "inv_misc_food_16",
+   "produced_by": [
+    2549
+   ]
+  },
+  "1080": {
+   "id": 1080,
+   "name_en": "Tough Condor Meat",
+   "name_es": "Carne de cóndor dura",
+   "quality": 1,
+   "icon": "inv_misc_food_72"
+  },
+  "1081": {
+   "id": 1081,
+   "name_en": "Crisp Spider Meat",
+   "name_es": "Carne de araña crujiente",
+   "quality": 1,
+   "icon": "inv_misc_monsterspidercarapace_01"
+  },
+  "1082": {
+   "id": 1082,
+   "name_en": "Redridge Goulash",
+   "name_es": "Estofado Crestagrana",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    2547
+   ]
+  },
+  "1179": {
+   "id": 1179,
+   "name_en": "Ice Cold Milk",
+   "name_es": "Leche fría como el hielo",
+   "quality": 1,
+   "icon": "inv_drink_milk_01"
+  },
+  "1205": {
+   "id": 1205,
+   "name_en": "Melon Juice",
+   "name_es": "Zumo de melón",
+   "quality": 1,
+   "icon": "inv_drink_09"
   },
   "1210": {
    "id": 1210,
@@ -72,12 +207,47 @@
    "quality": 2,
    "icon": "inv_misc_gem_amethyst_01"
   },
+  "1468": {
+   "id": 1468,
+   "name_en": "Murloc Fin",
+   "name_es": "Aleta de múrloc",
+   "quality": 1,
+   "icon": "inv_misc_monsterscales_02"
+  },
+  "1475": {
+   "id": 1475,
+   "name_en": "Small Venom Sac",
+   "name_es": "Glándula de veneno pequeña",
+   "quality": 1,
+   "icon": "inv_misc_organ_02"
+  },
   "1529": {
    "id": 1529,
    "name_en": "Jade",
    "name_es": "Jade",
    "quality": 2,
    "icon": "inv_misc_gem_stone_01"
+  },
+  "1645": {
+   "id": 1645,
+   "name_en": "Moonberry Juice",
+   "name_es": "Zumo de baya lunar",
+   "quality": 1,
+   "icon": "inv_drink_02"
+  },
+  "1708": {
+   "id": 1708,
+   "name_en": "Sweet Nectar",
+   "name_es": "Néctar dulce",
+   "quality": 1,
+   "icon": "inv_drink_12"
+  },
+  "2251": {
+   "id": 2251,
+   "name_en": "Gooey Spider Leg",
+   "name_es": "Pata de araña babosa",
+   "quality": 1,
+   "icon": "inv_misc_monsterspidercarapace_01"
   },
   "2289": {
    "id": 2289,
@@ -129,6 +299,20 @@
    "name_es": "Tinte negro",
    "quality": 1,
    "icon": "inv_potion_63"
+  },
+  "2447": {
+   "id": 2447,
+   "name_en": "Peacebloom",
+   "name_es": "Flor de paz",
+   "quality": 1,
+   "icon": "inv_misc_flower_02"
+  },
+  "2452": {
+   "id": 2452,
+   "name_en": "Swiftthistle",
+   "name_es": "Cardoveloz",
+   "quality": 1,
+   "icon": "inv_misc_herb_04"
   },
   "2455": {
    "id": 2455,
@@ -302,6 +486,13 @@
    "quality": 1,
    "icon": "inv_fabric_wool_01"
   },
+  "2596": {
+   "id": 2596,
+   "name_en": "Skin of Dwarven Stout",
+   "name_es": "Nata de cerveza enana",
+   "quality": 1,
+   "icon": "inv_drink_milk_02"
+  },
   "2604": {
    "id": 2604,
    "name_en": "Red Dye",
@@ -315,6 +506,135 @@
    "name_es": "Tinte verde",
    "quality": 1,
    "icon": "inv_potion_12"
+  },
+  "2672": {
+   "id": 2672,
+   "name_en": "Stringy Wolf Meat",
+   "name_es": "Carne fibrosa de lobo",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "2673": {
+   "id": 2673,
+   "name_en": "Coyote Meat",
+   "name_es": "Carne de coyote",
+   "quality": 1,
+   "icon": "inv_misc_food_69"
+  },
+  "2674": {
+   "id": 2674,
+   "name_en": "Crawler Meat",
+   "name_es": "Carne de reptador",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "2675": {
+   "id": 2675,
+   "name_en": "Crawler Claw",
+   "name_es": "Garra de reptador",
+   "quality": 1,
+   "icon": "inv_misc_birdbeck_02"
+  },
+  "2677": {
+   "id": 2677,
+   "name_en": "Boar Ribs",
+   "name_es": "Costillas de jabalí",
+   "quality": 1,
+   "icon": "inv_misc_food_16"
+  },
+  "2678": {
+   "id": 2678,
+   "name_en": "Mild Spices",
+   "name_es": "Especias suaves",
+   "quality": 1,
+   "icon": "inv_misc_food_wheat_02"
+  },
+  "2679": {
+   "id": 2679,
+   "name_en": "Charred Wolf Meat",
+   "name_es": "Carne de lobo carbonizada",
+   "quality": 1,
+   "icon": "inv_misc_food_18",
+   "produced_by": [
+    2538
+   ]
+  },
+  "2680": {
+   "id": 2680,
+   "name_en": "Spiced Wolf Meat",
+   "name_es": "Carne de lobo especiada",
+   "quality": 1,
+   "icon": "inv_misc_food_65",
+   "produced_by": [
+    2539
+   ]
+  },
+  "2681": {
+   "id": 2681,
+   "name_en": "Roasted Boar Meat",
+   "name_es": "Carne de jabalí asado",
+   "quality": 1,
+   "icon": "inv_misc_food_18",
+   "produced_by": [
+    2540
+   ]
+  },
+  "2682": {
+   "id": 2682,
+   "name_en": "Cooked Crab Claw",
+   "name_es": "Pinza de cangrejo cocida",
+   "quality": 1,
+   "icon": "inv_misc_birdbeck_02",
+   "produced_by": [
+    2545
+   ]
+  },
+  "2683": {
+   "id": 2683,
+   "name_en": "Crab Cake",
+   "name_es": "Pastel de cangrejo",
+   "quality": 1,
+   "icon": "inv_misc_food_08",
+   "produced_by": [
+    2544
+   ]
+  },
+  "2684": {
+   "id": 2684,
+   "name_en": "Coyote Steak",
+   "name_es": "Filete de coyote",
+   "quality": 1,
+   "icon": "inv_misc_food_65",
+   "produced_by": [
+    2541
+   ]
+  },
+  "2685": {
+   "id": 2685,
+   "name_en": "Succulent Pork Ribs",
+   "name_es": "Costillas de cerdo suculentas",
+   "quality": 1,
+   "icon": "inv_misc_food_16",
+   "produced_by": [
+    2548
+   ]
+  },
+  "2687": {
+   "id": 2687,
+   "name_en": "Dry Pork Ribs",
+   "name_es": "Costillas de cerdo secas",
+   "quality": 1,
+   "icon": "inv_misc_food_48",
+   "produced_by": [
+    2546
+   ]
+  },
+  "2692": {
+   "id": 2692,
+   "name_en": "Hot Spices",
+   "name_es": "Especias picantes",
+   "quality": 1,
+   "icon": "inv_misc_food_legion_dalapenopepper"
   },
   "2772": {
    "id": 2772,
@@ -337,6 +657,37 @@
    "quality": 2,
    "icon": "inv_ingot_01",
    "crafted_by_other_profession": "mining"
+  },
+  "2886": {
+   "id": 2886,
+   "name_en": "Crag Boar Rib",
+   "name_es": "Costilla de jabalí del risco",
+   "quality": 1,
+   "icon": "inv_misc_food_16"
+  },
+  "2888": {
+   "id": 2888,
+   "name_en": "Beer Basted Boar Ribs",
+   "name_es": "Costillas de jabalí a la cerveza",
+   "quality": 1,
+   "icon": "inv_misc_food_48",
+   "produced_by": [
+    2795
+   ]
+  },
+  "2894": {
+   "id": 2894,
+   "name_en": "Rhapsody Malt",
+   "name_es": "Malta rapsódica",
+   "quality": 1,
+   "icon": "inv_drink_13"
+  },
+  "2924": {
+   "id": 2924,
+   "name_en": "Crocolisk Meat",
+   "name_es": "Carne de crocolisco",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
   },
   "2996": {
    "id": 2996,
@@ -365,6 +716,27 @@
    "quality": 1,
    "icon": "inv_scroll_07"
   },
+  "3172": {
+   "id": 3172,
+   "name_en": "Boar Intestines",
+   "name_es": "Intestinos de jabalí",
+   "quality": 1,
+   "icon": "inv_misc_organ_05"
+  },
+  "3173": {
+   "id": 3173,
+   "name_en": "Bear Meat",
+   "name_es": "Carne de oso",
+   "quality": 1,
+   "icon": "inv_misc_food_71"
+  },
+  "3174": {
+   "id": 3174,
+   "name_en": "Spider Ichor",
+   "name_es": "Icor de araña",
+   "quality": 1,
+   "icon": "inv_misc_slime_01"
+  },
   "3182": {
    "id": 3182,
    "name_en": "Spider's Silk",
@@ -372,12 +744,29 @@
    "quality": 1,
    "icon": "spell_nature_web"
   },
+  "3220": {
+   "id": 3220,
+   "name_en": "Blood Sausage",
+   "name_es": "Morcilla",
+   "quality": 1,
+   "icon": "inv_misc_food_49",
+   "produced_by": [
+    3371
+   ]
+  },
   "3356": {
    "id": 3356,
    "name_en": "Kingsblood",
    "name_es": "Sangrerregia",
    "quality": 1,
    "icon": "inv_misc_herb_03"
+  },
+  "3357": {
+   "id": 3357,
+   "name_en": "Liferoot",
+   "name_es": "Vidarraíz",
+   "quality": 1,
+   "icon": "inv_misc_root_02"
   },
   "3371": {
    "id": 3371,
@@ -401,6 +790,13 @@
    "icon": "inv_potion_06",
    "crafted_by_other_profession": "alchemy"
   },
+  "3404": {
+   "id": 3404,
+   "name_en": "Buzzard Wing",
+   "name_es": "Ala de águila ratonera",
+   "quality": 1,
+   "icon": "inv_misc_monsterscales_02"
+  },
   "3577": {
    "id": 3577,
    "name_en": "Gold Bar",
@@ -409,12 +805,158 @@
    "icon": "inv_ingot_03",
    "crafted_by_other_profession": "alchemy"
   },
+  "3662": {
+   "id": 3662,
+   "name_en": "Crocolisk Steak",
+   "name_es": "Chuleta de crocolisco",
+   "quality": 1,
+   "icon": "inv_misc_food_47",
+   "produced_by": [
+    3370
+   ]
+  },
+  "3663": {
+   "id": 3663,
+   "name_en": "Murloc Fin Soup",
+   "name_es": "Sopa de aleta de múrloc",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    3372
+   ]
+  },
+  "3664": {
+   "id": 3664,
+   "name_en": "Crocolisk Gumbo",
+   "name_es": "Potaje de crocolisco",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    3373
+   ]
+  },
+  "3665": {
+   "id": 3665,
+   "name_en": "Curiously Tasty Omelet",
+   "name_es": "Tortilla con un sabor curioso",
+   "quality": 1,
+   "icon": "inv_egg_04",
+   "produced_by": [
+    3376
+   ]
+  },
+  "3666": {
+   "id": 3666,
+   "name_en": "Gooey Spider Cake",
+   "name_es": "Pastel de araña babosa",
+   "quality": 1,
+   "icon": "inv_misc_food_10",
+   "produced_by": [
+    3377
+   ]
+  },
+  "3667": {
+   "id": 3667,
+   "name_en": "Tender Crocolisk Meat",
+   "name_es": "Carne de crocolisco tierna",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "3685": {
+   "id": 3685,
+   "name_en": "Raptor Egg",
+   "name_es": "Huevo de raptor",
+   "quality": 1,
+   "icon": "inv_egg_03"
+  },
+  "3712": {
+   "id": 3712,
+   "name_en": "Turtle Meat",
+   "name_es": "Carne de tortuga",
+   "quality": 1,
+   "icon": "inv_misc_food_70"
+  },
+  "3713": {
+   "id": 3713,
+   "name_en": "Soothing Spices",
+   "name_es": "Especias calmantes",
+   "quality": 1,
+   "icon": "inv_misc_food_vendor_rice"
+  },
+  "3726": {
+   "id": 3726,
+   "name_en": "Big Bear Steak",
+   "name_es": "Chuleta de oso grande",
+   "quality": 1,
+   "icon": "inv_misc_food_47",
+   "produced_by": [
+    3397
+   ]
+  },
+  "3727": {
+   "id": 3727,
+   "name_en": "Hot Lion Chops",
+   "name_es": "Chuletillas de león picantes",
+   "quality": 1,
+   "icon": "inv_misc_food_18",
+   "produced_by": [
+    3398
+   ]
+  },
+  "3728": {
+   "id": 3728,
+   "name_en": "Tasty Lion Steak",
+   "name_es": "Filete de león sabroso",
+   "quality": 1,
+   "icon": "inv_misc_food_14",
+   "produced_by": [
+    3399
+   ]
+  },
+  "3729": {
+   "id": 3729,
+   "name_en": "Soothing Turtle Bisque",
+   "name_es": "Sopa de tortuga reconfortante",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    3400
+   ]
+  },
+  "3730": {
+   "id": 3730,
+   "name_en": "Big Bear Meat",
+   "name_es": "Carne de oso grande",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "3731": {
+   "id": 3731,
+   "name_en": "Lion Meat",
+   "name_es": "Carne de león",
+   "quality": 1,
+   "icon": "inv_misc_food_71"
+  },
+  "3818": {
+   "id": 3818,
+   "name_en": "Fadeleaf",
+   "name_es": "Pálida",
+   "quality": 1,
+   "icon": "inv_misc_herb_12"
+  },
   "3819": {
    "id": 3819,
    "name_en": "Wintersbite",
    "name_es": "Invernalia",
    "quality": 1,
    "icon": "inv_misc_flower_03"
+  },
+  "3821": {
+   "id": 3821,
+   "name_en": "Goldthorn",
+   "name_es": "Espina de oro",
+   "quality": 1,
+   "icon": "inv_misc_herb_15"
   },
   "3824": {
    "id": 3824,
@@ -892,6 +1434,23 @@
     3915
    ]
   },
+  "4402": {
+   "id": 4402,
+   "name_en": "Small Flame Sac",
+   "name_es": "Glándula de llamas pequeña",
+   "quality": 1,
+   "icon": "inv_misc_organ_06"
+  },
+  "4457": {
+   "id": 4457,
+   "name_en": "Barbecued Buzzard Wing",
+   "name_es": "Ala de águila ratonera a la parrilla",
+   "quality": 1,
+   "icon": "inv_misc_food_18",
+   "produced_by": [
+    4094
+   ]
+  },
   "4470": {
    "id": 4470,
    "name_en": "Simple Wood",
@@ -899,12 +1458,56 @@
    "quality": 1,
    "icon": "inv_tradeskillitem_01"
   },
+  "4536": {
+   "id": 4536,
+   "name_en": "Shiny Red Apple",
+   "name_es": "Manzana roja lustrosa",
+   "quality": 1,
+   "icon": "inv_misc_food_19"
+  },
   "4589": {
    "id": 4589,
    "name_en": "Long Elegant Feather",
    "name_es": "Pluma elegante larga",
    "quality": 1,
    "icon": "spell_magic_featherfall"
+  },
+  "4592": {
+   "id": 4592,
+   "name_en": "Longjaw Mud Snapper",
+   "name_es": "Pargo de lodo boquilargo",
+   "quality": 1,
+   "icon": "inv_misc_fish_32",
+   "produced_by": [
+    7753
+   ]
+  },
+  "4593": {
+   "id": 4593,
+   "name_en": "Bristle Whisker Catfish",
+   "name_es": "Siluro mostacherizo",
+   "quality": 1,
+   "icon": "inv_misc_fish_30",
+   "produced_by": [
+    7755
+   ]
+  },
+  "4594": {
+   "id": 4594,
+   "name_en": "Rockscale Cod",
+   "name_es": "Bacalao Piedrescama",
+   "quality": 1,
+   "icon": "inv_misc_fish_04",
+   "produced_by": [
+    7828
+   ]
+  },
+  "4603": {
+   "id": 4603,
+   "name_en": "Raw Spotted Yellowtail",
+   "name_es": "Serviola moteada cruda",
+   "quality": 1,
+   "icon": "inv_misc_fish_01"
   },
   "4605": {
    "id": 4605,
@@ -920,6 +1523,159 @@
    "quality": 1,
    "icon": "inv_misc_herb_19"
   },
+  "4655": {
+   "id": 4655,
+   "name_en": "Giant Clam Meat",
+   "name_es": "Carne de almeja gigante",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "5051": {
+   "id": 5051,
+   "name_en": "Dig Rat",
+   "name_es": "Rata de excavación",
+   "quality": 1,
+   "icon": "inv_misc_pelt_bear_ruin_04"
+  },
+  "5095": {
+   "id": 5095,
+   "name_en": "Rainbow Fin Albacore",
+   "name_es": "Atún blanco arco iris",
+   "quality": 1,
+   "icon": "inv_misc_fish_27",
+   "produced_by": [
+    7827
+   ]
+  },
+  "5465": {
+   "id": 5465,
+   "name_en": "Small Spider Leg",
+   "name_es": "Pata de araña pequeña",
+   "quality": 1,
+   "icon": "inv_misc_monsterspidercarapace_01"
+  },
+  "5466": {
+   "id": 5466,
+   "name_en": "Scorpid Stinger",
+   "name_es": "Aguijón de escórpido",
+   "quality": 1,
+   "icon": "spell_nature_nullifypoison"
+  },
+  "5467": {
+   "id": 5467,
+   "name_en": "Kodo Meat",
+   "name_es": "Carne de kodo",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "5468": {
+   "id": 5468,
+   "name_en": "Soft Frenzy Flesh",
+   "name_es": "Carne de frenesí tierna",
+   "quality": 1,
+   "icon": "inv_misc_fish_04"
+  },
+  "5469": {
+   "id": 5469,
+   "name_en": "Strider Meat",
+   "name_es": "Carne de zancudo",
+   "quality": 1,
+   "icon": "inv_misc_food_16"
+  },
+  "5470": {
+   "id": 5470,
+   "name_en": "Thunder Lizard Tail",
+   "name_es": "Cola de truenagarto",
+   "quality": 1,
+   "icon": "inv_misc_bone_04"
+  },
+  "5471": {
+   "id": 5471,
+   "name_en": "Stag Meat",
+   "name_es": "Carne de ciervo",
+   "quality": 1,
+   "icon": "inv_misc_pelt_wolf_ruin_03"
+  },
+  "5472": {
+   "id": 5472,
+   "name_en": "Kaldorei Spider Kabob",
+   "name_es": "Kebab de araña Kaldorei",
+   "quality": 1,
+   "icon": "inv_misc_food_68",
+   "produced_by": [
+    6412
+   ]
+  },
+  "5473": {
+   "id": 5473,
+   "name_en": "Scorpid Surprise",
+   "name_es": "Sorpresa de escórpido",
+   "quality": 1,
+   "icon": "inv_misc_food_10",
+   "produced_by": [
+    6413
+   ]
+  },
+  "5474": {
+   "id": 5474,
+   "name_en": "Roasted Kodo Meat",
+   "name_es": "Carne de kodo asado",
+   "quality": 1,
+   "icon": "inv_misc_food_60",
+   "produced_by": [
+    6414
+   ]
+  },
+  "5476": {
+   "id": 5476,
+   "name_en": "Fillet of Frenzy",
+   "name_es": "Filete de pez furia",
+   "quality": 1,
+   "icon": "inv_misc_fish_05",
+   "produced_by": [
+    6415
+   ]
+  },
+  "5477": {
+   "id": 5477,
+   "name_en": "Strider Stew",
+   "name_es": "Estofado de zancudo",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    6416
+   ]
+  },
+  "5478": {
+   "id": 5478,
+   "name_en": "Dig Rat Stew",
+   "name_es": "Estofado de ratas de excavación",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    6417
+   ]
+  },
+  "5479": {
+   "id": 5479,
+   "name_en": "Crispy Lizard Tail",
+   "name_es": "Cola de lagarto crujiente",
+   "quality": 1,
+   "icon": "inv_misc_food_17",
+   "produced_by": [
+    6418
+   ]
+  },
+  "5480": {
+   "id": 5480,
+   "name_en": "Lean Venison",
+   "name_es": "Venado magro",
+   "quality": 1,
+   "icon": "inv_misc_food_72",
+   "produced_by": [
+    6419
+   ]
+  },
   "5498": {
    "id": 5498,
    "name_en": "Small Lustrous Pearl",
@@ -933,6 +1689,50 @@
    "name_es": "Perla iridiscente",
    "quality": 2,
    "icon": "inv_misc_gem_pearl_02"
+  },
+  "5503": {
+   "id": 5503,
+   "name_en": "Clam Meat",
+   "name_es": "Carne de almeja",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "5504": {
+   "id": 5504,
+   "name_en": "Tangy Clam Meat",
+   "name_es": "Carne de almeja ácida",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "5525": {
+   "id": 5525,
+   "name_en": "Boiled Clams",
+   "name_es": "Almejas hervidas",
+   "quality": 1,
+   "icon": "inv_misc_shell_02",
+   "produced_by": [
+    6499
+   ]
+  },
+  "5526": {
+   "id": 5526,
+   "name_en": "Clam Chowder",
+   "name_es": "Sopa de almejas",
+   "quality": 1,
+   "icon": "inv_potion_01",
+   "produced_by": [
+    6501
+   ]
+  },
+  "5527": {
+   "id": 5527,
+   "name_en": "Goblin Deviled Clams",
+   "name_es": "Almejas picantes a la goblin",
+   "quality": 1,
+   "icon": "inv_misc_shell_01",
+   "produced_by": [
+    6500
+   ]
   },
   "5542": {
    "id": 5542,
@@ -1018,6 +1818,16 @@
    "quality": 2,
    "icon": "inv_ingot_08",
    "crafted_by_other_profession": "alchemy"
+  },
+  "6038": {
+   "id": 6038,
+   "name_en": "Giant Clam Scorcho",
+   "name_es": "Almeja gigante chamuscada",
+   "quality": 1,
+   "icon": "inv_ammo_firetar",
+   "produced_by": [
+    7213
+   ]
   },
   "6048": {
    "id": 6048,
@@ -1139,6 +1949,61 @@
     7643
    ]
   },
+  "6289": {
+   "id": 6289,
+   "name_en": "Raw Longjaw Mud Snapper",
+   "name_es": "Pargo de loco boquilargo crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_32"
+  },
+  "6290": {
+   "id": 6290,
+   "name_en": "Brilliant Smallfish",
+   "name_es": "Pececito luminoso",
+   "quality": 1,
+   "icon": "inv_misc_fish_07",
+   "produced_by": [
+    7751
+   ]
+  },
+  "6291": {
+   "id": 6291,
+   "name_en": "Raw Brilliant Smallfish",
+   "name_es": "Pececito luminoso crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_08"
+  },
+  "6303": {
+   "id": 6303,
+   "name_en": "Raw Slitherskin Mackerel",
+   "name_es": "Caballa suave cruda",
+   "quality": 1,
+   "icon": "inv_misc_fish_24"
+  },
+  "6308": {
+   "id": 6308,
+   "name_en": "Raw Bristle Whisker Catfish",
+   "name_es": "Siluro mostacherizo crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_30"
+  },
+  "6316": {
+   "id": 6316,
+   "name_en": "Loch Frenzy Delight",
+   "name_es": "Delicia de furia de Loch Modan",
+   "quality": 1,
+   "icon": "inv_potion_01",
+   "produced_by": [
+    7754
+   ]
+  },
+  "6317": {
+   "id": 6317,
+   "name_en": "Raw Loch Frenzy",
+   "name_es": "Frenesí del lago crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_03"
+  },
   "6338": {
    "id": 6338,
    "name_en": "Silver Rod",
@@ -1156,6 +2021,20 @@
    "produced_by": [
     7795
    ]
+  },
+  "6361": {
+   "id": 6361,
+   "name_en": "Raw Rainbow Fin Albacore",
+   "name_es": "Atún blanco arco iris crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_25"
+  },
+  "6362": {
+   "id": 6362,
+   "name_en": "Raw Rockscale Cod",
+   "name_es": "Bacalao Piedrescama crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_04"
   },
   "6370": {
    "id": 6370,
@@ -1191,6 +2070,23 @@
    "icon": "inv_shirt_green_01",
    "produced_by": [
     7893
+   ]
+  },
+  "6522": {
+   "id": 6522,
+   "name_en": "Deviate Fish",
+   "name_es": "Pez descarriado",
+   "quality": 1,
+   "icon": "inv_misc_monsterhead_01"
+  },
+  "6657": {
+   "id": 6657,
+   "name_en": "Savory Deviate Delight",
+   "name_es": "Delicia desviada sabrosa",
+   "quality": 1,
+   "icon": "inv_misc_monsterhead_04",
+   "produced_by": [
+    8238
    ]
   },
   "6786": {
@@ -1231,6 +2127,43 @@
    "icon": "inv_shirt_red_01",
    "produced_by": [
     8489
+   ]
+  },
+  "6887": {
+   "id": 6887,
+   "name_en": "Spotted Yellowtail",
+   "name_es": "Serviola moteada",
+   "quality": 1,
+   "icon": "inv_misc_fish_01",
+   "produced_by": [
+    18238
+   ]
+  },
+  "6888": {
+   "id": 6888,
+   "name_en": "Herb Baked Egg",
+   "name_es": "Huevo cocido con hierbas",
+   "quality": 1,
+   "icon": "inv_egg_03",
+   "produced_by": [
+    8604
+   ]
+  },
+  "6889": {
+   "id": 6889,
+   "name_en": "Small Egg",
+   "name_es": "Huevo pequeño",
+   "quality": 1,
+   "icon": "inv_egg_01"
+  },
+  "6890": {
+   "id": 6890,
+   "name_en": "Smoked Bear Meat",
+   "name_es": "Carne de oso ahumado",
+   "quality": 1,
+   "icon": "inv_misc_food_13",
+   "produced_by": [
+    8607
    ]
   },
   "7026": {
@@ -1564,6 +2497,16 @@
    "quality": 1,
    "icon": "inv_misc_monsterscales_12"
   },
+  "7676": {
+   "id": 7676,
+   "name_en": "Thistle Tea",
+   "name_es": "Té de cardo",
+   "quality": 1,
+   "icon": "inv_drink_milk_05",
+   "produced_by": [
+    9513
+   ]
+  },
   "7909": {
    "id": 7909,
    "name_en": "Aquamarine",
@@ -1592,6 +2535,27 @@
    "quality": 1,
    "icon": "inv_misc_slime_01"
   },
+  "7974": {
+   "id": 7974,
+   "name_en": "Zesty Clam Meat",
+   "name_es": "Carne de almeja sabrosa",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "8146": {
+   "id": 8146,
+   "name_en": "Wicked Claw",
+   "name_es": "Garra maligna",
+   "quality": 1,
+   "icon": "inv_misc_monsterclaw_01"
+  },
+  "8150": {
+   "id": 8150,
+   "name_en": "Deeprock Salt",
+   "name_es": "Sal de roca",
+   "quality": 1,
+   "icon": "inv_misc_dust_02"
+  },
   "8153": {
    "id": 8153,
    "name_en": "Wildvine",
@@ -1614,6 +2578,30 @@
    "quality": 1,
    "icon": "inv_fabric_silk_02"
   },
+  "8364": {
+   "id": 8364,
+   "name_en": "Mithril Head Trout",
+   "name_es": "Trucha de cabeza de mitril",
+   "quality": 1,
+   "icon": "inv_misc_fish_02",
+   "produced_by": [
+    20916
+   ]
+  },
+  "8365": {
+   "id": 8365,
+   "name_en": "Raw Mithril Head Trout",
+   "name_es": "Trucha cabeza de mitril cruda",
+   "quality": 1,
+   "icon": "inv_misc_fish_02"
+  },
+  "8766": {
+   "id": 8766,
+   "name_en": "Morning Glory Dew",
+   "name_es": "Rocío de gloria matinal",
+   "quality": 1,
+   "icon": "inv_potion_01"
+  },
   "8831": {
    "id": 8831,
    "name_en": "Purple Lotus",
@@ -1634,6 +2622,31 @@
    "name_es": "Vial de cristal",
    "quality": 1,
    "icon": "inv_potion_86"
+  },
+  "8957": {
+   "id": 8957,
+   "name_en": "Spinefin Halibut",
+   "name_es": "Mero espinoso",
+   "quality": 1,
+   "icon": "inv_misc_fish_22",
+   "produced_by": [
+    1247741
+   ]
+  },
+  "8959": {
+   "id": 8959,
+   "name_en": "Raw Spinefin Halibut",
+   "name_es": "Mero espinoso crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_22"
+  },
+  "9061": {
+   "id": 9061,
+   "name_en": "Goblin Rocket Fuel",
+   "name_es": "Combustible de cohete goblin",
+   "quality": 1,
+   "icon": "inv_cask_02",
+   "crafted_by_other_profession": "alchemy"
   },
   "9210": {
    "id": 9210,
@@ -2111,6 +3124,13 @@
     12061
    ]
   },
+  "10284": {
+   "id": 10284,
+   "name_en": "Simple Flour",
+   "name_es": "Harina estándar",
+   "quality": 1,
+   "icon": "inv_misc_food_wheat_01"
+  },
   "10285": {
    "id": 10285,
    "name_en": "Shadow Silk",
@@ -2138,6 +3158,16 @@
    "name_es": "Pergamino de Intelecto IV",
    "quality": 1,
    "icon": "inv_scroll_01"
+  },
+  "10841": {
+   "id": 10841,
+   "name_en": "Goldthorn Tea",
+   "name_es": "Té de espina de oro",
+   "quality": 1,
+   "icon": "inv_drink_15",
+   "produced_by": [
+    13028
+   ]
   },
   "10938": {
    "id": 10938,
@@ -2369,6 +3399,176 @@
     15596
    ]
   },
+  "12037": {
+   "id": 12037,
+   "name_en": "Mystery Meat",
+   "name_es": "Carne misteriosa",
+   "quality": 1,
+   "icon": "inv_misc_food_67"
+  },
+  "12184": {
+   "id": 12184,
+   "name_en": "Raptor Flesh",
+   "name_es": "Carne de raptor",
+   "quality": 1,
+   "icon": "inv_misc_food_69"
+  },
+  "12202": {
+   "id": 12202,
+   "name_en": "Tiger Meat",
+   "name_es": "Carne de tigre",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "12203": {
+   "id": 12203,
+   "name_en": "Red Wolf Meat",
+   "name_es": "Carne de lobo rojo",
+   "quality": 1,
+   "icon": "inv_misc_food_71"
+  },
+  "12204": {
+   "id": 12204,
+   "name_en": "Heavy Kodo Meat",
+   "name_es": "Carne de kodo pesada",
+   "quality": 1,
+   "icon": "inv_misc_food_70"
+  },
+  "12205": {
+   "id": 12205,
+   "name_en": "White Spider Meat",
+   "name_es": "Carne de araña blanca",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "12206": {
+   "id": 12206,
+   "name_en": "Tender Crab Meat",
+   "name_es": "Carne de cangrejo tierna",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "12207": {
+   "id": 12207,
+   "name_en": "Giant Egg",
+   "name_es": "Huevo gigante",
+   "quality": 1,
+   "icon": "inv_egg_03"
+  },
+  "12208": {
+   "id": 12208,
+   "name_en": "Tender Wolf Meat",
+   "name_es": "Carne de lobo tierna",
+   "quality": 1,
+   "icon": "inv_misc_food_14"
+  },
+  "12209": {
+   "id": 12209,
+   "name_en": "Lean Wolf Steak",
+   "name_es": "Chuleta de lobo magro",
+   "quality": 1,
+   "icon": "inv_misc_food_47",
+   "produced_by": [
+    15853
+   ]
+  },
+  "12210": {
+   "id": 12210,
+   "name_en": "Roast Raptor",
+   "name_es": "Raptor asado",
+   "quality": 1,
+   "icon": "inv_misc_food_50",
+   "produced_by": [
+    15855
+   ]
+  },
+  "12212": {
+   "id": 12212,
+   "name_en": "Jungle Stew",
+   "name_es": "Estofado de la selva",
+   "quality": 1,
+   "icon": "inv_drink_17",
+   "produced_by": [
+    15861
+   ]
+  },
+  "12213": {
+   "id": 12213,
+   "name_en": "Carrion Surprise",
+   "name_es": "Sorpresa de carroñero",
+   "quality": 1,
+   "icon": "inv_misc_food_49",
+   "produced_by": [
+    15863
+   ]
+  },
+  "12214": {
+   "id": 12214,
+   "name_en": "Mystery Stew",
+   "name_es": "Estofado misterioso",
+   "quality": 1,
+   "icon": "inv_drink_19",
+   "produced_by": [
+    15865
+   ]
+  },
+  "12215": {
+   "id": 12215,
+   "name_en": "Heavy Kodo Stew",
+   "name_es": "Estofado de kodo pesado",
+   "quality": 1,
+   "icon": "inv_drink_19",
+   "produced_by": [
+    15910
+   ]
+  },
+  "12216": {
+   "id": 12216,
+   "name_en": "Spiced Chili Crab",
+   "name_es": "Chili de cangrejo especiado",
+   "quality": 1,
+   "icon": "inv_misc_food_48",
+   "produced_by": [
+    15915
+   ]
+  },
+  "12217": {
+   "id": 12217,
+   "name_en": "Dragonbreath Chili",
+   "name_es": "Ají aliento de dragón",
+   "quality": 1,
+   "icon": "inv_drink_17",
+   "produced_by": [
+    15906
+   ]
+  },
+  "12218": {
+   "id": 12218,
+   "name_en": "Monster Omelet",
+   "name_es": "Tortilla de monstruo",
+   "quality": 1,
+   "icon": "inv_misc_food_06",
+   "produced_by": [
+    15933
+   ]
+  },
+  "12223": {
+   "id": 12223,
+   "name_en": "Meaty Bat Wing",
+   "name_es": "Ala de murciélago carnosa",
+   "quality": 1,
+   "icon": "inv_misc_pelt_bear_ruin_05"
+  },
+  "12224": {
+   "id": 12224,
+   "name_en": "Crispy Bat Wing",
+   "name_es": "Ala de murciélago crujiente",
+   "quality": 1,
+   "icon": "inv_misc_food_46",
+   "produced_by": [
+    15935
+   ]
+  },
   "12359": {
    "id": 12359,
    "name_en": "Thorium Bar",
@@ -2505,6 +3705,13 @@
    "quality": 1,
    "icon": "inv_potion_75"
   },
+  "13465": {
+   "id": 13465,
+   "name_en": "Mountain Silversage",
+   "name_es": "Salviargenta de montaña",
+   "quality": 1,
+   "icon": "inv_misc_herb_mountainsilversage"
+  },
   "13467": {
    "id": 13467,
    "name_en": "Icecap",
@@ -2518,6 +3725,58 @@
    "name_es": "Loto negro",
    "quality": 2,
    "icon": "inv_misc_herb_blacklotus"
+  },
+  "13754": {
+   "id": 13754,
+   "name_en": "Raw Glossy Mightfish",
+   "name_es": "Vigorpez lustroso crudo",
+   "quality": 1,
+   "icon": "inv_misc_monsterhead_03"
+  },
+  "13755": {
+   "id": 13755,
+   "name_en": "Raw Winter Squid",
+   "name_es": "Calamar de invierno crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_13"
+  },
+  "13756": {
+   "id": 13756,
+   "name_en": "Raw Summer Bass",
+   "name_es": "Lubina cruda",
+   "quality": 1,
+   "icon": "inv_misc_fish_03"
+  },
+  "13758": {
+   "id": 13758,
+   "name_en": "Raw Redgill",
+   "name_es": "Branquirrojo crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_06"
+  },
+  "13759": {
+   "id": 13759,
+   "name_en": "Raw Nightfin Snapper",
+   "name_es": "Pargo nocturno crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_23"
+  },
+  "13760": {
+   "id": 13760,
+   "name_en": "Raw Sunscale Salmon",
+   "name_es": "Salmón escama de sol crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_19"
+  },
+  "13851": {
+   "id": 13851,
+   "name_en": "Hot Wolf Ribs",
+   "name_es": "Costillas de lobo picantes",
+   "quality": 1,
+   "icon": "inv_misc_food_48",
+   "produced_by": [
+    15856
+   ]
   },
   "13856": {
    "id": 13856,
@@ -2649,12 +3908,130 @@
     18424
    ]
   },
+  "13888": {
+   "id": 13888,
+   "name_en": "Darkclaw Lobster",
+   "name_es": "Langosta pinza oscura",
+   "quality": 1,
+   "icon": "inv_misc_fish_14"
+  },
+  "13889": {
+   "id": 13889,
+   "name_en": "Raw Whitescale Salmon",
+   "name_es": "Salmón escama blanca crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_20"
+  },
+  "13890": {
+   "id": 13890,
+   "name_en": "Raw Plated Armorfish",
+   "name_es": "Pez coraza de placas crudo",
+   "quality": 1,
+   "icon": "inv_misc_fish_04"
+  },
+  "13893": {
+   "id": 13893,
+   "name_en": "Large Raw Mightfish",
+   "name_es": "Vigorpez crudo grande",
+   "quality": 1,
+   "icon": "inv_misc_monsterhead_02"
+  },
   "13926": {
    "id": 13926,
    "name_en": "Golden Pearl",
    "name_es": "Perla de oro",
    "quality": 2,
    "icon": "inv_misc_gem_pearl_04"
+  },
+  "13927": {
+   "id": 13927,
+   "name_en": "Cooked Glossy Mightfish",
+   "name_es": "Vigorpez lustroso cocido",
+   "quality": 1,
+   "icon": "inv_misc_monsterhead_03",
+   "produced_by": [
+    18239
+   ]
+  },
+  "13928": {
+   "id": 13928,
+   "name_en": "Grilled Squid",
+   "name_es": "Calamar a la parrilla",
+   "quality": 1,
+   "icon": "inv_misc_fish_13",
+   "produced_by": [
+    18240
+   ]
+  },
+  "13929": {
+   "id": 13929,
+   "name_en": "Hot Smoked Bass",
+   "name_es": "Lubina ahumada caliente",
+   "quality": 1,
+   "icon": "inv_misc_fish_03",
+   "produced_by": [
+    18242
+   ]
+  },
+  "13930": {
+   "id": 13930,
+   "name_en": "Filet of Redgill",
+   "name_es": "Filete de branquirrojo",
+   "quality": 1,
+   "icon": "inv_misc_fish_06",
+   "produced_by": [
+    18241
+   ]
+  },
+  "13931": {
+   "id": 13931,
+   "name_en": "Nightfin Soup",
+   "name_es": "Sopa de pargo nocturno",
+   "quality": 1,
+   "icon": "inv_drink_17",
+   "produced_by": [
+    18243
+   ]
+  },
+  "13932": {
+   "id": 13932,
+   "name_en": "Poached Sunscale Salmon",
+   "name_es": "Salmón escama de sol pochado",
+   "quality": 1,
+   "icon": "inv_misc_fish_19",
+   "produced_by": [
+    18244
+   ]
+  },
+  "13933": {
+   "id": 13933,
+   "name_en": "Lobster Stew",
+   "name_es": "Estofado de langosta",
+   "quality": 1,
+   "icon": "inv_drink_17",
+   "produced_by": [
+    18245
+   ]
+  },
+  "13934": {
+   "id": 13934,
+   "name_en": "Mightfish Steak",
+   "name_es": "Filete de vigorpez",
+   "quality": 1,
+   "icon": "inv_misc_food_47",
+   "produced_by": [
+    18246
+   ]
+  },
+  "13935": {
+   "id": 13935,
+   "name_en": "Baked Salmon",
+   "name_es": "Salmón al horno",
+   "quality": 1,
+   "icon": "inv_misc_fish_20",
+   "produced_by": [
+    18247
+   ]
   },
   "14042": {
    "id": 14042,
@@ -3105,6 +4482,16 @@
     20051
    ]
   },
+  "16766": {
+   "id": 16766,
+   "name_en": "Undermine Clam Chowder",
+   "name_es": "Sopa de almejas de Villabajo",
+   "quality": 1,
+   "icon": "inv_drink_17",
+   "produced_by": [
+    20626
+   ]
+  },
   "16979": {
    "id": 16979,
    "name_en": "Flarecore Gloves",
@@ -3160,6 +4547,50 @@
    "quality": 1,
    "icon": "inv_misc_food_02"
   },
+  "17194": {
+   "id": 17194,
+   "name_en": "Holiday Spices",
+   "name_es": "Especias de vacaciones",
+   "quality": 1,
+   "icon": "inv_misc_bag_11"
+  },
+  "17196": {
+   "id": 17196,
+   "name_en": "Holiday Spirits",
+   "name_es": "Espíritus de vacaciones",
+   "quality": 1,
+   "icon": "inv_drink_10"
+  },
+  "17197": {
+   "id": 17197,
+   "name_en": "Gingerbread Cookie",
+   "name_es": "Galleta de jengibre",
+   "quality": 1,
+   "icon": "inv_misc_food_62",
+   "produced_by": [
+    21143
+   ]
+  },
+  "17198": {
+   "id": 17198,
+   "name_en": "Egg Nog",
+   "name_es": "Ponche de huevo",
+   "quality": 1,
+   "icon": "inv_drink_04",
+   "produced_by": [
+    21144
+   ]
+  },
+  "17222": {
+   "id": 17222,
+   "name_en": "Spider Sausage",
+   "name_es": "Salchicha de araña",
+   "quality": 1,
+   "icon": "inv_misc_food_66",
+   "produced_by": [
+    21175
+   ]
+  },
   "17723": {
    "id": 17723,
    "name_en": "Green Holiday Shirt",
@@ -3170,12 +4601,39 @@
     21945
    ]
   },
+  "18045": {
+   "id": 18045,
+   "name_en": "Tender Wolf Steak",
+   "name_es": "Chuleta de lobo tierno",
+   "quality": 1,
+   "icon": "inv_misc_food_47",
+   "produced_by": [
+    22480
+   ]
+  },
   "18240": {
    "id": 18240,
    "name_en": "Ogre Tannin",
    "name_es": "Tanino ogro",
    "quality": 2,
    "icon": "inv_potion_08"
+  },
+  "18254": {
+   "id": 18254,
+   "name_en": "Runn Tum Tuber Surprise",
+   "name_es": "Sorpresa de tubérculo runtún",
+   "quality": 1,
+   "icon": "inv_misc_food_63",
+   "produced_by": [
+    22761
+   ]
+  },
+  "18255": {
+   "id": 18255,
+   "name_en": "Runn Tum Tuber",
+   "name_es": "Tubérculo runtún",
+   "quality": 1,
+   "icon": "inv_misc_food_55"
   },
   "18256": {
    "id": 18256,
@@ -3368,6 +4826,33 @@
    "quality": 2,
    "icon": "inv_misc_herb_09"
   },
+  "20074": {
+   "id": 20074,
+   "name_en": "Heavy Crocolisk Stew",
+   "name_es": "Estofado de crocolisco pesado",
+   "quality": 1,
+   "icon": "inv_misc_food_64",
+   "produced_by": [
+    24418
+   ]
+  },
+  "20424": {
+   "id": 20424,
+   "name_en": "Sandworm Meat",
+   "name_es": "Carne de gusano de arena",
+   "quality": 1,
+   "icon": "inv_misc_food_51"
+  },
+  "20452": {
+   "id": 20452,
+   "name_en": "Smoked Desert Dumplings",
+   "name_es": "Bolas de masa del desierto ahumadas",
+   "quality": 1,
+   "icon": "inv_misc_food_64",
+   "produced_by": [
+    24801
+   ]
+  },
   "20520": {
    "id": 20520,
    "name_en": "Dark Rune",
@@ -3482,6 +4967,47 @@
     25128
    ]
   },
+  "21023": {
+   "id": 21023,
+   "name_en": "Dirge's Kickin' Chimaerok Chops",
+   "name_es": "Fabulosas chuletillas de quimerok de Dirge",
+   "quality": 1,
+   "icon": "inv_misc_food_65",
+   "produced_by": [
+    25659
+   ]
+  },
+  "21024": {
+   "id": 21024,
+   "name_en": "Chimaerok Tenderloin",
+   "name_es": "Solomillo de Quimerok",
+   "quality": 1,
+   "icon": "inv_misc_food_70"
+  },
+  "21071": {
+   "id": 21071,
+   "name_en": "Raw Sagefish",
+   "name_es": "Sabiola cruda",
+   "quality": 1,
+   "icon": "inv_misc_fish_20"
+  },
+  "21072": {
+   "id": 21072,
+   "name_en": "Smoked Sagefish",
+   "name_es": "Sabiola ahumada",
+   "quality": 1,
+   "icon": "inv_misc_fish_20",
+   "produced_by": [
+    25704
+   ]
+  },
+  "21153": {
+   "id": 21153,
+   "name_en": "Raw Greater Sagefish",
+   "name_es": "Sabiola cruda superior",
+   "quality": 1,
+   "icon": "inv_misc_fish_21"
+  },
   "21154": {
    "id": 21154,
    "name_en": "Festival Dress",
@@ -3490,6 +5016,16 @@
    "icon": "inv_chest_cloth_56",
    "produced_by": [
     26403
+   ]
+  },
+  "21217": {
+   "id": 21217,
+   "name_en": "Sagefish Delight",
+   "name_es": "Delicia de sabiolas",
+   "quality": 1,
+   "icon": "inv_misc_fish_21",
+   "produced_by": [
+    25954
    ]
   },
   "21340": {
@@ -4093,6 +5629,327 @@
    "quality": 2,
    "icon": "inv_ingot_livingsteel",
    "crafted_by_other_profession": "mining"
+  },
+  "249796": {
+   "id": 249796,
+   "name_en": "Hyjal Berries",
+   "name_es": "Bayas de Hyjal",
+   "quality": 1,
+   "icon": "inv_misc_food_40"
+  },
+  "249865": {
+   "id": 249865,
+   "name_en": "Peace Tea",
+   "name_es": "Té de paz",
+   "quality": 1,
+   "icon": "inv_drink_15",
+   "produced_by": [
+    1249957
+   ]
+  },
+  "249866": {
+   "id": 249866,
+   "name_en": "Royal Tea",
+   "name_es": "Té regio",
+   "quality": 1,
+   "icon": "inv_drink_15",
+   "produced_by": [
+    1249958
+   ]
+  },
+  "249867": {
+   "id": 249867,
+   "name_en": "Root Tea",
+   "name_es": "Té de raíz",
+   "quality": 1,
+   "icon": "inv_drink_15",
+   "produced_by": [
+    1249959
+   ]
+  },
+  "249868": {
+   "id": 249868,
+   "name_en": "Triage Tea",
+   "name_es": "Té reconstituyente",
+   "quality": 1,
+   "icon": "inv_drink_15",
+   "produced_by": [
+    1249960
+   ]
+  },
+  "249869": {
+   "id": 249869,
+   "name_en": "Sunny Tea",
+   "name_es": "Té soleado",
+   "quality": 1,
+   "icon": "inv_drink_15",
+   "produced_by": [
+    1249961
+   ]
+  },
+  "249870": {
+   "id": 249870,
+   "name_en": "Sage's Tea",
+   "name_es": "Té de salvia",
+   "quality": 1,
+   "icon": "inv_drink_15",
+   "produced_by": [
+    1249962
+   ]
+  },
+  "249871": {
+   "id": 249871,
+   "name_en": "Venomous Smoothie",
+   "name_es": "Batido venenoso",
+   "quality": 1,
+   "icon": "inv_drink_21",
+   "produced_by": [
+    1249963
+   ]
+  },
+  "249872": {
+   "id": 249872,
+   "name_en": "Slimy Smoothie",
+   "name_es": "Batido baboso",
+   "quality": 1,
+   "icon": "inv_drink_15_color03",
+   "produced_by": [
+    1249964
+   ]
+  },
+  "249873": {
+   "id": 249873,
+   "name_en": "Mrrggl Smrrthle",
+   "name_es": "Mrrgltido",
+   "quality": 1,
+   "icon": "inv_drink_21_color01",
+   "produced_by": [
+    1249965
+   ]
+  },
+  "249874": {
+   "id": 249874,
+   "name_en": "Calcified Smoothie",
+   "name_es": "Batido calcificado",
+   "quality": 1,
+   "icon": "inv_drink_15_color01",
+   "produced_by": [
+    1249966
+   ]
+  },
+  "249875": {
+   "id": 249875,
+   "name_en": "Spicy Smoothie",
+   "name_es": "Batido picante",
+   "quality": 1,
+   "icon": "inv_drink_21_color04",
+   "produced_by": [
+    1249967
+   ]
+  },
+  "249876": {
+   "id": 249876,
+   "name_en": "Wicked Smoothie",
+   "name_es": "Batido perverso",
+   "quality": 1,
+   "icon": "inv_drink_15_color04",
+   "produced_by": [
+    1249968
+   ]
+  },
+  "250065": {
+   "id": 250065,
+   "name_en": "Savory Stag Sliders",
+   "name_es": "Minihamburguesas de venado sabrosas",
+   "quality": 1,
+   "icon": "inv_misc_food_122_steak",
+   "produced_by": [
+    1250142
+   ]
+  },
+  "250066": {
+   "id": 250066,
+   "name_en": "Soaring Pamplona",
+   "name_es": "Pamplona rasante",
+   "quality": 1,
+   "icon": "inv_misc_food_meat_cooked_05",
+   "produced_by": [
+    1250143
+   ]
+  },
+  "250067": {
+   "id": 250067,
+   "name_en": "Bat Hachee",
+   "name_es": "Hachee de murciélago",
+   "quality": 1,
+   "icon": "inv_misc_food_115_condorsoup",
+   "produced_by": [
+    1250144
+   ]
+  },
+  "250068": {
+   "id": 250068,
+   "name_en": "Savory Turtle Stew",
+   "name_es": "Estofado de tortuga sabroso",
+   "quality": 1,
+   "icon": "inv_misc_food_cooked_braisedturtle",
+   "produced_by": [
+    1250145
+   ]
+  },
+  "250069": {
+   "id": 250069,
+   "name_en": "Flank au Poivre",
+   "name_es": "Carne de falda au Poivre",
+   "quality": 1,
+   "icon": "inv_misc_food_meat_cooked_06",
+   "produced_by": [
+    1250146
+   ]
+  },
+  "250070": {
+   "id": 250070,
+   "name_en": "Bear Bruscitti",
+   "name_es": "Bruscitti de oso",
+   "quality": 1,
+   "icon": "inv_misc_food_legion_fighterchow",
+   "produced_by": [
+    1250147
+   ]
+  },
+  "250071": {
+   "id": 250071,
+   "name_en": "Steaming Stag Steak",
+   "name_es": "Filete de venado humeante",
+   "quality": 1,
+   "icon": "inv_misc_food_meat_cooked_01",
+   "produced_by": [
+    1250148
+   ]
+  },
+  "250072": {
+   "id": 250072,
+   "name_en": "Swiftstrike Steak",
+   "name_es": "Filete Golpeveloz",
+   "quality": 1,
+   "icon": "inv_misc_food_49",
+   "produced_by": [
+    1250149
+   ]
+  },
+  "250073": {
+   "id": 250073,
+   "name_en": "Raging Raptor Ribs",
+   "name_es": "Costillas de raptor picantes",
+   "quality": 1,
+   "icon": "inv_misc_food_legion_spicedribroast",
+   "produced_by": [
+    1250150
+   ]
+  },
+  "250074": {
+   "id": 250074,
+   "name_en": "Bear Brisket",
+   "name_es": "Costilla de oso",
+   "quality": 1,
+   "icon": "inv_misc_food_47",
+   "produced_by": [
+    1250151
+   ]
+  },
+  "250075": {
+   "id": 250075,
+   "name_en": "Prehistoric Pulled Raptor",
+   "name_es": "Carne mechada de raptor prehistórico",
+   "quality": 1,
+   "icon": "inv_misc_food_124_skewer",
+   "produced_by": [
+    1250152
+   ]
+  },
+  "250076": {
+   "id": 250076,
+   "name_en": "Raptor Rouladen",
+   "name_es": "Rollo de carne de raptor",
+   "quality": 1,
+   "icon": "inv_misc_food_meat_cooked_07",
+   "produced_by": [
+    1250153
+   ]
+  },
+  "250077": {
+   "id": 250077,
+   "name_en": "Twice-Spiced Raptor Slice",
+   "name_es": "Filete de raptor con dos especias",
+   "quality": 1,
+   "icon": "inv_misc_food_legion_saltpeppershank",
+   "produced_by": [
+    1250154
+   ]
+  },
+  "250078": {
+   "id": 250078,
+   "name_en": "Giant Scrambled Eggs",
+   "name_es": "Huevos gigantes revueltos",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    1250155
+   ]
+  },
+  "250079": {
+   "id": 250079,
+   "name_en": "Tasty Raptor Bites",
+   "name_es": "Pinchitos de raptor sabrosos",
+   "quality": 1,
+   "icon": "inv_misc_food_68",
+   "produced_by": [
+    1250156
+   ]
+  },
+  "250080": {
+   "id": 250080,
+   "name_en": "Breakfast Omelette",
+   "name_es": "Tortilla de desayuno",
+   "quality": 1,
+   "icon": "inv_misc_food_cooked_fishcake",
+   "produced_by": [
+    1250157
+   ]
+  },
+  "250081": {
+   "id": 250081,
+   "name_en": "Clam Linguine",
+   "name_es": "Linguini de almejas",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    1250158
+   ]
+  },
+  "251524": {
+   "id": 251524,
+   "name_en": "Whimsyfin",
+   "name_es": "Aletantojo",
+   "quality": 1,
+   "icon": "inv_misc_fish_68"
+  },
+  "251525": {
+   "id": 251525,
+   "name_en": "Savory Whimsyfin Delight",
+   "name_es": "Delicia de aletantojo sabrosa",
+   "quality": 1,
+   "icon": "inv_misc_fish_69",
+   "produced_by": [
+    1252566
+   ]
+  },
+  "252948": {
+   "id": 252948,
+   "name_en": "Cleansed Felbloom",
+   "name_es": "Brotevil purificado",
+   "quality": 1,
+   "icon": "inv_collections_armor_flowerbracelet_a_01"
   },
   "253664": {
    "id": 253664,
@@ -5394,6 +7251,26 @@
     1257495
    ]
   },
+  "263509": {
+   "id": 263509,
+   "name_en": "Skywall Souffle",
+   "name_es": "Suflé del Muro Celeste",
+   "quality": 1,
+   "icon": "inv_misc_food_cooked_fishcake",
+   "produced_by": [
+    1270633
+   ]
+  },
+  "263512": {
+   "id": 263512,
+   "name_en": "Pincer Bites",
+   "name_es": "Pinchitos de cangrejo",
+   "quality": 1,
+   "icon": "inv_misc_claw_deepcrab_purple",
+   "produced_by": [
+    1270635
+   ]
+  },
   "266140": {
    "id": 266140,
    "name_en": "Scholomance Ritual Candle",
@@ -5427,6 +7304,23 @@
    "produced_by": [
     1277784
    ]
+  },
+  "267341": {
+   "id": 267341,
+   "name_en": "Sweetpaw Jam",
+   "name_es": "Mermelada patadulce",
+   "quality": 1,
+   "icon": "inv_misc_bowl_01",
+   "produced_by": [
+    1294014
+   ]
+  },
+  "272941": {
+   "id": 272941,
+   "name_en": "Thick Logs",
+   "name_es": "Troncos gruesos",
+   "quality": 1,
+   "icon": "inv_tradeskillitem_03"
   },
   "273128": {
    "id": 273128,
@@ -5608,6 +7502,26 @@
    "name_es": "Esencia maleable de la Naturaleza",
    "quality": 4,
    "icon": "ability_druid_cyclone"
+  },
+  "274971": {
+   "id": 274971,
+   "name_en": "Briny Seafood Stew",
+   "name_es": "Estofado de marisco salobre",
+   "quality": 1,
+   "icon": "inv_misc_food_154_fish_77green",
+   "produced_by": [
+    1295805
+   ]
+  },
+  "274976": {
+   "id": 274976,
+   "name_en": "Plain Ol' Paletusk",
+   "name_es": "Colmillopálido sencillo",
+   "quality": 1,
+   "icon": "inv_misc_food_16",
+   "produced_by": [
+    1295834
+   ]
   },
   "275604": {
    "id": 275604,
@@ -5959,6 +7873,16 @@
     1263032
    ]
   },
+  "279957": {
+   "id": 279957,
+   "name_en": "Cookie's Feast",
+   "name_es": "Festín de Cocinitas",
+   "quality": 1,
+   "icon": "inv_cooking_80_majorfeast",
+   "produced_by": [
+    1262978
+   ]
+  },
   "279959": {
    "id": 279959,
    "name_en": "Loom",
@@ -5967,6 +7891,16 @@
    "icon": "inv_tailoring_80_tidespraylinen",
    "produced_by": [
     1263080
+   ]
+  },
+  "279961": {
+   "id": 279961,
+   "name_en": "Journeyman Campfire Kit",
+   "name_es": "Equipo de hoguera de oficial",
+   "quality": 1,
+   "icon": "inv_camelot_camping_welcomingcampfire",
+   "produced_by": [
+    1283400
    ]
   },
   "279972": {
@@ -5989,6 +7923,16 @@
     1263425
    ]
   },
+  "279974": {
+   "id": 279974,
+   "name_en": "Expert Campfire Kit",
+   "name_es": "Equipo de hoguera de experto",
+   "quality": 1,
+   "icon": "inv_camelot_camping_welcomingcampfire",
+   "produced_by": [
+    1291341
+   ]
+  },
   "279976": {
    "id": 279976,
    "name_en": "Enchanted Lute",
@@ -5997,6 +7941,27 @@
    "icon": "inv_10_enchanting2_magicswirl_bronze",
    "produced_by": [
     1230643
+   ]
+  },
+  "279981": {
+   "id": 279981,
+   "name_en": "Basic Campfire Kit",
+   "name_es": "Equipo de hoguera básica",
+   "quality": 1,
+   "icon": "inv_camelot_camping_welcomingcampfire",
+   "produced_by": [
+    1229737,
+    1229737
+   ]
+  },
+  "279982": {
+   "id": 279982,
+   "name_en": "Iron Oven",
+   "name_es": "Horno de hierro",
+   "quality": 1,
+   "icon": "achievement_cooking_masteroftheoven",
+   "produced_by": [
+    1263067
    ]
   },
   "279985": {
@@ -6018,9 +7983,5704 @@
    "produced_by": [
     1263082
    ]
+  },
+  "286152": {
+   "id": 286152,
+   "name_en": "Plated Armorfish",
+   "name_es": "Pez coraza de placas",
+   "quality": 1,
+   "icon": "inv_misc_fish_04",
+   "produced_by": [
+    1319313
+   ]
   }
  },
  "recipes": [
+  {
+   "id": 1255241,
+   "profession": "cooking",
+   "name_en": "Cleansing Stew",
+   "name_es": "Estofado purificador",
+   "category": "Everyday Meals",
+   "change_vs_classic": "New in Forever",
+   "skill": {},
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 252948,
+     "qty": 1
+    },
+    {
+     "item_id": 5471,
+     "qty": 1
+    },
+    {
+     "item_id": 12207,
+     "qty": 1
+    }
+   ],
+   "output": null,
+   "verification": {
+    "status": "revisar",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 1229737,
+   "profession": "cooking",
+   "name_en": "Basic Campfire",
+   "name_es": "Hoguera básica",
+   "category": "Camping",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 1,
+    "yellow": 1,
+    "green": 3,
+    "grey": 5
+   },
+   "learned_from": "With the profession",
+   "recipe_item": null,
+   "requires": null,
+   "tools": [
+    "Flint and Tinder"
+   ],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 4470,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 279981,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1229737,
+   "profession": "cooking",
+   "name_en": "Basic Campfire",
+   "name_es": "Hoguera básica",
+   "category": "Other",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 25,
+    "green": 50,
+    "grey": 75
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": null,
+   "tools": [
+    "Flint and Tinder"
+   ],
+   "effect_only": true,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 4470,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 279981,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 1249957,
+   "profession": "cooking",
+   "name_en": "Peace Tea",
+   "name_es": "Té de paz",
+   "category": "Soothing Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 25,
+    "yellow": 30,
+    "green": 37,
+    "grey": 45
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Peace Tea",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 159,
+     "qty": 1
+    },
+    {
+     "item_id": 2447,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 249865,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1270633,
+   "profession": "cooking",
+   "name_en": "Skywall Souffle",
+   "name_es": "Suflé del Muro Celeste",
+   "category": "Stamina Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 25,
+    "yellow": 30,
+    "green": 37,
+    "grey": 45
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Skywall Souffle",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6889,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 263509,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249963,
+   "profession": "cooking",
+   "name_en": "Venomous Smoothie",
+   "name_es": "Batido venenoso",
+   "category": "Delightful Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 25,
+    "yellow": 30,
+    "green": 37,
+    "grey": 45
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Venomous Smoothie",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 159,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    },
+    {
+     "item_id": 1475,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 249871,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250156,
+   "profession": "cooking",
+   "name_en": "Tasty Raptor Bites",
+   "name_es": "Pinchitos de raptor sabrosos",
+   "category": "Intellect Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 25,
+    "yellow": 35,
+    "green": 55,
+    "grey": 75
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Tasty Raptor Bites",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3685,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 250079,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1270635,
+   "profession": "cooking",
+   "name_en": "Pincer Bites",
+   "name_es": "Pinchitos de cangrejo",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 35,
+    "yellow": 40,
+    "green": 47,
+    "grey": 55
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Pincer Bites",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2675,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 263512,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7751,
+   "profession": "cooking",
+   "name_en": "Brilliant Smallfish",
+   "name_es": "Pececito brillante",
+   "category": "Attack Power Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 1,
+    "yellow": 45,
+    "green": 65,
+    "grey": 85
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Brilliant Smallfish",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6291,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 6290,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2538,
+   "profession": "cooking",
+   "name_en": "Charred Wolf Meat",
+   "name_es": "Carne de lobo carbonizada",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 1,
+    "yellow": 45,
+    "green": 65,
+    "grey": 85
+   },
+   "learned_from": "With the profession",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2672,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2679,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15935,
+   "profession": "cooking",
+   "name_en": "Crispy Bat Wing",
+   "name_es": "Ala crocante de murciélago",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 1,
+    "yellow": 45,
+    "green": 65,
+    "grey": 85
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Crispy Bat Wing",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12223,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 12224,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 21143,
+   "profession": "cooking",
+   "name_en": "Gingerbread Cookie",
+   "name_es": "Galleta de jengibre",
+   "category": "Winter Veil Treats",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 1,
+    "yellow": 45,
+    "green": 65,
+    "grey": 85
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Gingerbread Cookie",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6889,
+     "qty": 1
+    },
+    {
+     "item_id": 17194,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 17197,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 8604,
+   "profession": "cooking",
+   "name_en": "Herb Baked Egg",
+   "name_es": "Huevo cocido con hierbas",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 1,
+    "yellow": 45,
+    "green": 65,
+    "grey": 85
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Herb Baked Egg",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6889,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 6888,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2540,
+   "profession": "cooking",
+   "name_en": "Roasted Boar Meat",
+   "name_es": "Carne de jabalí a la brasa",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 1,
+    "yellow": 45,
+    "green": 65,
+    "grey": 85
+   },
+   "learned_from": "With the profession",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 769,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2681,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7752,
+   "profession": "cooking",
+   "name_en": "Slitherskin Mackerel",
+   "name_es": "Caballa de piel escurridiza",
+   "category": "Attack Power Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 1,
+    "yellow": 45,
+    "green": 65,
+    "grey": 85
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Slitherskin Mackerel",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6303,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 787,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6412,
+   "profession": "cooking",
+   "name_en": "Kaldorei Spider Kabob",
+   "name_es": "Kebab de araña Kaldorei",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 10,
+    "yellow": 50,
+    "green": 70,
+    "grey": 90
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Kaldorei Spider Kabob",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 5465,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5472,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2539,
+   "profession": "cooking",
+   "name_en": "Spiced Wolf Meat",
+   "name_es": "Carne de lobo picante",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 50,
+    "green": 70,
+    "grey": 90
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2672,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2680,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 2795,
+   "profession": "cooking",
+   "name_en": "Beer Basted Boar Ribs",
+   "name_es": "Costillas de jabalí rociadas con cerveza",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 25,
+    "yellow": 60,
+    "green": 80,
+    "grey": 100
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Beer Basted Boar Ribs",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2886,
+     "qty": 1
+    },
+    {
+     "item_id": 2894,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2888,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6413,
+   "profession": "cooking",
+   "name_en": "Scorpid Surprise",
+   "name_es": "Sorpresa de escórpido",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 20,
+    "yellow": 60,
+    "green": 80,
+    "grey": 100
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Scorpid Surprise",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 5466,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5473,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 21144,
+   "profession": "cooking",
+   "name_en": "Egg Nog",
+   "name_es": "Huevo cocido",
+   "category": "Winter Veil Treats",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 35,
+    "yellow": 75,
+    "green": 95,
+    "grey": 115
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Egg Nog",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6889,
+     "qty": 1
+    },
+    {
+     "item_id": 1179,
+     "qty": 1
+    },
+    {
+     "item_id": 17196,
+     "qty": 1
+    },
+    {
+     "item_id": 17194,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 17198,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6414,
+   "profession": "cooking",
+   "name_en": "Roasted Kodo Meat",
+   "name_es": "Carne de kodo a la brasa",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 35,
+    "yellow": 75,
+    "green": 95,
+    "grey": 115
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Roasted Kodo Meat",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 5467,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5474,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250157,
+   "profession": "cooking",
+   "name_en": "Breakfast Omelette",
+   "name_es": "Tortilla de desayuno",
+   "category": "Stamina Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 75,
+    "yellow": 80,
+    "green": 87,
+    "grey": 95
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Breakfast Omelette",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6889,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 250080,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1270632,
+   "profession": "cooking",
+   "name_en": "Critter Cookie",
+   "name_es": "Galleta con forma de alimaña",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": null,
+    "yellow": 80,
+    "green": 82,
+    "grey": 85
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 10284,
+     "qty": 5
+    }
+   ],
+   "output": null,
+   "verification": {
+    "status": "revisar",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 8607,
+   "profession": "cooking",
+   "name_en": "Smoked Bear Meat",
+   "name_es": "Carne de oso",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 40,
+    "yellow": 80,
+    "green": 100,
+    "grey": 120
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Smoked Bear Meat",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3173,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 6890,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6499,
+   "profession": "cooking",
+   "name_en": "Boiled Clams",
+   "name_es": "Almejas hervidas",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 5503,
+     "qty": 1
+    },
+    {
+     "item_id": 159,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5525,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 2541,
+   "profession": "cooking",
+   "name_en": "Coyote Steak",
+   "name_es": "Chuleta de coyote",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2673,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2684,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 6415,
+   "profession": "cooking",
+   "name_en": "Fillet of Frenzy",
+   "name_es": "Filete de pez furia",
+   "category": "Fisherman's Delights",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 50,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Fillet of Frenzy",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 5468,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5476,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2542,
+   "profession": "cooking",
+   "name_en": "Goretusk Liver Pie",
+   "name_es": "Pastel de hígado de dentosangre",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 50,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Goretusk Liver Pie",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 723,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 724,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7754,
+   "profession": "cooking",
+   "name_en": "Loch Frenzy Delight",
+   "name_es": "Delicia de merluza del Loch",
+   "category": "Fisherman's Delights",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 50,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Loch Frenzy Delight",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6317,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 6316,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7753,
+   "profession": "cooking",
+   "name_en": "Longjaw Mud Snapper",
+   "name_es": "Pargo de lodo boquilargo",
+   "category": "Attack Power Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 50,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Longjaw Mud Snapper",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6289,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 4592,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7827,
+   "profession": "cooking",
+   "name_en": "Rainbow Fin Albacore",
+   "name_es": "Atún blanco arco iris",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 50,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Rainbow Fin Albacore",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6361,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5095,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6416,
+   "profession": "cooking",
+   "name_en": "Strider Stew",
+   "name_es": "Estofado de zancudo",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 50,
+    "yellow": 90,
+    "green": 110,
+    "grey": 130
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Strider Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 5469,
+     "qty": 1
+    },
+    {
+     "item_id": 4536,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5477,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1283400,
+   "profession": "cooking",
+   "name_en": "Journeyman Campfire",
+   "name_es": "Hoguera de oficial",
+   "category": "Camping",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 90,
+    "yellow": 95,
+    "green": 95,
+    "grey": 95
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Blueprint: Journeyman Campfire",
+   "requires": null,
+   "tools": [
+    "Flint and Tinder"
+   ],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 11291,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 279961,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3371,
+   "profession": "cooking",
+   "name_en": "Blood Sausage",
+   "name_es": "Morcilla",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 60,
+    "yellow": 100,
+    "green": 120,
+    "grey": 140
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Blood Sausage",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 3173,
+     "qty": 1
+    },
+    {
+     "item_id": 3172,
+     "qty": 1
+    },
+    {
+     "item_id": 3174,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3220,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 9513,
+   "profession": "cooking",
+   "name_en": "Thistle Tea",
+   "name_es": "Te de cardo",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 60,
+    "yellow": 100,
+    "green": 120,
+    "grey": 140
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Thistle Tea",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2452,
+     "qty": 1
+    },
+    {
+     "item_id": 159,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 7676,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249958,
+   "profession": "cooking",
+   "name_en": "Royal Tea",
+   "name_es": "Té regio",
+   "category": "Soothing Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 100,
+    "yellow": 105,
+    "green": 115,
+    "grey": 125
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Royal Tea",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1179,
+     "qty": 1
+    },
+    {
+     "item_id": 785,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 249866,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249964,
+   "profession": "cooking",
+   "name_en": "Slimy Smoothie",
+   "name_es": "Batido baboso",
+   "category": "Delightful Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 100,
+    "yellow": 105,
+    "green": 112,
+    "grey": 120
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Slimy Smoothie",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1179,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 2
+    },
+    {
+     "item_id": 3174,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 249872,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2544,
+   "profession": "cooking",
+   "name_en": "Crab Cake",
+   "name_es": "Pastel de cangrejo",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 115,
+    "green": 135,
+    "grey": 155
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2674,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2683,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 1250154,
+   "profession": "cooking",
+   "name_en": "Twice-Spiced Raptor Slice",
+   "name_es": "Filete de raptor con dos especias",
+   "category": "Intellect Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 75,
+    "yellow": 115,
+    "green": 132,
+    "grey": 150
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Twice-Spiced Raptor Slice",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12184,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 250077,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2543,
+   "profession": "cooking",
+   "name_en": "Westfall Stew",
+   "name_es": "Estofado de Páramos de Poniente",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 75,
+    "yellow": 115,
+    "green": 135,
+    "grey": 155
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Westfall Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 729,
+     "qty": 1
+    },
+    {
+     "item_id": 730,
+     "qty": 1
+    },
+    {
+     "item_id": 731,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 733,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3370,
+   "profession": "cooking",
+   "name_en": "Crocolisk Steak",
+   "name_es": "Filete de crocolisco",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 80,
+    "yellow": 120,
+    "green": 140,
+    "grey": 160
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Crocolisk Steak",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2924,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3662,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2546,
+   "profession": "cooking",
+   "name_en": "Dry Pork Ribs",
+   "name_es": "Costillas de cerdo secas",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 120,
+    "green": 140,
+    "grey": 160
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2677,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2687,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 25704,
+   "profession": "cooking",
+   "name_en": "Smoked Sagefish",
+   "name_es": "Sabiola ahumada",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 80,
+    "yellow": 120,
+    "green": 140,
+    "grey": 160
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Smoked Sagefish",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 21071,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 21072,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2545,
+   "profession": "cooking",
+   "name_en": "Cooked Crab Claw",
+   "name_es": "Pinza de cangrejo cocida",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 85,
+    "yellow": 125,
+    "green": 145,
+    "grey": 165
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Cooked Crab Claw",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2675,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2682,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 8238,
+   "profession": "cooking",
+   "name_en": "Savory Deviate Delight",
+   "name_es": "Delicia sobrosa retorcida",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 85,
+    "yellow": 125,
+    "green": 145,
+    "grey": 165
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Savory Deviate Delight",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6522,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 6657,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1252566,
+   "profession": "cooking",
+   "name_en": "Savory Whimsyfin Delight",
+   "name_es": "Delicia de aletantojo sabrosa",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 85,
+    "yellow": 125,
+    "green": 145,
+    "grey": 165
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Savory Whimsyfin Delight",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 251524,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 251525,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6501,
+   "profession": "cooking",
+   "name_en": "Clam Chowder",
+   "name_es": "Sopa de almejas",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 90,
+    "yellow": 130,
+    "green": 150,
+    "grey": 170
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Clam Chowder",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 5503,
+     "qty": 1
+    },
+    {
+     "item_id": 1179,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5526,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6417,
+   "profession": "cooking",
+   "name_en": "Dig Rat Stew",
+   "name_es": "Estofado de ratas de excavación",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 90,
+    "yellow": 130,
+    "green": 150,
+    "grey": 170
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Dig Rat Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 5051,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5478,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3372,
+   "profession": "cooking",
+   "name_en": "Murloc Fin Soup",
+   "name_es": "Sopa de aleta de múrloc",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 90,
+    "yellow": 130,
+    "green": 150,
+    "grey": 170
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Murloc Fin Soup",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1468,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3663,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2548,
+   "profession": "cooking",
+   "name_en": "Succulent Pork Ribs",
+   "name_es": "Costillas de cerdo suculentas",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 110,
+    "yellow": 130,
+    "green": 150,
+    "grey": 170
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Succulent Pork Ribs",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2677,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 2685,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249965,
+   "profession": "cooking",
+   "name_en": "Mrrggl Smrrthle",
+   "name_es": "Mrrgltido",
+   "category": "Delightful Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 125,
+    "yellow": 135,
+    "green": 140,
+    "grey": 145
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Mrrggl Smrrthle",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1205,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 2
+    },
+    {
+     "item_id": 1468,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 249873,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2547,
+   "profession": "cooking",
+   "name_en": "Redridge Goulash",
+   "name_es": "Estofado de Crestagrana",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 100,
+    "yellow": 135,
+    "green": 155,
+    "grey": 175
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Redridge Goulash",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1081,
+     "qty": 1
+    },
+    {
+     "item_id": 1080,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 1082,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7755,
+   "profession": "cooking",
+   "name_en": "Bristle Whisker Catfish",
+   "name_es": "Siluro mostacherizo",
+   "category": "Fisherman's Delights",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 100,
+    "yellow": 140,
+    "green": 160,
+    "grey": 180
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Bristle Whisker Catfish",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6308,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 4593,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6418,
+   "profession": "cooking",
+   "name_en": "Crispy Lizard Tail",
+   "name_es": "Cola de lagarto crujiente",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 100,
+    "yellow": 140,
+    "green": 160,
+    "grey": 180
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Crispy Lizard Tail",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 5470,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5479,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 2549,
+   "profession": "cooking",
+   "name_en": "Seasoned Wolf Kabob",
+   "name_es": "Kebab de lobo sazonado",
+   "category": "Agility Food",
+   "change_vs_classic": "Changed from Classic",
+   "skill": {
+    "orange": 100,
+    "yellow": 140,
+    "green": 160,
+    "grey": 180
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Seasoned Wolf Kabob",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 3,
+   "reagents": [
+    {
+     "item_id": 1015,
+     "qty": 2
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 1017,
+    "qty": 3
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1262978,
+   "profession": "cooking",
+   "name_en": "Cookie's Feast",
+   "name_es": "Festín de Cocinitas",
+   "category": "Camping",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 140,
+    "yellow": 145,
+    "green": 145,
+    "grey": 145
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Blueprint: Cookie's Feast",
+   "requires": null,
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12037,
+     "qty": 2
+    },
+    {
+     "item_id": 12204,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 279957,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3397,
+   "profession": "cooking",
+   "name_en": "Big Bear Steak",
+   "name_es": "Chuleta grande de oso",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 110,
+    "yellow": 150,
+    "green": 170,
+    "grey": 190
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Big Bear Steak",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3730,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3726,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3377,
+   "profession": "cooking",
+   "name_en": "Gooey Spider Cake",
+   "name_es": "Pastel pegajoso de araña",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 110,
+    "yellow": 150,
+    "green": 170,
+    "grey": 190
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Gooey Spider Cake",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 2251,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3666,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6419,
+   "profession": "cooking",
+   "name_en": "Lean Venison",
+   "name_es": "Venado magro",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 110,
+    "yellow": 150,
+    "green": 170,
+    "grey": 190
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Lean Venison",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 5471,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 5480,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249959,
+   "profession": "cooking",
+   "name_en": "Root Tea",
+   "name_es": "Té de raíz",
+   "category": "Soothing Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 125,
+    "yellow": 155,
+    "green": 170,
+    "grey": 185
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Root Tea",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1205,
+     "qty": 1
+    },
+    {
+     "item_id": 3357,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 249867,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3373,
+   "profession": "cooking",
+   "name_en": "Crocolisk Gumbo",
+   "name_es": "Sopa de crocolisco",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 120,
+    "yellow": 160,
+    "green": 180,
+    "grey": 200
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Crocolisk Gumbo",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3667,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3664,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 24418,
+   "profession": "cooking",
+   "name_en": "Heavy Crocolisk Stew",
+   "name_es": "Guiso de crocolisco",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 150,
+    "yellow": 160,
+    "green": 180,
+    "grey": 200
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Heavy Crocolisk Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3667,
+     "qty": 2
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 20074,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 6500,
+   "profession": "cooking",
+   "name_en": "Goblin Deviled Clams",
+   "name_es": "Almejas picantes a la goblin",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 165,
+    "green": 185,
+    "grey": 205
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 5504,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 5527,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 15853,
+   "profession": "cooking",
+   "name_en": "Lean Wolf Steak",
+   "name_es": "Filete de lobo magro",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 125,
+    "yellow": 165,
+    "green": 185,
+    "grey": 205
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Lean Wolf Steak",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1015,
+     "qty": 1
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 12209,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3376,
+   "profession": "cooking",
+   "name_en": "Curiously Tasty Omelet",
+   "name_es": "Tortilla con un sabor curioso",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 130,
+    "yellow": 170,
+    "green": 190,
+    "grey": 210
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Curiously Tasty Omelet",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3685,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3665,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3398,
+   "profession": "cooking",
+   "name_en": "Hot Lion Chops",
+   "name_es": "Chuletillas de león picantes",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 125,
+    "yellow": 175,
+    "green": 195,
+    "grey": 215
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Hot Lion Chops",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3731,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3727,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249966,
+   "profession": "cooking",
+   "name_en": "Calcified Smoothie",
+   "name_es": "Batido calcificado",
+   "category": "Delightful Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 180,
+    "yellow": 185,
+    "green": 190,
+    "grey": 195
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Calcified Smoothie",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1708,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 3
+    },
+    {
+     "item_id": 5637,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 249874,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7828,
+   "profession": "cooking",
+   "name_en": "Rockscale Cod",
+   "name_es": "Bacalao piedrescama",
+   "category": "Fisherman's Delights",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 190,
+    "green": 210,
+    "grey": 230
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Rockscale Cod",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 6362,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 4594,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3399,
+   "profession": "cooking",
+   "name_en": "Tasty Lion Steak",
+   "name_es": "Chuletón de león suculento",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 150,
+    "yellow": 190,
+    "green": 210,
+    "grey": 230
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Tasty Lion Steak",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3731,
+     "qty": 2
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3728,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250155,
+   "profession": "cooking",
+   "name_en": "Giant Scrambled Eggs",
+   "name_es": "Huevos gigantes revueltos",
+   "category": "Stamina Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 175,
+    "yellow": 195,
+    "green": 207,
+    "grey": 220
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Giant Scrambled Eggs",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12207,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 250078,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249960,
+   "profession": "cooking",
+   "name_en": "Triage Tea",
+   "name_es": "Té reconstituyente",
+   "category": "Soothing Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 180,
+    "yellow": 195,
+    "green": 215,
+    "grey": 235
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Triage Tea",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1708,
+     "qty": 1
+    },
+    {
+     "item_id": 3818,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 249868,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250151,
+   "profession": "cooking",
+   "name_en": "Bear Brisket",
+   "name_es": "Costilla de oso",
+   "category": "Strength Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 175,
+    "yellow": 200,
+    "green": 210,
+    "grey": 220
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Bear Brisket",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3730,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 3
+    }
+   ],
+   "output": {
+    "item_id": 250074,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1295834,
+   "profession": "cooking",
+   "name_en": "Plain Ol' Paletusk",
+   "name_es": "Colmillopálido sencillo",
+   "category": "Strength Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 185,
+    "yellow": 200,
+    "green": 215,
+    "grey": 230
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Plain Ol' Paletusk",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 769,
+     "qty": 2
+    },
+    {
+     "item_id": 2678,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 274976,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1291341,
+   "profession": "cooking",
+   "name_en": "Expert Campfire",
+   "name_es": "Hoguera de experto",
+   "category": "Camping",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 200,
+    "yellow": 205,
+    "green": 205,
+    "grey": 205
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Blueprint: Expert Campfire",
+   "requires": null,
+   "tools": [
+    "Flint and Tinder"
+   ],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 272941,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 279974,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1247741,
+   "profession": "cooking",
+   "name_en": "Spinefin Halibut",
+   "name_es": "Mero espinoso",
+   "category": "Fisherman's Delights",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": null,
+    "yellow": 210,
+    "green": 215,
+    "grey": 220
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 8959,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 8957,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 4094,
+   "profession": "cooking",
+   "name_en": "Barbecued Buzzard Wing",
+   "name_es": "Alas de águila ratonera a la parrilla",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Barbecued Buzzard Wing",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3404,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 4457,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15863,
+   "profession": "cooking",
+   "name_en": "Carrion Surprise",
+   "name_es": "Sorpresa de carroña",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Carrion Surprise",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12037,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 12213,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 7213,
+   "profession": "cooking",
+   "name_en": "Giant Clam Scorcho",
+   "name_es": "Almeja gigante a la brasa",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Giant Clam Scorcho",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 4655,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 6038,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 13028,
+   "profession": "cooking",
+   "name_en": "Goldthorn Tea",
+   "name_es": "Té espina de oro",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 4,
+   "reagents": [
+    {
+     "item_id": 3821,
+     "qty": 1
+    },
+    {
+     "item_id": 159,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 10841,
+    "qty": 4
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 15856,
+   "profession": "cooking",
+   "name_en": "Hot Wolf Ribs",
+   "name_es": "Costillas de lobo cocidas",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Hot Wolf Ribs",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12203,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13851,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15861,
+   "profession": "cooking",
+   "name_en": "Jungle Stew",
+   "name_es": "Estofado de la selva",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Jungle Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 12202,
+     "qty": 1
+    },
+    {
+     "item_id": 159,
+     "qty": 1
+    },
+    {
+     "item_id": 4536,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 12212,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 20916,
+   "profession": "cooking",
+   "name_en": "Mithril Headed Trout",
+   "name_es": "Trucha cabeza de mitril",
+   "category": "Attack Power Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Mithril Head Trout",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 8365,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 8364,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15865,
+   "profession": "cooking",
+   "name_en": "Mystery Stew",
+   "name_es": "Guisado misterioso",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Mystery Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12037,
+     "qty": 1
+    },
+    {
+     "item_id": 2596,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 12214,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15855,
+   "profession": "cooking",
+   "name_en": "Roast Raptor",
+   "name_es": "Raptor a la brasa",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Roast Raptor",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12184,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 12210,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 25954,
+   "profession": "cooking",
+   "name_en": "Sagefish Delight",
+   "name_es": "Delicia de sabiola",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Sagefish Delight",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 21153,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 21217,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 3400,
+   "profession": "cooking",
+   "name_en": "Soothing Turtle Bisque",
+   "name_es": "Sopa de tortuga reconfortante",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 175,
+    "yellow": 215,
+    "green": 235,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Soothing Turtle Bisque",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3712,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 3729,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249967,
+   "profession": "cooking",
+   "name_en": "Spicy Smoothie",
+   "name_es": "Batido picante",
+   "category": "Delightful Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 200,
+    "yellow": 215,
+    "green": 220,
+    "grey": 225
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Spicy Smoothie",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1645,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 3
+    },
+    {
+     "item_id": 4402,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 249875,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1295805,
+   "profession": "cooking",
+   "name_en": "Briny Seafood Stew",
+   "name_es": "Estofado de marisco salobre",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 200,
+    "yellow": 220,
+    "green": 230,
+    "grey": 240
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Briny Seafood Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 730,
+     "qty": 2
+    },
+    {
+     "item_id": 12206,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 274971,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249961,
+   "profession": "cooking",
+   "name_en": "Sunny Tea",
+   "name_es": "Té soleado",
+   "category": "Soothing Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 200,
+    "yellow": 220,
+    "green": 235,
+    "grey": 250
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Sunny Tea",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 1645,
+     "qty": 1
+    },
+    {
+     "item_id": 8838,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 249869,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250153,
+   "profession": "cooking",
+   "name_en": "Raptor Rouladen",
+   "name_es": "Rollo de carne de raptor",
+   "category": "Intellect Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 225,
+    "yellow": 230,
+    "green": 237,
+    "grey": 245
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Raptor Rouladen",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12184,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 250076,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250142,
+   "profession": "cooking",
+   "name_en": "Savory Stag Sliders",
+   "name_es": "Minihamburguesas de venado sabrosas",
+   "category": "Strength Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 225,
+    "yellow": 230,
+    "green": 237,
+    "grey": 245
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Savory Stag Sliders",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 5471,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 3
+    }
+   ],
+   "output": {
+    "item_id": 250065,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15906,
+   "profession": "cooking",
+   "name_en": "Dragonbreath Chili",
+   "name_es": "Chili de aliento de dragón",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 200,
+    "yellow": 240,
+    "green": 260,
+    "grey": 280
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Dragonbreath Chili",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12037,
+     "qty": 1
+    },
+    {
+     "item_id": 4402,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 12217,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15910,
+   "profession": "cooking",
+   "name_en": "Heavy Kodo Stew",
+   "name_es": "Estofado pesado de kodo",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 200,
+    "yellow": 240,
+    "green": 260,
+    "grey": 280
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Heavy Kodo Stew",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 12204,
+     "qty": 2
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    },
+    {
+     "item_id": 159,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 12215,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 21175,
+   "profession": "cooking",
+   "name_en": "Spider Sausage",
+   "name_es": "Salchicha de araña",
+   "category": "Everyday Meals",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 240,
+    "green": 260,
+    "grey": 280
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12205,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 17222,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
+  {
+   "id": 1319313,
+   "profession": "cooking",
+   "name_en": "Plated Armorfish",
+   "name_es": "Pez coraza de placas",
+   "category": "Armor Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 225,
+    "yellow": 245,
+    "green": 250,
+    "grey": 255
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Plated Armorfish",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13890,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 286152,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249968,
+   "profession": "cooking",
+   "name_en": "Wicked Smoothie",
+   "name_es": "Batido perverso",
+   "category": "Delightful Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 250,
+    "yellow": 255,
+    "green": 262,
+    "grey": 270
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Wicked Smoothie",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 8766,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 4
+    },
+    {
+     "item_id": 8146,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 249876,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1249962,
+   "profession": "cooking",
+   "name_en": "Sage's Tea",
+   "name_es": "Té de salvia",
+   "category": "Soothing Drinks",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 250,
+    "yellow": 260,
+    "green": 275,
+    "grey": 290
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Sage's Tea",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 8766,
+     "qty": 1
+    },
+    {
+     "item_id": 13465,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 249870,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18239,
+   "profession": "cooking",
+   "name_en": "Cooked Glossy Mightfish",
+   "name_es": "Vigorpez brilloso cocinado",
+   "category": "Attack Power Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 225,
+    "yellow": 265,
+    "green": 285,
+    "grey": 305
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Cooked Glossy Mightfish",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13754,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13927,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18241,
+   "profession": "cooking",
+   "name_en": "Filet of Redgill",
+   "name_es": "Filete de Agallarroja",
+   "category": "Fisherman's Delights",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 225,
+    "yellow": 265,
+    "green": 285,
+    "grey": 305
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Filet of Redgill",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13758,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13930,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15933,
+   "profession": "cooking",
+   "name_en": "Monster Omelet",
+   "name_es": "Mezcolanza de mosntruo",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 225,
+    "yellow": 265,
+    "green": 285,
+    "grey": 305
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Monster Omelet",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12207,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 12218,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 15915,
+   "profession": "cooking",
+   "name_en": "Spiced Chili Crab",
+   "name_es": "cangrejo al chili picante",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 225,
+    "yellow": 265,
+    "green": 285,
+    "grey": 305
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Spiced Chili Crab",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12206,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 12216,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18238,
+   "profession": "cooking",
+   "name_en": "Spotted Yellowtail",
+   "name_es": "Serviola moteada",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 225,
+    "yellow": 265,
+    "green": 285,
+    "grey": 305
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Spotted Yellowtail",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 4603,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 6887,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 22480,
+   "profession": "cooking",
+   "name_en": "Tender Wolf Steak",
+   "name_es": "Chuletón de lobo tierno",
+   "category": "Agility Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 225,
+    "yellow": 265,
+    "green": 285,
+    "grey": 305
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Tender Wolf Steak",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12208,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 18045,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 20626,
+   "profession": "cooking",
+   "name_en": "Undermine Clam Chowder",
+   "name_es": "Sopa de almejas debilitadora",
+   "category": "Stamina Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 225,
+    "yellow": 265,
+    "green": 285,
+    "grey": 305
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Undermine Clam Chowder",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 2,
+   "reagents": [
+    {
+     "item_id": 7974,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    },
+    {
+     "item_id": 1179,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 16766,
+    "qty": 2
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250144,
+   "profession": "cooking",
+   "name_en": "Bat Hachee",
+   "name_es": "Hachee de murciélago",
+   "category": "Intellect Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Bat Hachee",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12223,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 250067,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250147,
+   "profession": "cooking",
+   "name_en": "Bear Bruscitti",
+   "name_es": "Bruscitti de oso",
+   "category": "Strength Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Bear Bruscitti",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3730,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 3
+    }
+   ],
+   "output": {
+    "item_id": 250070,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250158,
+   "profession": "cooking",
+   "name_en": "Clam Linguine",
+   "name_es": "Linguini de almejas",
+   "category": "Stamina Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Clam Linguine",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 7974,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 250081,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18240,
+   "profession": "cooking",
+   "name_en": "Grilled Squid",
+   "name_es": "Calamar asado",
+   "category": "Combat Prowess Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 240,
+    "yellow": 280,
+    "green": 300,
+    "grey": 320
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Grilled Squid",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13755,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13928,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18242,
+   "profession": "cooking",
+   "name_en": "Hot Smoked Bass",
+   "name_es": "Perca ahumada",
+   "category": "Combat Prowess Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 240,
+    "yellow": 280,
+    "green": 300,
+    "grey": 320
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Hot Smoked Bass",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13756,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 13929,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250152,
+   "profession": "cooking",
+   "name_en": "Prehistoric Pulled Raptor",
+   "name_es": "Carne mechada de raptor prehistórico",
+   "category": "Intellect Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Prehistoric Pulled Raptor",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12184,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 250075,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250150,
+   "profession": "cooking",
+   "name_en": "Raging Raptor Ribs",
+   "name_es": "Costillas de raptor picantes",
+   "category": "Intellect Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 180,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Raging Raptor Ribs",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12184,
+     "qty": 2
+    },
+    {
+     "item_id": 2692,
+     "qty": 3
+    }
+   ],
+   "output": {
+    "item_id": 250073,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250145,
+   "profession": "cooking",
+   "name_en": "Savory Turtle Stew",
+   "name_es": "Estofado de tortuga sabroso",
+   "category": "Stamina Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Savory Turtle Stew",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3712,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 3
+    }
+   ],
+   "output": {
+    "item_id": 250068,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250143,
+   "profession": "cooking",
+   "name_en": "Soaring Pamplona",
+   "name_es": "Pamplona rasante",
+   "category": "Intellect Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Soaring Pamplona",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 3404,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 3
+    }
+   ],
+   "output": {
+    "item_id": 250066,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250148,
+   "profession": "cooking",
+   "name_en": "Steaming Stag Steak",
+   "name_es": "Filete de venado humeante",
+   "category": "Strength Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Steaming Stag Steak",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 5471,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 250071,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1294014,
+   "profession": "cooking",
+   "name_en": "Sweetpaw Jam",
+   "name_es": "Mermelada patadulce",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 282,
+    "grey": 285
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Sweetpaw Jam",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 249796,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 267341,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250149,
+   "profession": "cooking",
+   "name_en": "Swiftstrike Steak",
+   "name_es": "Filete Golpeveloz",
+   "category": "Agility Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 280,
+    "green": 295,
+    "grey": 310
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Swiftstrike Steak",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12202,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 2
+    }
+   ],
+   "output": {
+    "item_id": 250072,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1250146,
+   "profession": "cooking",
+   "name_en": "Flank au Poivre",
+   "name_es": "Carne de falda au Poivre",
+   "category": "Agility Food",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 275,
+    "yellow": 285,
+    "green": 300,
+    "grey": 315
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Flank au Poivre",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 12203,
+     "qty": 3
+    },
+    {
+     "item_id": 3713,
+     "qty": 3
+    }
+   ],
+   "output": {
+    "item_id": 250069,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18243,
+   "profession": "cooking",
+   "name_en": "Nightfin Soup",
+   "name_es": "Sopa de pargo nocturno",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 250,
+    "yellow": 290,
+    "green": 310,
+    "grey": 330
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Nightfin Soup",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13759,
+     "qty": 1
+    },
+    {
+     "item_id": 159,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13931,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18244,
+   "profession": "cooking",
+   "name_en": "Poached Sunscale Salmon",
+   "name_es": "Salmón solescamas salvaje",
+   "category": "Attack Power Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 250,
+    "yellow": 290,
+    "green": 310,
+    "grey": 330
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Poached Sunscale Salmon",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13760,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13932,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 1263067,
+   "profession": "cooking",
+   "name_en": "Iron Oven",
+   "name_es": "Horno de hierro",
+   "category": "Camping",
+   "change_vs_classic": "New in Forever",
+   "skill": {
+    "orange": 300,
+    "yellow": 300,
+    "green": 300,
+    "grey": 300
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Blueprint: Iron Oven",
+   "requires": null,
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 10284,
+     "qty": 10
+    },
+    {
+     "item_id": 159,
+     "qty": 5
+    },
+    {
+     "item_id": 3713,
+     "qty": 4
+    }
+   ],
+   "output": {
+    "item_id": 279982,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18247,
+   "profession": "cooking",
+   "name_en": "Baked Salmon",
+   "name_es": "Salmón al horno",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 275,
+    "yellow": 315,
+    "green": 335,
+    "grey": 355
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Baked Salmon",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13889,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13935,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18245,
+   "profession": "cooking",
+   "name_en": "Lobster Stew",
+   "name_es": "Estofado de langosta",
+   "category": "Spell Damage Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 275,
+    "yellow": 315,
+    "green": 335,
+    "grey": 355
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Lobster Stew",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13888,
+     "qty": 1
+    },
+    {
+     "item_id": 159,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13933,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 18246,
+   "profession": "cooking",
+   "name_en": "Mightfish Steak",
+   "name_es": "Filete de vigorpez",
+   "category": "Attack Power Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 275,
+    "yellow": 315,
+    "green": 335,
+    "grey": 355
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Mightfish Steak",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 13893,
+     "qty": 1
+    },
+    {
+     "item_id": 2692,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 13934,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 22761,
+   "profession": "cooking",
+   "name_en": "Runn Tum Tuber Surprise",
+   "name_es": "Sorpresa de tubérculo Runn Tum",
+   "category": "Intellect Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 275,
+    "yellow": 315,
+    "green": 335,
+    "grey": 355
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Runn Tum Tuber Surprise",
+   "requires": "Cooking Fire",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 18255,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 18254,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 25659,
+   "profession": "cooking",
+   "name_en": "Dirge's Kickin' Chimaerok Chops",
+   "name_es": "Fabulosas chuletillas de quimerok de Dirge",
+   "category": "Miscellaneous Cuisines",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": 300,
+    "yellow": 325,
+    "green": 345,
+    "grey": 365
+   },
+   "learned_from": "Recipe (item)",
+   "recipe_item": "Recipe: Dirge's Kickin' Chimaerok Chops",
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 5,
+   "reagents": [
+    {
+     "item_id": 2692,
+     "qty": 1
+    },
+    {
+     "item_id": 9061,
+     "qty": 1
+    },
+    {
+     "item_id": 8150,
+     "qty": 1
+    },
+    {
+     "item_id": 21024,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 21023,
+    "qty": 5
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": []
+   }
+  },
+  {
+   "id": 24801,
+   "profession": "cooking",
+   "name_en": "Smoked Desert Dumplings",
+   "name_es": "Torrijas al horno del desierto",
+   "category": "Strength Food",
+   "change_vs_classic": "Classic recipe",
+   "skill": {
+    "orange": null,
+    "yellow": 325,
+    "green": 345,
+    "grey": 365
+   },
+   "learned_from": "Trainer",
+   "recipe_item": null,
+   "requires": "Iron Oven",
+   "tools": [],
+   "effect_only": false,
+   "makes": 1,
+   "reagents": [
+    {
+     "item_id": 20424,
+     "qty": 1
+    },
+    {
+     "item_id": 3713,
+     "qty": 1
+    }
+   ],
+   "output": {
+    "item_id": 20452,
+    "qty": 1
+   },
+   "verification": {
+    "status": "verificado",
+    "sources": [
+     "theforeverera.com (cliente 1.60.1.71542)",
+     "wowhead.com/forever (base de datos)"
+    ],
+    "reagents_match": true,
+    "verified_on": "2026-12-25",
+    "spell_id_from": "indice wowforeverbuilds",
+    "notes": [
+     "Nivel de habilidad inicial no indicado por el cliente (entrenador): solo umbrales amarillo/verde/gris."
+    ]
+   }
+  },
   {
    "id": 7421,
    "profession": "enchanting",

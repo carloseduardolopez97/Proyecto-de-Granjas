@@ -3,7 +3,6 @@ import {
   crearCalculadora,
   estadoInicial,
   esCrafteable,
-  parsePrecio,
   formatPrecio,
   formatPorcentaje,
   generarCSV,
@@ -45,6 +44,22 @@ const CATEGORIAS = {
   Curios:    "Curiosidades",
   Staves:    "Bastones",
   Wands:     "Varitas",
+  // Cocina
+  "Everyday Meals": "Comidas del día",
+  "Agility Food": "Comida de Agilidad",
+  "Strength Food": "Comida de Fuerza",
+  "Stamina Food": "Comida de Aguante",
+  "Intellect Food": "Comida de Intelecto",
+  "Armor Food": "Comida de Armadura",
+  "Attack Power Food": "Comida de Poder de Ataque",
+  "Combat Prowess Food": "Comida de Destreza en combate",
+  "Spell Damage Food": "Comida de Daño de Hechizo",
+  "Delightful Drinks": "Bebidas deliciosas",
+  "Soothing Drinks": "Bebidas calmantes",
+  "Fisherman's Delights": "Delicias del pescador",
+  "Miscellaneous Cuisines": "Cocina variada",
+  "Winter Veil Treats": "Golosinas del Día del Velo de Invierno",
+  Other: "Otros",
 };
 
 const CAT_EMOJI = {
@@ -62,6 +77,14 @@ const CAT_EMOJI = {
   "Shield Enchants": "🔰",   "Off-Hand Enchants": "🗒️",
   "Amulet Enchants": "📿",   "Cloak Enchants": "🧥",
   Relics: "🏺",  Curios: "🔮",  Staves: "🪄",  Wands: "✨",
+  "Everyday Meals": "🍽️",
+  "Agility Food": "🏃",          "Strength Food": "💪",
+  "Stamina Food": "❤️",          "Intellect Food": "🧠",
+  "Armor Food": "🛡️",            "Attack Power Food": "⚔️",
+  "Combat Prowess Food": "🗡️",   "Spell Damage Food": "🔮",
+  "Delightful Drinks": "🥂",     "Soothing Drinks": "🍵",
+  "Fisherman's Delights": "🐟",  "Miscellaneous Cuisines": "🧑‍🍳",
+  "Winter Veil Treats": "🎄",    Other: "📦",
 };
 
 const ORIGEN     = { "Recipe (item)": "Receta (objeto)", Trainer: "Entrenador", "With the profession": "Con la profesión" };
@@ -84,15 +107,16 @@ let estado = estadoInicial();
 
 const ui = {
   tab: "tailoring",
-  cats:    { enchanting: "", tailoring: "" },
-  qs:      { enchanting: "", tailoring: "" },
-  matQs:   { enchanting: "", tailoring: "" },
-  skills:  { enchanting: null, tailoring: null },
-  ok:      { enchanting: false, tailoring: false },
-  gana:    { enchanting: false, tailoring: false },
+  cats:    { enchanting: "", tailoring: "", cooking: "" },
+  qs:      { enchanting: "", tailoring: "", cooking: "" },
+  matQs:   { enchanting: "", tailoring: "", cooking: "" },
+  skills:  { enchanting: null, tailoring: null, cooking: null },
+  ok:      { enchanting: false, tailoring: false, cooking: false },
+  gana:    { enchanting: false, tailoring: false, cooking: false },
   ordenes: {
     enchanting: { clave: "skill", dir: 1 },
     tailoring:  { clave: "skill", dir: 1 },
+    cooking:    { clave: "skill", dir: 1 },
   },
   abiertas: new Set(),
   veces: 1,
@@ -113,11 +137,30 @@ function guardarEstado() {
 const nombreItem   = (id) => indice.items.get(id)?.name_es || indice.items.get(id)?.name_en || `#${id}`;
 const nombreItemEn = (id) => indice.items.get(id)?.name_en || "";
 const habilidadBase = (r) => r.skill.orange ?? r.skill.yellow ?? 0;
-const valorInput   = (cobre) => cobre == null ? "" : formatPrecio(cobre, { plano: true });
-
 function inputPrecio(clave, cobre) {
-  return `<input class="precio" type="text" inputmode="decimal" data-key="${clave}"
-    value="${esc(valorInput(cobre))}" placeholder="p.ej. 1g 50s" />`;
+  const g = cobre == null ? "" : Math.floor(cobre / 10000);
+  const s = cobre == null ? "" : Math.floor((cobre % 10000) / 100);
+  const c = cobre == null ? "" : cobre % 100;
+  return `<span class="precio-gsc">
+    <label class="coin-label">
+      <span class="coin coin-g" title="Oro">g</span>
+      <input type="number" min="0" step="1" class="precio-g"
+        data-key="${clave}" data-coin="g"
+        value="${cobre == null ? "" : g}" placeholder="0" />
+    </label>
+    <label class="coin-label">
+      <span class="coin coin-s" title="Plata">s</span>
+      <input type="number" min="0" max="99" step="1" class="precio-s"
+        data-key="${clave}" data-coin="s"
+        value="${cobre == null ? "" : s}" placeholder="0" />
+    </label>
+    <label class="coin-label">
+      <span class="coin coin-c" title="Cobre">c</span>
+      <input type="number" min="0" max="99" step="1" class="precio-c"
+        data-key="${clave}" data-coin="c"
+        value="${cobre == null ? "" : c}" placeholder="0" />
+    </label>
+  </span>`;
 }
 
 // ── sidebar: materias primas ──────────────────────────────────────────────────
@@ -542,38 +585,48 @@ function recalcular() {
 }
 
 function render(preservarFoco = true) {
-  const activoKey = document.activeElement?.dataset?.key;
-  const activoPos = document.activeElement?.selectionStart;
+  const activoKey  = document.activeElement?.dataset?.key;
+  const activoCoin = document.activeElement?.dataset?.coin || "";
   recalcular();
   if (ui.tab === "enchanting") renderProfTab("enchanting");
   if (ui.tab === "tailoring")  renderProfTab("tailoring");
+  if (ui.tab === "cooking")    renderProfTab("cooking");
   if (ui.tab === "fuentes")    renderFuentes();
   if (preservarFoco && activoKey) {
-    const el = document.querySelector(`[data-key="${CSS.escape(activoKey)}"]`);
-    if (el && el !== document.activeElement) {
-      el.focus();
-      if (activoPos != null && el.setSelectionRange && el.type === "text")
-        el.setSelectionRange(activoPos, activoPos);
-    }
+    const sel = activoCoin
+      ? `[data-key="${CSS.escape(activoKey)}"][data-coin="${activoCoin}"]`
+      : `[data-key="${CSS.escape(activoKey)}"]`;
+    const el = document.querySelector(sel);
+    if (el && el !== document.activeElement) el.focus();
   }
 }
 
 function aplicarCambio(el) {
   const clave = el.dataset.key;
   if (!clave) return false;
-  const [tipo, id] = clave.split(":");
-  if (tipo === "item" || tipo === "receta") {
-    const val = parsePrecio(el.value);
-    if (Number.isNaN(val)) {
-      el.classList.add("invalido");
-      el.title = "Formato no válido. Usa p.ej. 12.5 ó 1g 50s 3c";
-      return false;
-    }
-    el.classList.remove("invalido");
+  const coin  = el.dataset.coin;
+
+  if (coin) {
+    // ── Input de moneda (g / s / c) ──
+    const cont = el.closest(".precio-gsc");
+    if (!cont) return false;
+    const [tipo, id] = clave.split(":");
+    const gEl = cont.querySelector("[data-coin='g']");
+    const sEl = cont.querySelector("[data-coin='s']");
+    const cEl = cont.querySelector("[data-coin='c']");
+    const g = Math.max(0, parseInt(gEl?.value || "0", 10) || 0);
+    const s = Math.min(99, Math.max(0, parseInt(sEl?.value || "0", 10) || 0));
+    const c = Math.min(99, Math.max(0, parseInt(cEl?.value || "0", 10) || 0));
+    const total = g * 10000 + s * 100 + c;
     const destino = tipo === "item" ? estado.precios : estado.preciosReceta;
-    if (val == null) delete destino[id];
-    else destino[id] = val;
-  } else if (tipo === "modo") {
+    if (total === 0) delete destino[id];
+    else destino[id] = total;
+    guardarEstado();
+    return true;
+  }
+
+  const [tipo, id] = clave.split(":");
+  if (tipo === "modo") {
     if (el.value === "auto") delete estado.modos[id];
     else estado.modos[id] = el.value;
   } else if (tipo === "veces") {
@@ -617,7 +670,7 @@ function iniciarEventos() {
     if (el.dataset?.key) {
       if (aplicarCambio(el)) setTimeout(render, 0); return;
     }
-    for (const p of ["enchanting", "tailoring"]) {
+    for (const p of ["enchanting", "tailoring", "cooking"]) {
       if (el.id === `skill-${p}`)  { ui.skills[p] = Number(el.value) || null; setTimeout(render, 0); return; }
       if (el.id === `ok-${p}`)     { ui.ok[p]    = el.checked; setTimeout(render, 0); return; }
       if (el.id === `gana-${p}`)   { ui.gana[p]  = el.checked; setTimeout(render, 0); return; }
@@ -627,7 +680,7 @@ function iniciarEventos() {
   // Búsqueda en tiempo real
   document.addEventListener("input", (e) => {
     const el = e.target;
-    for (const p of ["enchanting", "tailoring"]) {
+    for (const p of ["enchanting", "tailoring", "cooking"]) {
       if (el.id === `q-${p}`)     { ui.qs[p]    = el.value; setTimeout(render, 0); return; }
       if (el.id === `mat-q-${p}`) { ui.matQs[p] = el.value; setTimeout(render, 0); return; }
     }
@@ -679,8 +732,8 @@ function iniciarEventos() {
 
   // CSV
   $(`#btn-csv`).addEventListener("click", () => {
-    const prof     = ui.tab === "enchanting" || ui.tab === "tailoring" ? ui.tab : null;
-    const profList = prof ? [prof] : ["enchanting", "tailoring"];
+    const prof     = ["enchanting", "tailoring", "cooking"].includes(ui.tab) ? ui.tab : null;
+    const profList = prof ? [prof] : ["enchanting", "tailoring", "cooking"];
     const filas    = profList.flatMap((p) => recetasFiltradas(p).map((x) => x.r));
     descargar(
       `recetas-wow-forever-${new Date().toISOString().slice(0, 10)}.csv`,

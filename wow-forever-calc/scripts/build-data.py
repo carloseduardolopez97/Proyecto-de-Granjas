@@ -28,7 +28,7 @@ OUT = os.path.join(ROOT, "public", "data", "recetas.json")
 UA = {"User-Agent": "Mozilla/5.0"}
 REFRESH = "--refresh" in sys.argv
 TODAY = datetime.date.today().isoformat()
-PROFS = {"enchanting": "Encantamiento", "tailoring": "Sastrería"}
+PROFS = {"enchanting": "Encantamiento", "tailoring": "Sastrería", "cooking": "Cocina"}
 
 
 def http(url, retries=3):
@@ -75,7 +75,7 @@ def te_parse(prof, slug):
     t = re.sub(r"<script.*?</script>|<style.*?</style>", "", h, flags=re.S)
     t = html.unescape(re.sub(r"<[^>]+>", "|", t))
     t = re.sub(r"\|(\s*\|)+", "|", t)
-    m = re.search(r"(?:Enchanting|Tailoring) · ([^|]+)\|([^|]+)\|", t)
+    m = re.search(r"(?:Enchanting|Tailoring|Cooking) · ([^|]+)\|([^|]+)\|", t)
     d["category"], d["status"] = (m.group(1), m.group(2)) if m else (None, None)
     m = re.search(r"Source\|([^|]+)\|", t)
     d["source"] = m.group(1) if m else None
@@ -293,7 +293,8 @@ def main():
         "verificado_el": TODAY,
         "nota_version": "Datos del cliente oficial de Blizzard WoW: Forever. Los servidores privados "
                         "(OpenForever, EverDawn, WoW Forever Plus, etc.) corren builds distintas del cliente y pueden diferir; no se verificaron.",
-        "cambios_pendientes_ptr_1_60_2": [
+        "cambios_pendientes_ptr_1_60_2": [],
+        "cambios_ptr_1_60_2_aplicados": [
             {"receta": "Enchant 2H Weapon - Mighty Spell Power", "cambio": "Fel Crystal 2->4, Nexus Crystal 2->4"},
             {"receta": "Runecloth Bag", "cambio": "+4 Magenta Dye, +2 Cerulean Dye"},
             {"receta": "Wisplight Lantern", "cambio": "Nexus Crystal 12->8"},
@@ -311,6 +312,36 @@ def main():
         "recetas_a_revisar": sum(1 for r in recipes if r["verification"]["status"] == "revisar"),
         "discrepancias": issues,
     }
+    # ── Re-aplicar cambios PTR 1.60.2 (confirmados 2026-12-25) ──
+    ptr_items_needed = {249430, 249409}  # Magenta Dye, Cerulean Dye
+    ptr_en = {249430: "Magenta Dye", 249409: "Cerulean Dye"}
+    ptr_es = {249430: "Tinte magenta", 249409: "Tinte cerúleo"}
+    for rec in recipes:
+        if rec["name_en"] == "Enchant 2H Weapon - Mighty Spell Power":
+            for ing in rec["reagents"]:
+                if ing["item_id"] == 248819: ing["qty"] = 4   # Fel Crystal
+                if ing["item_id"] == 20725:  ing["qty"] = 4   # Nexus Crystal
+            rec["verification"]["notes"].append("PTR 1.60.2: Fel Crystal 2->4, Nexus Crystal 2->4")
+        elif rec["name_en"] == "Runecloth Bag":
+            rec["reagents"] += [{"item_id": 249430, "qty": 4}, {"item_id": 249409, "qty": 2}]
+            rec["verification"]["notes"].append("PTR 1.60.2: añadidos Magenta Dye x4, Cerulean Dye x2")
+            ptr_items_needed = set()   # los añadimos al items dict a continuación
+        elif rec["name_en"] == "Wisplight Lantern":
+            for ing in rec["reagents"]:
+                if ing["item_id"] == 20725: ing["qty"] = 8    # Nexus Crystal
+            rec["verification"]["notes"].append("PTR 1.60.2: Nexus Crystal 12->8")
+        elif rec["name_en"] == "Shroud of Stars":
+            for ing in rec["reagents"]:
+                if ing["item_id"] == 14342: ing["qty"] = 8    # Mooncloth
+            rec["verification"]["notes"].append("PTR 1.60.2: Mooncloth 12->8")
+    for iid, en, es in [(249430, "Magenta Dye", "Tinte magenta"), (249409, "Cerulean Dye", "Tinte cerúleo")]:
+        if str(iid) not in items:
+            items[str(iid)] = {"id": iid, "name_en": en, "name_es": es, "quality": 2,
+                               "icon": "", "crafted_by_other_profession": "alchemy"}
+    meta["build_datos"] = "1.60.2-ptr-aplicado"
+    meta["nota_version"] = ("WoW: Forever oficial (Blizzard), cliente 1.60.1 build 71542 "
+                            "+ parche PTR 1.60.2 aplicado el 2026-12-25 (4 recetas actualizadas).")
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "items": items, "recipes": recipes}, f, ensure_ascii=False, indent=1)
