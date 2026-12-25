@@ -518,7 +518,7 @@ function sincronizarComision() {
 }
 
 async function iniciar() {
-  const resp = await fetch("/data/recetas.json");
+  const resp = await fetch("data/recetas.json");
   datos = await resp.json();
   indice = crearIndice(datos);
   cargarEstado();

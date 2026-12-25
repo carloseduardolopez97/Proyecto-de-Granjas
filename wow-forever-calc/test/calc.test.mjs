@@ -13,7 +13,7 @@ import {
 const G = 10000;
 const S = 100;
 
-const datos = JSON.parse(readFileSync(new URL("../data/recetas.json", import.meta.url), "utf8"));
+const datos = JSON.parse(readFileSync(new URL("../public/data/recetas.json", import.meta.url), "utf8"));
 
 function itemPorNombre(nombre) {
   const it = Object.values(datos.items).find((i) => i.name_en === nombre);

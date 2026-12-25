@@ -42,7 +42,7 @@ Una receta sin todos los precios muestra “Faltan N precios” y no calcula gan
 
 ## Datos
 
-`data/recetas.json` contiene 641 recetas (226 de Encantamiento, 415 de Sastrería), el catálogo de objetos
+`public/data/recetas.json` contiene 641 recetas (226 de Encantamiento, 415 de Sastrería), el catálogo de objetos
 (nombres en español e inglés), y para cada receta su estado de verificación. La pestaña
 **Fuentes y verificación** resume qué está verificado y qué no.
 
@@ -65,7 +65,7 @@ CHROME_PATH=/ruta/a/chrome node test/e2e.mjs
 
 ```
 public/            interfaz (index.html, app.js, styles.css) y lógica pura (calc.js)
-data/recetas.json  datos verificados
+public/data/      datos verificados (recetas.json)
 scripts/           build-data.py (genera el JSON)
 test/              pruebas con node:test (+ e2e.mjs opcional)
 server.mjs         servidor estático sin dependencias

@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const raiz = fileURLToPath(new URL(".", import.meta.url));
@@ -16,7 +16,7 @@ const tipos = {
 
 function resolver(urlPath) {
   const limpia = normalize(decodeURIComponent(urlPath)).replace(/^([/\\])+/, "");
-  const base = limpia.startsWith(`data${sep}`) ? raiz : join(raiz, "public");
+  const base = join(raiz, "public");
   const archivo = limpia === "" ? "index.html" : limpia;
   const ruta = join(base, archivo);
   return ruta.startsWith(base) ? ruta : null;

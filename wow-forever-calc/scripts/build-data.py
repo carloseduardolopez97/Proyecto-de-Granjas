@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera data/recetas.json (Encantamiento y Sastreria de WoW Forever).
+"""Genera public/data/recetas.json (Encantamiento y Sastreria de WoW Forever).
 
 Fuentes (todas se consultan en vivo; las respuestas se cachean en .cache/):
   A. The Forever Era (theforeverera.com): tablas del cliente SkillLineAbility /
@@ -24,7 +24,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache")
-OUT = os.path.join(ROOT, "data", "recetas.json")
+OUT = os.path.join(ROOT, "public", "data", "recetas.json")
 UA = {"User-Agent": "Mozilla/5.0"}
 REFRESH = "--refresh" in sys.argv
 TODAY = datetime.date.today().isoformat()
