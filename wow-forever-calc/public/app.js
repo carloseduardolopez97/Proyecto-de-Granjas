@@ -142,6 +142,14 @@ const esc = (s) =>
   );
 const normalizar = (s) =>
   String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Búsqueda multi-token (AND): cada palabra del query debe aparecer en alguno de los textos. */
+const matchTokens = (query, ...textos) => {
+  const tokens = normalizar(query).split(/\s+/).filter(Boolean);
+  if (!tokens.length) return true;
+  const norms = textos.map((t) => normalizar(t || ""));
+  return tokens.every((tok) => norms.some((n) => n.includes(tok)));
+};
 const fmtNum = (x) =>
   Number.isInteger(x) ? String(x) : x.toLocaleString("es-VE", { maximumFractionDigits: 2 });
 
@@ -239,7 +247,7 @@ function renderMateriales(prof) {
   if (q) {
     // ── Búsqueda global: todos los oficios ──────────────────────────────────
     const filtrados = getAllMatItemIds().filter(
-      (id) => normalizar(nombreItem(id)).includes(q) || normalizar(nombreItemEn(id)).includes(q)
+      (id) => matchTokens(q, nombreItem(id), nombreItemEn(id))
     );
     const prog = $(`#mat-prog-${prof}`);
     if (prog) prog.textContent = `${filtrados.length} en todos los oficios`;
@@ -444,7 +452,7 @@ function recetasFiltradas(prof) {
   for (const r of indice.lista) {
     if (r.profession !== prof) continue;
     if (cat && r.category !== cat) continue;
-    if (q && !normalizar(r.name_es).includes(q) && !normalizar(r.name_en).includes(q)) continue;
+    if (q && !matchTokens(q, r.name_es, r.name_en)) continue;
     if (skillMax && habilidadBase(r) > skillMax) continue;
     const a = calc.analizar(r.id);
     if (soloOk   && (a.costo == null || a.sinPrecioVenta)) continue;
