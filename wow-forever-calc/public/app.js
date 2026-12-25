@@ -120,9 +120,8 @@ const ui = {
   },
   abiertas: new Set(),
   veces: 1,
-  matAbiertos: new Set(),   // item IDs con panel de uso expandido en sidebar/global
+  matAbiertos: new Set(),   // item IDs con panel de uso expandido en sidebar
   resaltada:   { prof: null, id: null }, // receta resaltada desde sidebar
-  matQ:        "",          // búsqueda en pestaña global Materiales
 };
 
 // ── persistencia ──────────────────────────────────────────────────────────────
@@ -194,30 +193,42 @@ function materiasDeProfesion(prof) {
 }
 
 function renderMateriales(prof) {
-  const q = normalizar(ui.matQs[prof] || "");
+  const q    = normalizar(ui.matQs[prof] || "");
+  const body = $(`#mat-body-${prof}`);
+  if (!body) return;
+
+  if (q) {
+    // ── Búsqueda global: todos los oficios ──────────────────────────────────
+    const filtrados = getAllMatItemIds().filter(
+      (id) => normalizar(nombreItem(id)).includes(q) || normalizar(nombreItemEn(id)).includes(q)
+    );
+    const prog = $(`#mat-prog-${prof}`);
+    if (prog) prog.textContent = `${filtrados.length} en todos los oficios`;
+    body.innerHTML = filtrados.length
+      ? filtrados.map((id) => htmlItemMat(id, prof, true)).join("")
+      : `<p class="vacio" style="font-size:.82rem">Sin resultados.</p>`;
+    return;
+  }
+
+  // ── Vista normal: solo materiales de esta profesión ─────────────────────
   const { materias, externos, crafteados } = materiasDeProfesion(prof);
   const todos = [...materias, ...externos, ...crafteados];
 
-  // progreso
   const conPrecio = todos.filter((id) => estado.precios[id] != null).length;
   const prog = $(`#mat-prog-${prof}`);
   if (prog) prog.textContent = `${conPrecio}/${todos.length} con precio`;
 
-  const partes = [];
   const grupo = (titulo, ids) => {
     if (!ids.length) return "";
-    const filtrados = q ? ids.filter((id) => normalizar(nombreItem(id)).includes(q) || normalizar(nombreItemEn(id)).includes(q)) : ids;
-    if (!filtrados.length) return "";
-    return `<div class="mat-seccion">${titulo}</div>` + filtrados.map((id) => htmlItemMat(id, prof)).join("");
+    return `<div class="mat-seccion">${titulo}</div>` + ids.map((id) => htmlItemMat(id, prof, false)).join("");
   };
 
-  partes.push(grupo("🌿 Materias primas", materias));
-  partes.push(grupo("⚒️ Se pueden craftear aquí", crafteados));
-  partes.push(grupo("⚗️ Otras profesiones", externos));
-
-  const html = partes.join("");
-  const body = $(`#mat-body-${prof}`);
-  if (body) body.innerHTML = html || `<p class="vacio" style="font-size:.82rem">Sin resultados.</p>`;
+  const html = [
+    grupo("🌿 Materias primas", materias),
+    grupo("⚒️ Se pueden craftear aquí", crafteados),
+    grupo("⚗️ Otras profesiones", externos),
+  ].join("");
+  body.innerHTML = html || `<p class="vacio" style="font-size:.82rem">Sin resultados.</p>`;
 }
 
 const PROFS_CFG = [
@@ -271,7 +282,7 @@ function getAllMatItemIds() {
   return [...all].sort(sortNom);
 }
 
-function htmlItemMat(id, prof) {
+function htmlItemMat(id, prof, showChips = false) {
   const it          = indice.items.get(id);
   const crafteable  = esCrafteable(indice, id);
   const externo     = !!it?.crafted_by_other_profession;
@@ -283,6 +294,13 @@ function htmlItemMat(id, prof) {
 
   const nomEs = esc(it?.name_es || it?.name_en || `#${id}`);
   const nomEn = esc(it?.name_en || "");
+
+  const chips = showChips ? PROFS_CFG.map(({ prof: p, emoji }) => {
+    const n = indice.lista.filter(
+      (r) => r.profession === p && r.reagents.some((g) => g.item_id === id)
+    ).length;
+    return n ? `<span class="mat-prof-chip">${emoji}<span class="mat-prof-n">${n}</span></span>` : "";
+  }).join("") : "";
 
   let html = `<div class="mat-item${tienePrecio ? " tiene-precio" : ""}${crafteable ? " mat-crafteable" : ""}${abierto ? " mat-abierta" : ""}"
     data-mat-id="${id}" data-mat-prof="${prof || ""}">`;
@@ -296,6 +314,7 @@ function htmlItemMat(id, prof) {
       <div class="mat-nombre">${nomEs} <span class="mat-toggle">${abierto ? "▾" : "▸"}</span></div>
       ${nomEn && nomEn !== nomEs ? `<div class="mat-nombre-en">${nomEn}</div>` : ""}
     </div>
+    ${chips ? `<div class="mat-profs-chips">${chips}</div>` : ""}
   </div>`;
 
   if (crafteable) {
@@ -642,70 +661,6 @@ function renderFuentes() {
     `Build ${m.build_datos} · verificadas el ${m.verificado_el} · ${m.recetas_verificadas}/${m.total_recetas} recetas con 2 fuentes`;
 }
 
-// ── catálogo global de Materiales ─────────────────────────────────────────────
-function renderTabMateriales() {
-  const q        = normalizar(ui.matQ || "");
-  const todos    = getAllMatItemIds();
-  const filtrados = q
-    ? todos.filter((id) => normalizar(nombreItem(id)).includes(q) || normalizar(nombreItemEn(id)).includes(q))
-    : todos;
-
-  const countEl = $(`#mat-global-count`);
-  if (countEl) countEl.textContent = filtrados.length === todos.length
-    ? `${todos.length} materiales`
-    : `${filtrados.length} / ${todos.length}`;
-  const badge = $(`#badge-materiales`);
-  if (badge) badge.textContent = todos.length;
-
-  const html = filtrados.map((id) => {
-    const it         = indice.items.get(id);
-    const crafteable = esCrafteable(indice, id);
-    const externo    = !!it?.crafted_by_other_profession;
-    const abierto    = ui.matAbiertos.has(id);
-    const modo       = estado.modos[id] || "auto";
-    const costoCrear = crafteable ? calc.costoCrearItem(id) : null;
-    const tienePrecio = estado.precios[id] != null;
-    const nomEs = esc(it?.name_es || it?.name_en || `#${id}`);
-    const nomEn = esc(it?.name_en || "");
-    const profChips = PROFS_CFG.map(({ prof, emoji }) => {
-      const n = indice.lista.filter(
-        (r) => r.profession === prof && r.reagents.some((g) => g.item_id === id)
-      ).length;
-      return n ? `<span class="mat-prof-chip">${emoji}<span class="mat-prof-n">${n}</span></span>` : "";
-    }).join("");
-
-    let h = `<div class="mat-item mat-global-item${tienePrecio ? " tiene-precio" : ""}${crafteable ? " mat-crafteable" : ""}${abierto ? " mat-abierta" : ""}"
-      data-mat-id="${id}" data-mat-prof="materiales">`;
-    if (externo) h += `<span class="mat-ext-tag">⚗️ ${esc(OTRAS_PROF[it.crafted_by_other_profession] || it.crafted_by_other_profession)}</span>`;
-    h += `<div class="mat-cabecera">
-      <div class="mat-nombres">
-        <div class="mat-nombre">${nomEs} <span class="mat-toggle">${abierto ? "▾" : "▸"}</span></div>
-        ${nomEn && nomEn !== nomEs ? `<div class="mat-nombre-en">${nomEn}</div>` : ""}
-      </div>
-      <div class="mat-profs-chips">${profChips}</div>
-    </div>`;
-    if (crafteable) {
-      h += `<div class="mat-modo-row">
-        <select class="modo-sel" data-key="modo:${id}">
-          <option value="auto"${modo === "auto" ? " selected" : ""}>🤖 Automático</option>
-          <option value="crear"${modo === "crear" ? " selected" : ""}>⚒️ Siempre crear</option>
-          <option value="comprar"${modo === "comprar" ? " selected" : ""}>🛒 Siempre comprar</option>
-        </select>
-      </div>`;
-    }
-    h += `<div class="mat-precio-fila">
-      ${inputPrecio(`item:${id}`, estado.precios[id])}
-      ${crafteable && costoCrear != null ? `<span class="mat-crear-costo">crear: ${formatPrecio(costoCrear)}</span>` : ""}
-    </div>`;
-    if (abierto) h += htmlUsoPanel(id);
-    h += `</div>`;
-    return h;
-  }).join("") || `<p class="vacio">Sin resultados.</p>`;
-
-  const body = $(`#mat-global-body`);
-  if (body) body.innerHTML = html;
-}
-
 // ── orquestación ──────────────────────────────────────────────────────────────
 function recalcular() {
   calc = crearCalculadora(indice, estado);
@@ -718,7 +673,6 @@ function render(preservarFoco = true) {
   if (ui.tab === "enchanting")  renderProfTab("enchanting");
   if (ui.tab === "tailoring")   renderProfTab("tailoring");
   if (ui.tab === "cooking")     renderProfTab("cooking");
-  if (ui.tab === "materiales")  renderTabMateriales();
   if (ui.tab === "fuentes")     renderFuentes();
   if (preservarFoco && activoKey) {
     const sel = activoCoin
@@ -815,7 +769,6 @@ function iniciarEventos() {
   // Búsqueda en tiempo real
   document.addEventListener("input", (e) => {
     const el = e.target;
-    if (el.id === "q-materiales") { ui.matQ = el.value; setTimeout(renderTabMateriales, 0); return; }
     for (const p of ["enchanting", "tailoring", "cooking"]) {
       if (el.id === `q-${p}`)     { ui.qs[p]    = el.value; setTimeout(render, 0); return; }
       if (el.id === `mat-q-${p}`) { ui.matQs[p] = el.value; setTimeout(render, 0); return; }
@@ -868,8 +821,7 @@ function iniciarEventos() {
     if (ui.matAbiertos.has(id)) ui.matAbiertos.delete(id);
     else ui.matAbiertos.add(id);
     const prof = item.dataset.matProf;
-    if (prof === "materiales") renderTabMateriales();
-    else if (prof) renderMateriales(prof);
+    if (prof) renderMateriales(prof);
   });
 
   // Expandir/colapsar detalle de receta
@@ -956,9 +908,6 @@ async function iniciar() {
   sincronizarComision();
   renderFuentes();
   iniciarEventos();
-  // Badge inicial de Materiales (no requiere calc)
-  const matBadge = $(`#badge-materiales`);
-  if (matBadge) matBadge.textContent = getAllMatItemIds().length;
   activarTab(ui.tab);
   window.__app = { get estado() { return estado; }, render };
 }

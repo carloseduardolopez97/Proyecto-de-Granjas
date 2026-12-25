@@ -132,8 +132,6 @@ input[type=number]::-webkit-inner-spin-button { opacity: .5; }
 .tab-tai[aria-selected="true"] .tab-badge { background: var(--tai-bg); border-color: var(--tai); color: var(--tai-2); }
 .tab-cook[aria-selected="true"] { color: var(--cook-2); border-bottom-color: var(--cook); }
 .tab-cook[aria-selected="true"] .tab-badge { background: var(--cook-bg); border-color: var(--cook); color: var(--cook-2); }
-.tab-mat[aria-selected="true"]  { color: var(--ok); border-bottom-color: var(--ok); }
-.tab-mat[aria-selected="true"] .tab-badge { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 .tab-util[aria-selected="true"] { color: var(--dorado-2); border-bottom-color: var(--dorado); }
 
 /* ── Layout principal ── */
@@ -451,29 +449,7 @@ details summary:hover { color: var(--texto); }
 .tabla-compras td, .tabla-compras th { padding: 4px 8px; font-size: .82rem; }
 .vacio { padding: 28px 16px; color: var(--suave); text-align: center; font-size: .92rem; }
 
-/* ── Pestaña Materiales global ── */
-.mat-global-layout {
-  height: 100%; display: flex; flex-direction: column; overflow: hidden;
-}
-.mat-global-filtro {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 16px 8px; border-bottom: 1px solid var(--borde);
-  flex-shrink: 0; background: var(--panel);
-}
-.mat-global-filtro .buscador { flex: 1; max-width: 480px; }
-.mat-global-count { font-size: .8rem; color: var(--suave); flex-shrink: 0; }
-.mat-global-body {
-  flex: 1; overflow-y: auto;
-  scrollbar-width: thin; scrollbar-color: var(--borde-2) transparent;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  align-content: start; gap: 0;
-}
-.mat-global-body::-webkit-scrollbar { width: 5px; }
-.mat-global-body::-webkit-scrollbar-thumb { background: var(--borde-2); border-radius: 3px; }
-.mat-global-body .mat-item { border-right: 1px solid var(--borde); }
-.mat-global-body p.vacio { grid-column: 1 / -1; }
-
+/* ── Chips de profesión (búsqueda global en sidebar) ── */
 .mat-profs-chips { display: flex; gap: 5px; flex-shrink: 0; align-items: flex-start; padding-top: 2px; }
 .mat-prof-chip   { font-size: .72rem; color: var(--suave); white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; }
 .mat-prof-n      { font-size: .68rem; color: var(--gris); }
