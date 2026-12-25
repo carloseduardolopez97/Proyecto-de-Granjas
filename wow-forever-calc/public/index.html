@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de recetas · WoW Forever</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <div>
+        <h1>Calculadora de recetas <span class="marca">WoW: Forever</span></h1>
+        <p class="sub" id="sub-datos">Cargando datos…</p>
+      </div>
+      <div class="acciones">
+        <button id="btn-csv" type="button" title="Descargar reporte de las recetas filtradas">Reporte CSV</button>
+        <button id="btn-exportar" type="button" title="Guardar tus precios en un archivo">Exportar precios</button>
+        <label class="boton" title="Cargar precios desde un archivo">
+          Importar precios
+          <input id="inp-importar" type="file" accept="application/json" hidden />
+        </label>
+        <button id="btn-reset" type="button" class="peligro">Borrar precios</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="recetas" aria-selected="true">Recetas</button>
+      <button role="tab" data-tab="precios" aria-selected="false">Precios de ingredientes</button>
+      <button role="tab" data-tab="fuentes" aria-selected="false">Fuentes y verificación</button>
+    </nav>
+
+    <main>
+      <section id="tab-recetas">
+        <div class="filtros">
+          <label>Profesión
+            <select id="f-prof">
+              <option value="">Todas</option>
+              <option value="enchanting">Encantamiento</option>
+              <option value="tailoring">Sastrería</option>
+            </select>
+          </label>
+          <label>Buscar
+            <input id="f-buscar" type="search" placeholder="Nombre en español o inglés" />
+          </label>
+          <label>Categoría
+            <select id="f-cat"><option value="">Todas</option></select>
+          </label>
+          <label>Habilidad máx.
+            <input id="f-skill" type="number" min="1" max="400" placeholder="300" />
+          </label>
+          <label class="check"><input id="f-solo-completas" type="checkbox" /> Solo con todos los precios</label>
+          <label class="check"><input id="f-solo-rentables" type="checkbox" /> Solo con ganancia</label>
+          <label title="Porcentaje que se queda la casa de subastas al vender un objeto. 5% casa de tu facción, 15% casa neutral (Blackwater). No se aplica a encantamientos (servicios).">
+            Comisión de subasta %
+            <input id="f-comision" type="number" min="0" max="100" step="0.5" />
+          </label>
+        </div>
+        <p class="ayuda">
+          Escribe los precios en oro (<code>12.5</code>) o con unidades (<code>1g 50s 3c</code>).
+          El precio de un ingrediente se usa tanto para comprarlo como para venderlo.
+          En los encantamientos (que no crean un objeto) pon el precio del servicio en la fila de la receta.
+          Haz clic en una fila para ver el desglose y poner precios ahí mismo.
+        </p>
+        <div class="resumen" id="resumen"></div>
+        <div class="tabla-wrap">
+          <table id="tabla-recetas">
+            <thead>
+              <tr>
+                <th data-sort="nombre">Receta</th>
+                <th data-sort="prof">Profesión</th>
+                <th data-sort="skill" class="num">Hab.</th>
+                <th data-sort="costo" class="num">Costo de crear</th>
+                <th data-sort="venta" class="num">Precio de venta</th>
+                <th data-sort="ganancia" class="num">Ganancia</th>
+                <th data-sort="margen" class="num">Margen</th>
+                <th data-sort="roi" class="num">ROI</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-precios" hidden>
+        <div class="filtros">
+          <label>Buscar
+            <input id="p-buscar" type="search" placeholder="Nombre del ingrediente" />
+          </label>
+          <label>Mostrar
+            <select id="p-tipo">
+              <option value="faltan">Los que me faltan (recetas filtradas)</option>
+              <option value="materias">Materias primas</option>
+              <option value="intermedios">Ingredientes crafteados</option>
+              <option value="productos">Objetos finales vendibles</option>
+              <option value="todos">Todos</option>
+            </select>
+          </label>
+          <label>Ingredientes de
+            <select id="p-prof">
+              <option value="">Ambas profesiones</option>
+              <option value="enchanting">Encantamiento</option>
+              <option value="tailoring">Sastrería</option>
+            </select>
+          </label>
+        </div>
+        <p class="ayuda">
+          Para los ingredientes crafteados puedes poner un precio de compra y elegir si el programa debe
+          <b>decidir</b> (lo más barato entre comprar y crear), <b>crear</b> siempre o <b>comprar</b> siempre.
+        </p>
+        <div class="tabla-wrap">
+          <table id="tabla-precios">
+            <thead>
+              <tr>
+                <th>Ingrediente</th>
+                <th>Tipo</th>
+                <th class="num">Precio (mercado)</th>
+                <th>Si es crafteable</th>
+                <th class="num">Costo de crear</th>
+                <th class="num">Costo usado</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-fuentes" hidden></section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
