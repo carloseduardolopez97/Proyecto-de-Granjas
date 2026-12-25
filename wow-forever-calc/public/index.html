@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>⚗️ Calculadora WoW: Forever</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -45,6 +45,10 @@
     </button>
   </div>
   <div class="nav-tabs-der">
+    <button role="tab" data-tab="materiales" aria-selected="false" class="tab-btn tab-mat">
+      <span class="tab-emoji">🌿</span><span class="tab-label">Materiales</span>
+      <span class="tab-badge" id="badge-materiales">—</span>
+    </button>
     <button role="tab" data-tab="fuentes" aria-selected="false" class="tab-btn tab-util">ℹ️ Fuentes</button>
   </div>
 </nav>
@@ -174,10 +178,23 @@
     </div>
   </section>
 
+  <!-- 🌿 MATERIALES GLOBALES -->
+  <section id="tab-materiales" class="tab-content" hidden>
+    <div class="mat-global-layout">
+      <div class="mat-global-filtro">
+        <input type="search" id="q-materiales" class="buscador" placeholder="🔍  Buscar material en todos los oficios…" />
+        <span id="mat-global-count" class="mat-global-count"></span>
+      </div>
+      <div class="mat-global-body" id="mat-global-body">
+        <p class="vacio">Cargando…</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ℹ️ FUENTES -->
   <section id="tab-fuentes" class="tab-content" hidden></section>
 
 </main>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
