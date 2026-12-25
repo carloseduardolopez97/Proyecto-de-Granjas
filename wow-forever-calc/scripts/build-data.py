@@ -28,7 +28,8 @@ OUT = os.path.join(ROOT, "public", "data", "recetas.json")
 UA = {"User-Agent": "Mozilla/5.0"}
 REFRESH = "--refresh" in sys.argv
 TODAY = datetime.date.today().isoformat()
-PROFS = {"enchanting": "Encantamiento", "tailoring": "Sastrería", "cooking": "Cocina"}
+PROFS = {"enchanting": "Encantamiento", "tailoring": "Sastrería", "cooking": "Cocina",
+         "blacksmithing": "Herrería", "mining": "Minería"}
 
 
 def http(url, retries=3):
@@ -75,7 +76,7 @@ def te_parse(prof, slug):
     t = re.sub(r"<script.*?</script>|<style.*?</style>", "", h, flags=re.S)
     t = html.unescape(re.sub(r"<[^>]+>", "|", t))
     t = re.sub(r"\|(\s*\|)+", "|", t)
-    m = re.search(r"(?:Enchanting|Tailoring|Cooking) · ([^|]+)\|([^|]+)\|", t)
+    m = re.search(r"(?:Enchanting|Tailoring|Cooking|Blacksmithing|Mining) · ([^|]+)\|([^|]+)\|", t)
     d["category"], d["status"] = (m.group(1), m.group(2)) if m else (None, None)
     m = re.search(r"Source\|([^|]+)\|", t)
     d["source"] = m.group(1) if m else None
@@ -301,7 +302,7 @@ def main():
             {"receta": "Shroud of Stars", "cambio": "Mooncloth 12->8"},
         ],
         "fuentes": [
-            {"nombre": "The Forever Era", "url": "https://theforeverera.com/en/recipes/", "uso": "ingredientes, habilidad, origen (cliente 71542, actualizado 17-dic-2026)"},
+            {"nombre": "The Forever Era", "url": "https://theforeverera.com/en/recipes/", "uso": "ingredientes, habilidad, origen (cliente 71542, actualizado 25-dic-2026): Enc., Sas., Coc., Herrería, Minería"},
             {"nombre": "Wowhead WoW Forever", "url": "https://www.wowhead.com/forever/spells/professions", "uso": "ingredientes con item ID, objeto creado, nombres en español"},
             {"nombre": "wowforeverbuilds.com", "url": "https://wowforeverbuilds.com/professions", "uso": "solo indice de spell IDs (sus ingredientes son de la build 70707, obsoleta)"},
         ],

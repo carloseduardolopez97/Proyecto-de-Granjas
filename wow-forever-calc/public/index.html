@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>⚗️ Calculadora WoW: Forever</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -39,9 +39,17 @@
       <span class="tab-emoji">✨</span><span class="tab-label">Encantamiento</span>
       <span class="tab-badge" id="badge-enchanting">—</span>
     </button>
-    <button role="tab" data-tab="cooking"    aria-selected="false" class="tab-btn tab-cook">
+    <button role="tab" data-tab="cooking"       aria-selected="false" class="tab-btn tab-cook">
       <span class="tab-emoji">🍖</span><span class="tab-label">Cocina</span>
       <span class="tab-badge" id="badge-cooking">—</span>
+    </button>
+    <button role="tab" data-tab="blacksmithing" aria-selected="false" class="tab-btn tab-bs">
+      <span class="tab-emoji">⚒️</span><span class="tab-label">Herrería</span>
+      <span class="tab-badge" id="badge-blacksmithing">—</span>
+    </button>
+    <button role="tab" data-tab="mining"        aria-selected="false" class="tab-btn tab-mine">
+      <span class="tab-emoji">⛏️</span><span class="tab-label">Minería</span>
+      <span class="tab-badge" id="badge-mining">—</span>
     </button>
   </div>
   <div class="nav-tabs-der">
@@ -174,10 +182,92 @@
     </div>
   </section>
 
+  <!-- ⚒️ HERRERÍA -->
+  <section id="tab-blacksmithing" class="tab-content" hidden>
+    <div class="prof-layout">
+      <aside class="mat-sidebar" id="mat-sidebar-blacksmithing">
+        <div class="mat-sidebar-hdr">
+          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-prog" id="mat-prog-blacksmithing"></span>
+        </div>
+        <div class="mat-sidebar-filtro">
+          <input type="search" id="mat-q-blacksmithing" class="buscador buscador-sm" placeholder="🔍 Buscar en todos los oficios…" />
+        </div>
+        <div class="mat-body" id="mat-body-blacksmithing"></div>
+      </aside>
+      <div class="recetas-main">
+        <div id="chips-blacksmithing" class="chips-row"></div>
+        <div class="barra-filtros">
+          <input id="q-blacksmithing" type="search" class="buscador" placeholder="🔍  Buscar receta de herrería…" />
+          <label class="filtro-num">Hab. máx.<input id="skill-blacksmithing" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-blacksmithing"   type="checkbox" /> ✅ Solo completas</label>
+          <label class="filtro-check"><input id="gana-blacksmithing" type="checkbox" /> 📈 Solo rentables</label>
+        </div>
+        <div id="resumen-blacksmithing" class="resumen-cards"></div>
+        <div class="tabla-wrap">
+          <table class="tabla-recetas" data-prof="blacksmithing">
+            <thead><tr>
+              <th data-sort="nombre" class="th-nombre">⚒️ Receta de herrería</th>
+              <th data-sort="skill" class="num">Hab.</th>
+              <th data-sort="costo" class="num">💰 Costo crear</th>
+              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
+              <th data-sort="ganancia" class="num">📈 Ganancia</th>
+              <th data-sort="margen" class="num">Margen</th>
+              <th data-sort="roi" class="num">ROI</th>
+              <th class="th-estado">Estado</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⛏️ MINERÍA -->
+  <section id="tab-mining" class="tab-content" hidden>
+    <div class="prof-layout">
+      <aside class="mat-sidebar" id="mat-sidebar-mining">
+        <div class="mat-sidebar-hdr">
+          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-prog" id="mat-prog-mining"></span>
+        </div>
+        <div class="mat-sidebar-filtro">
+          <input type="search" id="mat-q-mining" class="buscador buscador-sm" placeholder="🔍 Buscar en todos los oficios…" />
+        </div>
+        <div class="mat-body" id="mat-body-mining"></div>
+      </aside>
+      <div class="recetas-main">
+        <div id="chips-mining" class="chips-row"></div>
+        <div class="barra-filtros">
+          <input id="q-mining" type="search" class="buscador" placeholder="🔍  Buscar receta de minería…" />
+          <label class="filtro-num">Hab. máx.<input id="skill-mining" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-mining"   type="checkbox" /> ✅ Solo completas</label>
+          <label class="filtro-check"><input id="gana-mining" type="checkbox" /> 📈 Solo rentables</label>
+        </div>
+        <div id="resumen-mining" class="resumen-cards"></div>
+        <div class="tabla-wrap">
+          <table class="tabla-recetas" data-prof="mining">
+            <thead><tr>
+              <th data-sort="nombre" class="th-nombre">⛏️ Receta de minería</th>
+              <th data-sort="skill" class="num">Hab.</th>
+              <th data-sort="costo" class="num">💰 Costo crear</th>
+              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
+              <th data-sort="ganancia" class="num">📈 Ganancia</th>
+              <th data-sort="margen" class="num">Margen</th>
+              <th data-sort="roi" class="num">ROI</th>
+              <th class="th-estado">Estado</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ℹ️ FUENTES -->
   <section id="tab-fuentes" class="tab-content" hidden></section>
 
 </main>
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="app.js?v=9"></script>
 </body>
 </html>

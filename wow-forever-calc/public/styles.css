@@ -28,6 +28,14 @@
   --cook:     #34d399;
   --cook-2:   #6ee7b7;
   --cook-bg:  rgba(52,211,153,.07);
+  /* ── Herrería: ámbar/latón ── */
+  --bs:       #fbbf24;
+  --bs-2:     #fcd34d;
+  --bs-bg:    rgba(251,191,36,.07);
+  /* ── Minería: pizarra/piedra ── */
+  --mine:     #94a3b8;
+  --mine-2:   #cbd5e1;
+  --mine-bg:  rgba(148,163,184,.07);
   /* ── Estados ── */
   --ok:       #4ade80;
   --ok-bg:    rgba(74,222,128,.07);
@@ -132,14 +140,20 @@ input[type=number]::-webkit-inner-spin-button { opacity: .5; }
 .tab-tai[aria-selected="true"] .tab-badge { background: var(--tai-bg); border-color: var(--tai); color: var(--tai-2); }
 .tab-cook[aria-selected="true"] { color: var(--cook-2); border-bottom-color: var(--cook); }
 .tab-cook[aria-selected="true"] .tab-badge { background: var(--cook-bg); border-color: var(--cook); color: var(--cook-2); }
+.tab-bs[aria-selected="true"]   { color: var(--bs-2);   border-bottom-color: var(--bs);   }
+.tab-bs[aria-selected="true"] .tab-badge   { background: var(--bs-bg);   border-color: var(--bs);   color: var(--bs-2);   }
+.tab-mine[aria-selected="true"] { color: var(--mine-2); border-bottom-color: var(--mine); }
+.tab-mine[aria-selected="true"] .tab-badge { background: var(--mine-bg); border-color: var(--mine); color: var(--mine-2); }
 .tab-util[aria-selected="true"] { color: var(--dorado-2); border-bottom-color: var(--dorado); }
 
 /* ── Layout principal ── */
 main { height: calc(100vh - var(--cabecera-h) - var(--nav-h)); overflow: hidden; }
 .tab-content { height: 100%; overflow: hidden; }
-#tab-tailoring  { --pc: var(--tai); --pc2: var(--tai-2); --pcbg: var(--tai-bg); }
-#tab-enchanting { --pc: var(--enc); --pc2: var(--enc-2); --pcbg: var(--enc-bg); }
-#tab-cooking    { --pc: var(--cook); --pc2: var(--cook-2); --pcbg: var(--cook-bg); }
+#tab-tailoring     { --pc: var(--tai);  --pc2: var(--tai-2);  --pcbg: var(--tai-bg);  }
+#tab-enchanting    { --pc: var(--enc);  --pc2: var(--enc-2);  --pcbg: var(--enc-bg);  }
+#tab-cooking       { --pc: var(--cook); --pc2: var(--cook-2); --pcbg: var(--cook-bg); }
+#tab-blacksmithing { --pc: var(--bs);   --pc2: var(--bs-2);   --pcbg: var(--bs-bg);   }
+#tab-mining        { --pc: var(--mine); --pc2: var(--mine-2); --pcbg: var(--mine-bg); }
 
 /* ── Split: sidebar + main ── */
 .prof-layout {

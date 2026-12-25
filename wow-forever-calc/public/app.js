@@ -60,6 +60,32 @@ const CATEGORIAS = {
   "Miscellaneous Cuisines": "Cocina variada",
   "Winter Veil Treats": "Golosinas del Día del Velo de Invierno",
   Other: "Otros",
+  // Herrería — armaduras
+  "Mail Chestguards": "Petos de mallas", "Mail Gauntlets": "Guanteletes de mallas",
+  "Mail Legguards": "Grebas de mallas",  "Mail Boots": "Botas de mallas",
+  "Mail Helmets": "Yelmos de mallas",    "Mail Belts": "Cinturones de mallas",
+  "Mail Pauldrons": "Hombreras de mallas","Mail Bracers": "Brazales de mallas",
+  "Plate Boots": "Botas de placas",      "Plate Gauntlets": "Guanteletes de placas",
+  "Plate Legguards": "Grebas de placas", "Plate Pauldrons": "Hombreras de placas",
+  "Plate Chestguards": "Petos de placas","Plate Helmets": "Yelmos de placas",
+  "Plate Belts": "Cinturones de placas", "Plate Bracers": "Brazales de placas",
+  // Herrería — armas
+  "One-Handed Maces": "Mazas a 1 mano",  "Two-Handed Maces": "Mazas a 2 manos",
+  "One-Handed Swords": "Espadas a 1 mano","Two-Handed Swords": "Espadas a 2 manos",
+  "One-Handed Axes": "Hachas a 1 mano",  "Two-Handed Axes": "Hachas a 2 manos",
+  Daggers: "Dagas",  Polearms: "Armas de asta",
+  "Fist Weapons": "Armas de puño",        Thrown: "Proyectiles",
+  Shields: "Escudos",
+  // Herrería — consumibles y materiales
+  "Weapon Stones": "Piedras de arma",
+  "Inert Enchanting Rods": "Varas de enc. inertes",
+  Miscellaneous: "Varios",
+  Reagents: "Reactivos",
+  Camping: "Campamento",
+  // Minería
+  "Smelted Bars": "Barras fundidas",
+  "Mining Nodes": "Nodos de minería",
+  Special: "Especiales",
 };
 
 const CAT_EMOJI = {
@@ -85,11 +111,28 @@ const CAT_EMOJI = {
   "Delightful Drinks": "🥂",     "Soothing Drinks": "🍵",
   "Fisherman's Delights": "🐟",  "Miscellaneous Cuisines": "🧑‍🍳",
   "Winter Veil Treats": "🎄",    Other: "📦",
+  // Herrería — armaduras mallas
+  "Mail Chestguards": "⛓️","Mail Gauntlets": "⛓️","Mail Legguards": "⛓️","Mail Boots": "⛓️",
+  "Mail Helmets": "⛓️","Mail Belts": "⛓️","Mail Pauldrons": "⛓️","Mail Bracers": "⛓️",
+  // Herrería — armaduras placa
+  "Plate Boots": "🛡️","Plate Gauntlets": "🛡️","Plate Legguards": "🛡️","Plate Pauldrons": "🛡️",
+  "Plate Chestguards": "🛡️","Plate Helmets": "🛡️","Plate Belts": "🛡️","Plate Bracers": "🛡️",
+  // Herrería — armas
+  "One-Handed Maces": "🔨","Two-Handed Maces": "🪓","One-Handed Swords": "🗡️","Two-Handed Swords": "⚔️",
+  "One-Handed Axes": "🪓","Two-Handed Axes": "🪓",
+  Daggers: "🗡️", Polearms: "🏹", "Fist Weapons": "👊", Thrown: "🎯",
+  Shields: "🛡️",
+  // Herrería — consumibles
+  "Weapon Stones": "🪨", "Inert Enchanting Rods": "🪄",
+  Miscellaneous: "📦", Reagents: "🧪", Camping: "⛺",
+  // Minería
+  "Smelted Bars": "🔩", "Mining Nodes": "⛏️", Special: "✨",
 };
 
 const ORIGEN     = { "Recipe (item)": "Receta (objeto)", Trainer: "Entrenador", "With the profession": "Con la profesión" };
 const CAMBIO     = { "New in Forever": "Nuevo", "Changed from Classic": "Cambiado" };
 const OTRAS_PROF = { alchemy: "Alquimia", leatherworking: "Peletería", mining: "Minería", blacksmithing: "Herrería", engineering: "Ingeniería" };
+const ALL_PROFS  = ["enchanting", "tailoring", "cooking", "blacksmithing", "mining"];
 const VERIF      = { verificado: "Verificado (2 fuentes)", parcial: "Parcial", revisar: "Revisar" };
 
 const $   = (sel, raiz = document) => raiz.querySelector(sel);
@@ -107,17 +150,13 @@ let estado = estadoInicial();
 
 const ui = {
   tab: "tailoring",
-  cats:    { enchanting: "", tailoring: "", cooking: "" },
-  qs:      { enchanting: "", tailoring: "", cooking: "" },
-  matQs:   { enchanting: "", tailoring: "", cooking: "" },
-  skills:  { enchanting: null, tailoring: null, cooking: null },
-  ok:      { enchanting: false, tailoring: false, cooking: false },
-  gana:    { enchanting: false, tailoring: false, cooking: false },
-  ordenes: {
-    enchanting: { clave: "skill", dir: 1 },
-    tailoring:  { clave: "skill", dir: 1 },
-    cooking:    { clave: "skill", dir: 1 },
-  },
+  cats:    Object.fromEntries(ALL_PROFS.map((p) => [p, ""])),
+  qs:      Object.fromEntries(ALL_PROFS.map((p) => [p, ""])),
+  matQs:   Object.fromEntries(ALL_PROFS.map((p) => [p, ""])),
+  skills:  Object.fromEntries(ALL_PROFS.map((p) => [p, null])),
+  ok:      Object.fromEntries(ALL_PROFS.map((p) => [p, false])),
+  gana:    Object.fromEntries(ALL_PROFS.map((p) => [p, false])),
+  ordenes: Object.fromEntries(ALL_PROFS.map((p) => [p, { clave: "skill", dir: 1 }])),
   abiertas: new Set(),
   veces: 1,
   matAbiertos: new Set(),   // item IDs con panel de uso expandido en sidebar
@@ -232,9 +271,11 @@ function renderMateriales(prof) {
 }
 
 const PROFS_CFG = [
-  { prof: "tailoring",  emoji: "🧵", label: "Sastrería"    },
-  { prof: "enchanting", emoji: "✨", label: "Encantamiento" },
-  { prof: "cooking",    emoji: "🍖", label: "Cocina"        },
+  { prof: "tailoring",     emoji: "🧵", label: "Sastrería"    },
+  { prof: "enchanting",    emoji: "✨", label: "Encantamiento" },
+  { prof: "cooking",       emoji: "🍖", label: "Cocina"        },
+  { prof: "blacksmithing", emoji: "⚒️", label: "Herrería"     },
+  { prof: "mining",        emoji: "⛏️", label: "Minería"      },
 ];
 
 /** Panel de uso del ingrediente — muestra recetas de TODOS los oficios, agrupadas */
@@ -631,8 +672,10 @@ function renderFuentes() {
     <h2>✅ Resultado de la verificación</h2>
     <ul>
       <li><b>${m.total_recetas}</b> recetas totales
-        (✨ Encantamiento: ${datos.recipes.filter((r) => r.profession === "enchanting").length},
-         🧵 Sastrería: ${datos.recipes.filter((r) => r.profession === "tailoring").length}).</li>
+        (${PROFS_CFG.map(({ prof, emoji, label }) => {
+          const n = datos.recipes.filter((r) => r.profession === prof).length;
+          return n ? `${emoji} ${label}: ${n}` : "";
+        }).filter(Boolean).join(", ")}).</li>
       <li><b class="ok">${m.recetas_verificadas}</b> verificadas con 2 fuentes independientes.</li>
       <li><b class="aviso">${m.recetas_parciales}</b> parciales:
         ${parciales.map((r) => esc(r.name_es)).join(", ") || "ninguna"}.</li>
@@ -670,9 +713,7 @@ function render(preservarFoco = true) {
   const activoKey  = document.activeElement?.dataset?.key;
   const activoCoin = document.activeElement?.dataset?.coin || "";
   recalcular();
-  if (ui.tab === "enchanting")  renderProfTab("enchanting");
-  if (ui.tab === "tailoring")   renderProfTab("tailoring");
-  if (ui.tab === "cooking")     renderProfTab("cooking");
+  for (const p of ALL_PROFS) if (ui.tab === p) renderProfTab(p);
   if (ui.tab === "fuentes")     renderFuentes();
   if (preservarFoco && activoKey) {
     const sel = activoCoin
@@ -759,7 +800,7 @@ function iniciarEventos() {
     if (el.dataset?.key) {
       if (aplicarCambio(el)) setTimeout(render, 0); return;
     }
-    for (const p of ["enchanting", "tailoring", "cooking"]) {
+    for (const p of ALL_PROFS) {
       if (el.id === `skill-${p}`)  { ui.skills[p] = Number(el.value) || null; setTimeout(render, 0); return; }
       if (el.id === `ok-${p}`)     { ui.ok[p]    = el.checked; setTimeout(render, 0); return; }
       if (el.id === `gana-${p}`)   { ui.gana[p]  = el.checked; setTimeout(render, 0); return; }
@@ -769,7 +810,7 @@ function iniciarEventos() {
   // Búsqueda en tiempo real
   document.addEventListener("input", (e) => {
     const el = e.target;
-    for (const p of ["enchanting", "tailoring", "cooking"]) {
+    for (const p of ALL_PROFS) {
       if (el.id === `q-${p}`)     { ui.qs[p]    = el.value; setTimeout(render, 0); return; }
       if (el.id === `mat-q-${p}`) { ui.matQs[p] = el.value; setTimeout(render, 0); return; }
     }
@@ -856,8 +897,8 @@ function iniciarEventos() {
 
   // CSV
   $(`#btn-csv`).addEventListener("click", () => {
-    const prof     = ["enchanting", "tailoring", "cooking"].includes(ui.tab) ? ui.tab : null;
-    const profList = prof ? [prof] : ["enchanting", "tailoring", "cooking"];
+    const prof     = ALL_PROFS.includes(ui.tab) ? ui.tab : null;
+    const profList = prof ? [prof] : ALL_PROFS;
     const filas    = profList.flatMap((p) => recetasFiltradas(p).map((x) => x.r));
     descargar(
       `recetas-wow-forever-${new Date().toISOString().slice(0, 10)}.csv`,
