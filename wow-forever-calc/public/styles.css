@@ -1,33 +1,36 @@
 /* ============================================================
-   CALCULADORA WoW: FOREVER  —  dark, WoW-inspired theme
+   CALCULADORA WoW: FOREVER  —  paleta cálida y moderna
    ============================================================ */
 :root {
-  --bg:       #0d0a07;
-  --panel:    #1b1510;
-  --panel-2:  #231c14;
-  --panel-3:  #2c2318;
-  --borde:    #3a2e1e;
-  --borde-2:  #554228;
-  --texto:    #f0e8d8;
-  --suave:    #9a8b73;
-  --gris:     #6b5e4f;
-  --dorado:   #d4941a;
-  --dorado-2: #f0b82a;
-  /* Encantamiento: púrpura mágico */
-  --enc:      #9966ff;
-  --enc-2:    #c4a0ff;
-  --enc-bg:   rgba(153,102,255,.09);
-  /* Sastrería: verde azulado */
-  --tai:      #14b8a6;
-  --tai-2:    #5eead4;
-  --tai-bg:   rgba(20,184,166,.09);
-  /* estados */
-  --ok:       #4ade80;
-  --ok-bg:    rgba(74,222,128,.06);
+  /* Fondos cálidos — marrón ámbar oscuro, no frío */
+  --bg:       #100e0b;
+  --panel:    #1a1612;
+  --panel-2:  #221d17;
+  --panel-3:  #2b261e;
+  --borde:    #3e3122;
+  --borde-2:  #5a4830;
+  /* Texto */
+  --texto:    #f0e4ce;   /* crema cálida */
+  --suave:    #aa9278;   /* tostado medio */
+  --gris:     #7c6a56;   /* tostado oscuro */
+  /* Ámbar/dorado */
+  --dorado:   #c88010;
+  --dorado-2: #f0a820;
+  /* Encantamiento: lavanda cálida (menos eléctrico) */
+  --enc:      #a78bfa;
+  --enc-2:    #c4b5fd;
+  --enc-bg:   rgba(167,139,250,.11);
+  /* Sastrería: esmeralda cálido (menos cyan) */
+  --tai:      #34d399;
+  --tai-2:    #6ee7b7;
+  --tai-bg:   rgba(52,211,153,.10);
+  /* Estados */
+  --ok:       #34d399;
+  --ok-bg:    rgba(52,211,153,.08);
   --mal:      #f87171;
-  --mal-bg:   rgba(248,113,113,.06);
+  --mal-bg:   rgba(248,113,113,.08);
   --aviso:    #fb923c;
-  --azul:     #60a5fa;
+  --azul:     #38bdf8;
   /* layout */
   --cabecera-h: 64px;
   --nav-h:      44px;
@@ -55,7 +58,7 @@ em { color: var(--suave); font-style: normal; }
   gap: 8px 20px;
   align-items: center;
   padding: 8px 20px;
-  background: linear-gradient(180deg, #1f1812 0%, #18130d 100%);
+  background: linear-gradient(180deg, #231d15 0%, #1a1612 100%);
   border-bottom: 2px solid var(--borde-2);
   height: var(--cabecera-h);
 }
