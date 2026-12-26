@@ -1,0 +1,552 @@
+/* ============================================================
+   CALCULADORA WoW: FOREVER  —  paleta minimalista zinc/slate
+   ============================================================ */
+:root {
+  /* ── Fondos: escala zinc, negro → gris oscuro ── */
+  --bg:       #09090b;   /* zinc-950 */
+  --panel:    #111117;   /* panel lateral */
+  --panel-2:  #17171f;   /* panel secundario */
+  --panel-3:  #21212e;   /* cabeceras de tabla */
+  --borde:    #2a2a3a;   /* borde sutil */
+  --borde-2:  #3a3a52;   /* borde visible */
+  /* ── Texto ── */
+  --texto:    #f4f4f8;   /* casi blanco */
+  --suave:    #9090b0;   /* gris-morado medio */
+  --gris:     #56566e;   /* gris oscuro */
+  /* ── Acento brand: índigo ── */
+  --dorado:   #818cf8;
+  --dorado-2: #a5b4fc;
+  /* ── Encantamiento: violeta suave ── */
+  --enc:      #c084fc;
+  --enc-2:    #d8b4fe;
+  --enc-bg:   rgba(192,132,252,.07);
+  /* ── Sastrería: azul cielo ── */
+  --tai:      #38bdf8;
+  --tai-2:    #7dd3fc;
+  --tai-bg:   rgba(56,189,248,.07);
+  /* ── Cocina: esmeralda suave ── */
+  --cook:     #34d399;
+  --cook-2:   #6ee7b7;
+  --cook-bg:  rgba(52,211,153,.07);
+  /* ── Herrería: ámbar/latón ── */
+  --bs:       #fbbf24;
+  --bs-2:     #fcd34d;
+  --bs-bg:    rgba(251,191,36,.07);
+  /* ── Minería: pizarra/piedra ── */
+  --mine:     #94a3b8;
+  --mine-2:   #cbd5e1;
+  --mine-bg:  rgba(148,163,184,.07);
+  /* ── Estados ── */
+  --ok:       #4ade80;
+  --ok-bg:    rgba(74,222,128,.07);
+  --mal:      #f87171;
+  --mal-bg:   rgba(248,113,113,.07);
+  --aviso:    #fbbf24;
+  --azul:     #38bdf8;
+  /* ── Layout ── */
+  --cabecera-h: 64px;
+  --nav-h:      44px;
+  color-scheme: dark;
+  --radio: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 15px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--texto);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+  height: 100vh;
+}
+a { color: var(--azul); }
+code { background: var(--panel-3); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+em { color: var(--suave); font-style: normal; }
+
+/* ── Cabecera ── */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--borde-2);
+  height: var(--cabecera-h);
+  gap: 16px;
+}
+.cabecera-izq { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.cabecera-der { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.cabecera-titulo { font-size: 1rem; font-weight: 600; color: var(--texto); white-space: nowrap; }
+.cabecera-sub { color: var(--suave); font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.comision-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .82rem; color: var(--suave); flex-shrink: 0;
+}
+.comision-label input { width: 56px; }
+.cabecera-acciones { display: flex; flex-wrap: nowrap; gap: 5px; flex-shrink: 0; }
+.cabecera-acciones button, .cabecera-acciones .btn-archivo {
+  font-size: .8rem; padding: 4px 10px; color: var(--suave);
+}
+.cabecera-acciones button:hover, .cabecera-acciones .btn-archivo:hover { color: var(--texto); }
+
+/* ── Botones base ── */
+button, .btn-archivo, select, input[type=number], input[type=search] {
+  background: var(--panel-2);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 5px 10px;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+button:hover, .btn-archivo:hover { border-color: var(--dorado); background: var(--panel-3); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--dorado); outline-offset: 2px; }
+.btn-peligro:hover { border-color: var(--mal); color: var(--mal); }
+.btn-archivo { cursor: pointer; display: inline-flex; align-items: center; }
+input[type=number]::-webkit-inner-spin-button { opacity: .5; }
+
+/* ── Tabs ── */
+.nav-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--borde);
+  height: var(--nav-h);
+}
+.nav-tabs-izq, .nav-tabs-der { display: flex; gap: 2px; }
+.tab-btn {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 14px;
+  background: transparent;
+  border: none; border-bottom: 3px solid transparent; border-radius: 0;
+  color: var(--suave);
+  font-size: .95rem; font-weight: 500;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+  position: relative; margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--texto); background: rgba(255,255,255,.05); }
+.tab-btn:focus-visible { outline: 2px solid var(--dorado); outline-offset: -2px; }
+.tab-badge {
+  background: var(--panel-3); color: var(--suave);
+  font-size: .72rem; font-weight: 600;
+  padding: 1px 7px; border-radius: 20px; border: 1px solid var(--borde);
+  min-width: 28px; text-align: center;
+}
+.tab-enc[aria-selected="true"] { color: var(--enc-2); border-bottom-color: var(--enc); }
+.tab-enc[aria-selected="true"] .tab-badge { background: var(--enc-bg); border-color: var(--enc); color: var(--enc-2); }
+.tab-tai[aria-selected="true"] { color: var(--tai-2); border-bottom-color: var(--tai); }
+.tab-tai[aria-selected="true"] .tab-badge { background: var(--tai-bg); border-color: var(--tai); color: var(--tai-2); }
+.tab-cook[aria-selected="true"] { color: var(--cook-2); border-bottom-color: var(--cook); }
+.tab-cook[aria-selected="true"] .tab-badge { background: var(--cook-bg); border-color: var(--cook); color: var(--cook-2); }
+.tab-bs[aria-selected="true"]   { color: var(--bs-2);   border-bottom-color: var(--bs);   }
+.tab-bs[aria-selected="true"] .tab-badge   { background: var(--bs-bg);   border-color: var(--bs);   color: var(--bs-2);   }
+.tab-mine[aria-selected="true"] { color: var(--mine-2); border-bottom-color: var(--mine); }
+.tab-mine[aria-selected="true"] .tab-badge { background: var(--mine-bg); border-color: var(--mine); color: var(--mine-2); }
+.tab-util[aria-selected="true"] { color: var(--dorado-2); border-bottom-color: var(--dorado); }
+
+/* ── Layout principal ── */
+main { height: calc(100vh - var(--cabecera-h) - var(--nav-h)); overflow: hidden; }
+.tab-content { height: 100%; overflow: hidden; }
+#tab-tailoring     { --pc: var(--tai);  --pc2: var(--tai-2);  --pcbg: var(--tai-bg);  }
+#tab-enchanting    { --pc: var(--enc);  --pc2: var(--enc-2);  --pcbg: var(--enc-bg);  }
+#tab-cooking       { --pc: var(--cook); --pc2: var(--cook-2); --pcbg: var(--cook-bg); }
+#tab-blacksmithing { --pc: var(--bs);   --pc2: var(--bs-2);   --pcbg: var(--bs-bg);   }
+#tab-mining        { --pc: var(--mine); --pc2: var(--mine-2); --pcbg: var(--mine-bg); }
+
+/* ── Split: sidebar + main ── */
+.prof-layout {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Sidebar de materiales ── */
+.mat-sidebar {
+  width: 290px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--borde);
+  background: var(--panel);
+  overflow: hidden;
+}
+.mat-sidebar-hdr {
+  padding: 10px 12px 6px;
+  border-bottom: 1px solid var(--borde);
+  flex-shrink: 0;
+}
+.mat-titulo { font-size: .88rem; font-weight: 600; color: var(--texto); display: block; }
+.mat-prog { font-size: .75rem; color: var(--suave); display: block; margin-top: 1px; }
+.mat-sidebar-filtro { padding: 6px 10px; border-bottom: 1px solid var(--borde); flex-shrink: 0; }
+.buscador-sm { width: 100%; font-size: .82rem; padding: 4px 8px; }
+.mat-body { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--borde-2) transparent; }
+.mat-body::-webkit-scrollbar { width: 5px; }
+.mat-body::-webkit-scrollbar-thumb { background: var(--borde-2); border-radius: 3px; }
+
+.mat-seccion {
+  padding: 5px 10px 3px;
+  font-size: .71rem; font-weight: 600;
+  color: var(--suave);
+  letter-spacing: .3px;
+  background: var(--panel-2);
+  border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde);
+  position: sticky; top: 0; z-index: 1;
+}
+.mat-seccion:first-child { border-top: none; }
+.mat-vacio { padding: 12px 12px; font-size: .82rem; color: var(--gris); margin: 0; }
+
+.mat-item {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--borde);
+  display: flex; flex-direction: column; gap: 4px;
+  transition: background .1s;
+  cursor: pointer;
+}
+.mat-item:hover { background: rgba(255,255,255,.025); }
+.mat-item.tiene-precio { border-left: 3px solid var(--ok); }
+.mat-item.mat-abierta  { background: rgba(255,255,255,.02); border-left: 3px solid var(--pc, var(--dorado)); }
+.mat-toggle { font-size: .65em; color: var(--suave); margin-left: 3px; }
+.mat-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.mat-nombres  { flex: 1; min-width: 0; }
+.mat-item.mat-crafteable { background: rgba(255,255,255,.01); }
+.mat-nombre     { font-size: .86rem; font-weight: 500; color: var(--texto); line-height: 1.2; }
+.mat-nombre-en  { font-size: .73rem; color: var(--suave); line-height: 1.2; }
+.mat-ext-tag    { font-size: .7rem; background: var(--panel-3); border: 1px solid var(--borde-2); border-radius: 4px; padding: 1px 5px; color: var(--aviso); display: inline-block; margin-bottom: 1px; }
+.mat-precio-fila { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mat-crear-costo { font-size: .74rem; color: var(--suave); white-space: nowrap; }
+.mat-modo-row   { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 1px; }
+.mat-modo-row select { font-size: .78rem; padding: 2px 5px; flex: 1; min-width: 110px; }
+.mat-usado-row  { font-size: .74rem; color: var(--suave); margin-top: 1px; }
+.mat-usado-row .ok  { color: var(--ok); }
+.mat-usado-row .mal { color: var(--mal); }
+
+/* ── Panel de uso (desglose de recetas que usan el ingrediente) ── */
+.mat-uso-panel {
+  margin-top: 4px; padding: 5px 0 2px;
+  border-top: 1px dashed var(--borde-2);
+}
+.mat-uso-hdr {
+  font-size: .71rem; font-weight: 700; color: var(--suave);
+  text-transform: uppercase; letter-spacing: .4px;
+  padding: 0 0 4px;
+}
+.mat-uso-receta {
+  padding: 4px 6px; border-radius: 5px; margin-bottom: 2px;
+  cursor: pointer; transition: background .12s;
+  display: flex; flex-direction: column; gap: 1px;
+  border: 1px solid transparent;
+}
+.mat-uso-receta:hover { background: rgba(255,255,255,.06); border-color: var(--borde); }
+.mat-uso-receta.activa {
+  background: var(--pcbg, rgba(129,140,248,.1));
+  border-color: var(--pc, var(--dorado));
+}
+.mat-uso-nom { font-size: .82rem; font-weight: 500; color: var(--texto); line-height: 1.2; }
+.mat-uso-det { font-size: .73rem; color: var(--suave); }
+
+/* ── Panel de recetas ── */
+.recetas-main {
+  flex: 1; display: flex; flex-direction: column;
+  overflow: hidden; min-width: 0;
+}
+
+/* ── Barra principal: búsqueda + filtros ── */
+.barra-principal {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; background: var(--panel-2);
+  border-bottom: 1px solid var(--borde); flex-shrink: 0;
+}
+.buscador-main { flex: 1; padding: 6px 12px; font-size: .95rem; }
+.btn-filtros {
+  flex-shrink: 0; font-size: .82rem; color: var(--suave);
+  padding: 5px 12px; white-space: nowrap;
+}
+.btn-filtros[aria-expanded="true"] { color: var(--pc2, var(--dorado-2)); border-color: var(--pc, var(--dorado)); }
+
+/* ── Panel de filtros avanzados ── */
+.filtros-panel {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  padding: 8px 16px; background: var(--panel);
+  border-bottom: 1px solid var(--borde); flex-shrink: 0;
+}
+.filtros-panel[hidden] { display: none; }
+.buscador { flex: 1 1 160px; min-width: 140px; padding: 5px 10px; }
+.filtro-num {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .84rem; color: var(--suave); flex-shrink: 0;
+}
+.filtro-num input, .filtro-num select { font-size: .84rem; padding: 4px 8px; }
+.filtro-num input[type=number] { width: 70px; }
+.filtro-num select { min-width: 160px; }
+.filtro-check { display: flex; align-items: center; gap: 5px; font-size: .86rem; cursor: pointer; flex-shrink: 0; }
+.filtro-check input[type=checkbox] { accent-color: var(--pc, var(--dorado)); width: 15px; height: 15px; cursor: pointer; }
+
+/* ── Barra de resumen ── */
+.resumen-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+  padding: 5px 16px; border-bottom: 1px solid var(--borde);
+  font-size: .81rem; color: var(--suave); flex-shrink: 0;
+  min-height: 30px;
+}
+.resumen-bar:empty { display: none; }
+.res-total { color: var(--texto); font-weight: 600; }
+.res-sep { opacity: .4; padding: 0 2px; }
+.res-ok  { color: var(--ok); }
+
+/* ── Tabla de recetas ── */
+.tabla-wrap {
+  flex: 1; overflow: auto; min-height: 0;
+  scrollbar-width: thin; scrollbar-color: var(--borde-2) transparent;
+}
+.tabla-wrap::-webkit-scrollbar { height: 6px; width: 6px; }
+.tabla-wrap::-webkit-scrollbar-thumb { background: var(--borde-2); border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: middle; }
+thead th {
+  position: sticky; top: 0;
+  background: var(--panel-3); z-index: 2;
+  font-size: .78rem; font-weight: 600; color: var(--suave);
+  text-transform: uppercase; letter-spacing: .4px; white-space: nowrap;
+  user-select: none;
+}
+thead th[data-sort] { cursor: pointer; }
+thead th[data-sort]:hover { color: var(--texto); }
+thead th.ord-asc::after  { content: " ▲"; color: var(--dorado); }
+thead th.ord-desc::after { content: " ▼"; color: var(--dorado); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.th-nombre { min-width: 200px; }
+.th-estado { min-width: 150px; }
+
+tr.fila-receta { cursor: pointer; transition: background .1s; }
+tr.fila-receta:hover > td { background: rgba(255,255,255,.028); }
+tr.fila-receta.rentable > td:first-child { border-left: 3px solid var(--ok); }
+tr.fila-receta.rentable { background: var(--ok-bg); }
+tr.fila-receta.perdida  > td:first-child { border-left: 3px solid var(--mal); }
+tr.fila-receta.perdida  { background: var(--mal-bg); }
+tr.fila-receta.abierta   > td { background: rgba(255,255,255,.025); border-bottom: none; }
+tr.fila-receta.resaltada > td { background: rgba(165,180,252,.09) !important; }
+tr.fila-receta.resaltada > td:first-child { border-left: 3px solid var(--pc, var(--dorado)); }
+tr.fila-receta.resaltada { outline: 1px solid var(--pc, var(--dorado)); outline-offset: -1px; }
+
+.flecha { color: var(--suave); margin-right: 5px; font-size: .68em; transition: transform .15s; display: inline-block; opacity: .7; }
+.flecha.open { transform: rotate(90deg); opacity: 1; color: var(--pc, var(--dorado)); }
+.nombre-es { font-weight: 500; font-size: .88rem; }
+.fila-meta { display: block; color: var(--gris); font-size: .73rem; margin-top: 1px; }
+.badge-cambio { display: inline-block; font-size: .65rem; padding: 1px 5px; border-radius: 8px; vertical-align: middle; margin-left: 5px; border: 1px solid var(--borde); }
+.badge-nuevo    { color: var(--ok);   border-color: rgba(52,211,153,.3);  background: rgba(52,211,153,.07); }
+.badge-cambiado { color: var(--azul); border-color: rgba(56,189,248,.3);  background: rgba(56,189,248,.07); }
+
+.estado-ok    { color: var(--ok); font-size: .8rem; }
+.estado-venta { color: var(--aviso); font-size: .8rem; }
+.estado-falta { color: var(--gris); font-size: .8rem; }
+.estado-rev   { color: var(--suave); font-size: .75rem; }
+
+/* ── Estado vacío con guía ── */
+.vacio-estado { padding: 32px 24px !important; }
+.guia-inicio {
+  max-width: 560px; margin: 0 auto;
+  padding: 28px 32px;
+  background: var(--panel-2);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.guia-inicio h3 {
+  margin: 0 0 16px; font-size: 1rem; font-weight: 600;
+  color: var(--texto);
+}
+.guia-inicio ol {
+  margin: 0; padding-left: 22px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.guia-inicio li {
+  font-size: .88rem; color: var(--suave); line-height: 1.5;
+}
+.guia-inicio li strong { color: var(--texto); font-weight: 600; }
+.ok    { color: var(--ok); }
+.mal   { color: var(--mal); }
+.aviso { color: var(--aviso); }
+.suave { color: var(--suave); }
+
+/* ══════════════════════════════════════════════════════
+   INPUTS DE PRECIO: 3 CAMPOS  g / s / c
+   ══════════════════════════════════════════════════════ */
+.precio-gsc {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+.coin-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+/* Icono de moneda */
+.coin {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: -.2px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  min-width: 8px;
+}
+.coin-g { color: #f5b030; }   /* ámbar dorado */
+.coin-s { color: #b8c8d4; }   /* plateado */
+.coin-c { color: #c47838; }   /* cobre */
+
+/* Campo de precio numérico */
+input.precio-g,
+input.precio-s,
+input.precio-c {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: .82rem;
+  text-align: right;
+  padding: 2px 2px;
+  border-radius: 3px 3px 0 0;
+  transition: border-color .15s, background .15s;
+  /* ocultar spinner */
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input.precio-g::-webkit-inner-spin-button,
+input.precio-s::-webkit-inner-spin-button,
+input.precio-c::-webkit-inner-spin-button { display: none; }
+
+input.precio-g           { width: 50px; }
+input.precio-s,
+input.precio-c           { width: 28px; }
+
+input.precio-g::placeholder,
+input.precio-s::placeholder,
+input.precio-c::placeholder { color: var(--gris); }
+
+input.precio-g:hover,
+input.precio-s:hover,
+input.precio-c:hover { border-bottom-color: var(--borde-2); }
+
+input.precio-g:focus,
+input.precio-s:focus,
+input.precio-c:focus {
+  outline: none;
+  border-bottom-color: var(--dorado-2);
+  background: rgba(255,255,255,.04);
+}
+/* Cuando el gold field tiene valor → borde sutil verde */
+.precio-gsc:has(input[data-coin="g"]:not([value=""])) input.precio-g { border-bottom-color: rgba(52,211,153,.3); }
+
+/* Dentro del sidebar: campos levemente más grandes */
+.mat-item .precio-gsc { gap: 4px; }
+.mat-item input.precio-g { width: 54px; }
+.mat-item input.precio-s,
+.mat-item input.precio-c { width: 30px; }
+
+/* ── Detalle expandido ── */
+tr.tr-detalle > td { padding: 0; border-bottom: 2px solid var(--pc, var(--borde-2)); }
+.detalle-panel { background: var(--panel-2); padding: 12px 18px 16px; border-top: 1px dashed var(--borde-2); }
+.detalle-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .8rem; color: var(--suave); margin-bottom: 10px; }
+.detalle-meta span b { color: var(--texto); font-weight: 500; }
+.detalle-nota { margin: 0 0 10px; font-size: .82rem; color: var(--aviso); }
+.detalle-sec h4 { margin: 12px 0 7px; font-size: .82rem; font-weight: 600; color: var(--suave); letter-spacing: .2px; }
+.detalle-sec h4:first-child { margin-top: 0; }
+.tabla-det { overflow-x: auto; }
+.tabla-det table { min-width: 540px; }
+.tabla-det thead th { position: static; background: var(--panel-3); font-size: .76rem; padding: 4px 8px; }
+.tabla-det td { padding: 5px 8px; border-bottom: 1px solid var(--borde); font-size: .85rem; }
+.tree-ind { display: inline-block; }
+.tree-arr { color: var(--suave); font-size: .78em; margin-right: 2px; }
+.item-es  { font-weight: 500; }
+.item-en2, .en { display: block; font-size: .73rem; color: var(--suave); }
+select.modo-sel { font-size: .82rem; padding: 3px 6px; border-radius: 5px; min-width: 110px; }
+.tag-ext  { font-size: .78rem; color: var(--aviso); }
+.uso-crear  { color: var(--aviso); font-size: .82rem; }
+.uso-compra { color: var(--suave); font-size: .82rem; }
+.uso-nada   { color: var(--mal);   font-size: .82rem; }
+.plan-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 5px 0 8px; font-size: .88rem; }
+.plan-row label { display: flex; align-items: center; gap: 7px; color: var(--suave); }
+.plan-row input { width: 65px; }
+details { margin-top: 5px; }
+details summary { cursor: pointer; font-size: .83rem; color: var(--suave); padding: 3px 0; user-select: none; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "▶  "; font-size: .7em; }
+details[open] summary::before { content: "▼  "; }
+details summary:hover { color: var(--texto); }
+.tabla-compras { margin-top: 6px; min-width: 380px; }
+.tabla-compras td, .tabla-compras th { padding: 4px 8px; font-size: .82rem; }
+.vacio { padding: 28px 16px; color: var(--suave); text-align: center; font-size: .92rem; }
+
+/* ── Chips de profesión (búsqueda global en sidebar) ── */
+.mat-profs-chips { display: flex; gap: 5px; flex-shrink: 0; align-items: flex-start; padding-top: 2px; }
+.mat-prof-chip   { font-size: .72rem; color: var(--suave); white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; }
+.mat-prof-n      { font-size: .68rem; color: var(--gris); }
+
+/* ── Grupos de profesión en el panel de uso ── */
+.mat-uso-grupo { margin-bottom: 2px; }
+.mat-uso-prof-hdr {
+  font-size: .71rem; font-weight: 700;
+  color: var(--pc, var(--dorado-2));
+  padding: 3px 0 2px; margin-top: 4px;
+  border-top: 1px solid var(--borde);
+}
+.mat-uso-grupo:first-of-type .mat-uso-prof-hdr { border-top: none; margin-top: 0; }
+
+/* ── Pestaña Fuentes ── */
+.fuentes-panel { max-width: 860px; padding: 20px 24px 60px; overflow-y: auto; height: 100%; }
+.fuentes-panel h2 { color: var(--dorado-2); font-size: .95rem; margin: 20px 0 7px; border-bottom: 1px solid var(--borde); padding-bottom: 4px; }
+.fuentes-panel h2:first-child { margin-top: 0; }
+.fuentes-panel ul { margin: 0 0 8px; padding-left: 20px; }
+.fuentes-panel li { margin-bottom: 4px; color: var(--suave); font-size: .88rem; }
+.fuentes-panel li b { color: var(--texto); font-weight: 500; }
+.fuentes-panel p { color: var(--suave); font-size: .88rem; margin: 5px 0; }
+#tab-fuentes { overflow-y: auto; }
+
+/* ── Costo dual (🛒 comprar / ⚒️ craftear) ── */
+.costo-dual-cell { padding: 2px 8px !important; min-width: 110px; }
+.costo-modo {
+  display: flex; align-items: baseline; gap: 4px;
+  font-size: .78rem; line-height: 1.55;
+  color: var(--suave);
+  white-space: nowrap;
+}
+.costo-modo.costo-mejor {
+  color: var(--texto);
+  font-weight: 600;
+}
+.costo-icono { font-size: .72rem; flex-shrink: 0; }
+.costo-tick {
+  display: inline-block;
+  font-size: .68rem; font-weight: 700;
+  color: #34d399;
+  margin-left: 2px;
+}
+
+/* ── Tabla comparativa en detalle ── */
+.tabla-det-compact { margin-bottom: 0; }
+.tabla-comparativa { width: 100%; font-size: .82rem; }
+.tabla-comparativa th { font-size: .77rem; padding: 4px 8px; color: var(--suave); font-weight: 500; }
+.tabla-comparativa td { padding: 5px 8px; }
+.tabla-comparativa .comp-label { font-weight: 500; white-space: nowrap; }
+.tabla-comparativa tr.comp-mejor { background: rgba(52,211,153,.07); }
+.tabla-comparativa tr.comp-mejor .comp-label { color: #34d399; }
+.comp-nota { font-size: .73rem; color: var(--suave-2, var(--suave)); margin: 5px 4px 0; }
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .prof-layout { flex-direction: column; overflow-y: auto; height: auto; }
+  body { overflow: auto; height: auto; }
+  main { height: auto; overflow: visible; }
+  .tab-content { height: auto; overflow: visible; }
+  .mat-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--borde); max-height: 320px; }
+  .recetas-main { overflow: visible; }
+  .tabla-wrap { max-height: 500px; }
+  .cabecera { height: auto; }
+}
