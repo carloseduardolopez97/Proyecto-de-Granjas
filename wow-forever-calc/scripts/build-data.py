@@ -301,8 +301,24 @@ def main():
             {"receta": "Wisplight Lantern", "cambio": "Nexus Crystal 12->8"},
             {"receta": "Shroud of Stars", "cambio": "Mooncloth 12->8"},
         ],
+        # Hotfixes de noviembre-diciembre 2026 que afectan ingredientes de recetas.
+        # Verificados el 2026-12-26 contra theforeverera.com/en/hotfixes/ y patch-notes.
+        # Los cambios ya están incorporados porque el scrape se hizo el 2026-12-25 (post-parche).
+        "hotfixes_dic2026_ingredientes": [
+            {"fecha": "2026-12-01", "receta": "Pincer Bites", "cambio": "Mild Spices (antes Simple Flour)", "estado": "capturado en scrape 25-dic"},
+            {"fecha": "2026-12-01", "receta": "Skywall Souffle", "cambio": "Mild Spices (antes Simple Flour); 1 Small Egg (era 2)", "estado": "capturado en scrape 25-dic"},
+        ],
+        "hotfixes_dic2026_sin_ingredientes": [
+            "Formula: Enchant Bracer - Agility (Bind-on-Pickup) — 18-dic",
+            "Pattern: Pants of Conviction (requisito de compra) — 18-dic",
+            "8 recetas de Cocina — precio 5s, ya no Vinculadas al recoger — 18-dic",
+            "Mooncloth Boots — aprendizaje por misión corregido — 11-dic",
+            "Pattern: Stormshroud Pants — disponibilidad vendedor restaurada — 9-dic",
+            "Master Swordsmith/Axesmith/Hammersmith — corrección UI — nov",
+            "Journeyman Campfire Kit — requisito para colocar: 90 (era 140) — nov",
+        ],
         "fuentes": [
-            {"nombre": "The Forever Era", "url": "https://theforeverera.com/en/recipes/", "uso": "ingredientes, habilidad, origen (cliente 71542, actualizado 25-dic-2026): Enc., Sas., Coc., Herrería, Minería"},
+            {"nombre": "The Forever Era", "url": "https://theforeverera.com/en/recipes/", "uso": "ingredientes, habilidad, origen (cliente 71542, actualizado 26-dic-2026): Enc., Sas., Coc., Herrería, Minería"},
             {"nombre": "Wowhead WoW Forever", "url": "https://www.wowhead.com/forever/spells/professions", "uso": "ingredientes con item ID, objeto creado, nombres en español"},
             {"nombre": "wowforeverbuilds.com", "url": "https://wowforeverbuilds.com/professions", "uso": "solo indice de spell IDs (sus ingredientes son de la build 70707, obsoleta)"},
         ],
@@ -341,7 +357,9 @@ def main():
                                "icon": "", "crafted_by_other_profession": "alchemy"}
     meta["build_datos"] = "1.60.2-ptr-aplicado"
     meta["nota_version"] = ("WoW: Forever oficial (Blizzard), cliente 1.60.1 build 71542 "
-                            "+ parche PTR 1.60.2 aplicado el 2026-12-25 (4 recetas actualizadas).")
+                            "+ parche PTR 1.60.2 aplicado el 2026-12-25 (4 recetas actualizadas). "
+                            "Hotfixes nov-dic 2026 revisados manualmente el 2026-12-26: "
+                            "sin cambios de ingredientes pendientes en las 5 profesiones.")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

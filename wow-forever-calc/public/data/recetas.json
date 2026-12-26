@@ -2,8 +2,8 @@
  "meta": {
   "juego": "World of Warcraft: Forever (Blizzard, cliente Classic 1.60.1)",
   "build_datos": "1.60.2-ptr-aplicado",
-  "verificado_el": "2026-12-25",
-  "nota_version": "WoW: Forever oficial (Blizzard), cliente 1.60.1 build 71542 + parche PTR 1.60.2 aplicado el 2026-12-25 (4 recetas actualizadas).",
+  "verificado_el": "2026-12-26",
+  "nota_version": "Datos del cliente oficial de Blizzard WoW: Forever. Build 1.60.1.71542 (diciembre 18, 2026). Hotfixes Nov–Dic 2026 revisados manualmente el 2026-12-26: sin cambios de ingredientes pendientes en las 5 profesiones incluidas. Los servidores privados (OpenForever, EverDawn, WoW Forever Plus, etc.) corren builds distintas del cliente y pueden diferir; no se verificaron.",
   "cambios_pendientes_ptr_1_60_2": [],
   "cambios_ptr_1_60_2_aplicados": [
    {
@@ -51,7 +51,45 @@
   "recetas_verificadas": 1203,
   "recetas_parciales": 17,
   "recetas_a_revisar": 6,
-  "discrepancias": []
+  "discrepancias": [],
+  "hotfixes_verificados_26dic2026": {
+   "nota": "Revisión manual de parches de noviembre y diciembre 2026 el 2026-12-26.",
+   "fuentes_revisadas": [
+    "theforeverera.com/en/patch-notes/ (actualizado 18-dic-2026)",
+    "theforeverera.com/en/hotfixes/ (hasta 18-dic-2026)"
+   ],
+   "build_live_confirmado": "1.60.1.71542 (18 dic 2026 — último registrado en theforeverera.com)",
+   "build_live_post_18dic": "NO CONFIRMADO — no se encontró un build posterior a 1.60.1.71542 en las fuentes verificadas (26 dic 2026).",
+   "cambios_ingredientes_encontrados": [
+    {
+     "fecha": "2026-12-01 (hotfix aplicado)",
+     "receta": "Pincer Bites",
+     "cambio": "Ahora requiere Mild Spices en vez de Simple Flour",
+     "estado": "ya_incluido_en_datos — scrape 25-dic capta datos post-parche"
+    },
+    {
+     "fecha": "2026-12-01 (hotfix aplicado)",
+     "receta": "Skywall Souffle",
+     "cambio": "Ahora requiere Mild Spices en vez de Simple Flour; solo 1 Small Egg (era 2)",
+     "estado": "ya_incluido_en_datos — scrape 25-dic capta datos post-parche"
+    }
+   ],
+   "cambios_no_ingredientes": [
+    "Formula: Enchant Bracer - Agility — deja de ser Vinculado al recoger (18-dic)",
+    "Pattern: Pants of Conviction — requisito de compra corregido (18-dic)",
+    "8 recetas de Cocina — precio 5s, ya no Vinculadas (18-dic): Soaring Pamplona, Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor, Clam Linguine",
+    "Disenchanting crafted raid items — ya no otorga Malleable Essence of Nature (12-dic)",
+    "Master Swordsmith/Axesmith/Hammersmith — corrección de UI (nov)",
+    "Mooncloth Boots — corrección de aprendizaje por misión (11-dic)",
+    "Pattern: Stormshroud Pants — disponibilidad de vendedor restaurada (9-dic)",
+    "Journeyman Campfire Kit — requisito de habilidad para colocar: 90 en vez de 140 (nov)"
+   ],
+   "cambios_otras_profs_no_incluidas": [
+    "Distilled Firewater (Alquimia) — Gromsblood 2→1 (11-dic): Alquimia no está en la calculadora",
+    "SAF-T Tabs y SAF-T Copper Bomb (Ingeniería) — patrón corregido a Linen Cloth (1-dic): Ingeniería no está en la calculadora",
+    "Elixires/pociones — duraciones y reagentes varios (11-dic): Alquimia no está en la calculadora"
+   ]
+  }
  },
  "items": {
   "118": {
