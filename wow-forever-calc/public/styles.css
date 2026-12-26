@@ -488,6 +488,36 @@ details summary:hover { color: var(--texto); }
 .fuentes-panel p { color: var(--suave); font-size: .88rem; margin: 5px 0; }
 #tab-fuentes { overflow-y: auto; }
 
+/* ── Costo dual (🛒 comprar / ⚒️ craftear) ── */
+.costo-dual-cell { padding: 2px 8px !important; min-width: 110px; }
+.costo-modo {
+  display: flex; align-items: baseline; gap: 4px;
+  font-size: .78rem; line-height: 1.55;
+  color: var(--suave);
+  white-space: nowrap;
+}
+.costo-modo.costo-mejor {
+  color: var(--texto);
+  font-weight: 600;
+}
+.costo-icono { font-size: .72rem; flex-shrink: 0; }
+.costo-tick {
+  display: inline-block;
+  font-size: .68rem; font-weight: 700;
+  color: #34d399;
+  margin-left: 2px;
+}
+
+/* ── Tabla comparativa en detalle ── */
+.tabla-det-compact { margin-bottom: 0; }
+.tabla-comparativa { width: 100%; font-size: .82rem; }
+.tabla-comparativa th { font-size: .77rem; padding: 4px 8px; color: var(--suave); font-weight: 500; }
+.tabla-comparativa td { padding: 5px 8px; }
+.tabla-comparativa .comp-label { font-weight: 500; white-space: nowrap; }
+.tabla-comparativa tr.comp-mejor { background: rgba(52,211,153,.07); }
+.tabla-comparativa tr.comp-mejor .comp-label { color: #34d399; }
+.comp-nota { font-size: .73rem; color: var(--suave-2, var(--suave)); margin: 5px 4px 0; }
+
 /* ── Responsive ── */
 @media (max-width: 860px) {
   .prof-layout { flex-direction: column; overflow-y: auto; height: auto; }

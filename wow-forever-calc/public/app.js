@@ -153,7 +153,7 @@ const matchTokens = (query, ...textos) => {
 const fmtNum = (x) =>
   Number.isInteger(x) ? String(x) : x.toLocaleString("es-VE", { maximumFractionDigits: 2 });
 
-let datos, indice, calc;
+let datos, indice, calc, calcCompra, calcCraftear;
 let estado = estadoInicial();
 
 const ui = {
@@ -210,6 +210,15 @@ function inputPrecio(clave, cobre) {
         value="${cobre == null ? "" : c}" placeholder="0" />
     </label>
   </span>`;
+}
+
+// Crea un estado donde todos los items crafteables tienen el modo forzado.
+// Items sin receta (materias primas) no están en indice.productores y conservan
+// su modo natural (auto → comprar si tienen precio).
+function estadoForzado(modo) {
+  const modos = {};
+  for (const [id] of indice.productores) modos[id] = modo;
+  return { ...estado, modos };
 }
 
 // ── sidebar: materias primas ──────────────────────────────────────────────────
@@ -454,10 +463,12 @@ function recetasFiltradas(prof) {
     if (cat && r.category !== cat) continue;
     if (q && !matchTokens(q, r.name_es, r.name_en)) continue;
     if (skillMax && habilidadBase(r) > skillMax) continue;
-    const a = calc.analizar(r.id);
+    const a      = calc.analizar(r.id);
+    const aCompra = calcCompra.analizar(r.id);
+    const aCraft  = calcCraftear.analizar(r.id);
     if (soloOk   && (a.costo == null || a.sinPrecioVenta)) continue;
     if (soloGana && !(a.ganancia > 0)) continue;
-    lista.push({ r, a });
+    lista.push({ r, a, aCompra, aCraft });
   }
 
   const { clave, dir } = ui.ordenes[prof];
@@ -503,8 +514,27 @@ function estadoTexto(r, a) {
 
 const claseGan = (x) => x == null ? "" : x > 0 ? "ok" : x < 0 ? "mal" : "";
 
+// ── celda de costo dual ────────────────────────────────────────────────────────
+function htmlCostoDual(aCompra, aCraft) {
+  const cC = aCompra.costo;
+  const cF = aCraft.costo;
+  if (cC == null && cF == null) return `<span class="suave">—</span>`;
+
+  // Determinar cuál es más barato cuando los dos están disponibles
+  const mejorCompra = cC != null && (cF == null || cC <= cF);
+  const mejorCraft  = cF != null && (cC == null || cF < cC);
+
+  const linCompra = `<div class="costo-modo${mejorCompra ? " costo-mejor" : ""}">
+    <span class="costo-icono">🛒</span>${cC == null ? '<span class="suave">—</span>' : formatPrecio(cC)}${mejorCompra ? '<span class="costo-tick">✓</span>' : ""}
+  </div>`;
+  const linCraft = `<div class="costo-modo${mejorCraft ? " costo-mejor" : ""}">
+    <span class="costo-icono">⚒️</span>${cF == null ? '<span class="suave">—</span>' : formatPrecio(cF)}${mejorCraft ? '<span class="costo-tick">✓</span>' : ""}
+  </div>`;
+  return linCompra + linCraft;
+}
+
 // ── fila de receta ────────────────────────────────────────────────────────────
-function filaReceta({ r, a }, prof) {
+function filaReceta({ r, a, aCompra, aCraft }, prof) {
   const abierta    = ui.abiertas.has(r.id);
   const claveVenta = r.output ? `item:${r.output.item_id}` : `receta:${r.id}`;
   const valorVenta = r.output ? estado.precios[r.output.item_id] : estado.preciosReceta[r.id];
@@ -523,7 +553,7 @@ function filaReceta({ r, a }, prof) {
       <td>${flecha}<span class="nombre-es">${esc(r.name_es)}${badges}</span>
           <span class="nombre-en">${esc(r.name_en)} · ${esc(CATEGORIAS[r.category] || r.category)}</span></td>
       <td class="num">${habilidadBase(r) || "—"}</td>
-      <td class="num">${a.costo == null ? "—" : formatPrecio(a.costo)}</td>
+      <td class="num costo-dual-cell">${htmlCostoDual(aCompra, aCraft)}</td>
       <td class="num">${inputPrecio(claveVenta, valorVenta)}${unidades}</td>
       <td class="num ${claseGan(a.ganancia)}">${a.ganancia == null ? "—" : formatPrecio(a.ganancia)}</td>
       <td class="num ${claseGan(a.margen)}">${formatPorcentaje(a.margen)}</td>
@@ -532,7 +562,7 @@ function filaReceta({ r, a }, prof) {
     </tr>`,
   ];
   if (abierta)
-    filas.push(`<tr class="tr-detalle"><td colspan="8">${detalleReceta(r, a)}</td></tr>`);
+    filas.push(`<tr class="tr-detalle"><td colspan="8">${detalleReceta(r, a, aCompra, aCraft)}</td></tr>`);
   return filas.join("");
 }
 
@@ -566,8 +596,60 @@ function nodosArbol(nodos, nivel = 0) {
   }).join("");
 }
 
+// ── tabla de comparativa de costos ────────────────────────────────────────────
+function htmlTablaComparativa(a, aCompra, aCraft, veces) {
+  const v = Math.max(1, veces);
+  const sinVenta = a.sinPrecioVenta;
+
+  const fila = (icono, label, anal, esMejorCosto) => {
+    const costo   = anal.costo   != null ? formatPrecio(anal.costo * v)   : "—";
+    const gan     = anal.ganancia != null ? formatPrecio(anal.ganancia * v) : (sinVenta ? "sin venta" : "—");
+    const margen  = formatPorcentaje(anal.margen);
+    const roi     = formatPorcentaje(anal.roi);
+    const clsRow  = esMejorCosto ? " comp-mejor" : "";
+    const clsGan  = claseGan(anal.ganancia);
+    const tick    = esMejorCosto ? ' <span class="costo-tick">✓</span>' : "";
+    return `<tr class="${clsRow}">
+      <td class="comp-label">${icono} ${label}${tick}</td>
+      <td class="num">${costo}</td>
+      <td class="num ${clsGan}">${gan}</td>
+      <td class="num ${clsGan}">${margen}</td>
+      <td class="num ${clsGan}">${roi}</td>
+    </tr>`;
+  };
+
+  // Determinar qué modo da el costo mínimo
+  const costos = [
+    { k: "comprar", c: aCompra.costo },
+    { k: "craftear", c: aCraft.costo },
+    { k: "auto",    c: a.costo },
+  ].filter(({ c }) => c != null);
+  const minC = costos.length ? Math.min(...costos.map(({ c }) => c)) : null;
+
+  return `<div class="detalle-sec">
+    <h4>💡 Comparativa de costos${v > 1 ? ` (×${v})` : ""}</h4>
+    <div class="tabla-det tabla-det-compact">
+      <table class="tabla-comparativa">
+        <thead><tr>
+          <th>Modo</th>
+          <th class="num">Costo total</th>
+          <th class="num">Ganancia</th>
+          <th class="num">Margen</th>
+          <th class="num">ROI</th>
+        </tr></thead>
+        <tbody>
+          ${fila("🛒", "Todo comprado", aCompra, aCompra.costo != null && aCompra.costo === minC)}
+          ${fila("⚒️", "Todo crafteado", aCraft, aCraft.costo != null && aCraft.costo === minC && aCraft.costo < (aCompra.costo ?? Infinity))}
+          ${fila("🤖", "Auto (mínimo)", a, false)}
+        </tbody>
+      </table>
+    </div>
+    <p class="comp-nota">🤖 Auto elige el modo más barato por ingrediente. ⚒️ Craftear solo aplica a intermedios con receta disponible.</p>
+  </div>`;
+}
+
 // ── panel de detalle ──────────────────────────────────────────────────────────
-function detalleReceta(r, a) {
+function detalleReceta(r, a, aCompra, aCraft) {
   const veces   = Math.max(1, ui.veces);
   const arbol   = calc.arbol(r.id, 1);
   const compras = calc.listaCompras(r.id, veces);
@@ -599,8 +681,9 @@ function detalleReceta(r, a) {
   return `<div class="detalle-panel">
     <div class="detalle-meta">${metaItems}</div>
     ${notas}
+    ${htmlTablaComparativa(a, aCompra, aCraft, veces)}
     <div class="detalle-sec">
-      <h4>Desglose de ingredientes</h4>
+      <h4>Desglose de ingredientes <span class="suave">(modo 🤖 auto — ajusta cada ingrediente arriba)</span></h4>
       <div class="tabla-det">
         <table>
           <thead><tr>
@@ -714,7 +797,9 @@ function renderFuentes() {
 
 // ── orquestación ──────────────────────────────────────────────────────────────
 function recalcular() {
-  calc = crearCalculadora(indice, estado);
+  calc        = crearCalculadora(indice, estado);
+  calcCompra  = crearCalculadora(indice, estadoForzado("comprar"));
+  calcCraftear = crearCalculadora(indice, estadoForzado("crear"));
 }
 
 function render(preservarFoco = true) {
