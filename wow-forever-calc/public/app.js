@@ -248,31 +248,55 @@ function materiasDeProfesion(prof) {
   return { materias, externos, crafteados };
 }
 
-function renderMateriales(prof) {
+function renderMateriales(prof, listaRecetas) {
   const q    = normalizar(ui.matQs[prof] || "");
   const body = $(`#mat-body-${prof}`);
   if (!body) return;
+
+  const prog = $(`#mat-prog-${prof}`);
 
   if (q) {
     // ── Búsqueda global: todos los oficios ──────────────────────────────────
     const filtrados = getAllMatItemIds().filter(
       (id) => matchTokens(q, nombreItem(id), nombreItemEn(id))
     );
-    const prog = $(`#mat-prog-${prof}`);
-    if (prog) prog.textContent = `${filtrados.length} en todos los oficios`;
+    if (prog) prog.textContent = `${filtrados.length} resultado${filtrados.length !== 1 ? "s" : ""}`;
     body.innerHTML = filtrados.length
       ? filtrados.map((id) => htmlItemMat(id, prof, true)).join("")
-      : `<p class="vacio" style="font-size:.82rem">Sin resultados.</p>`;
+      : `<p class="mat-vacio">Sin resultados para "${esc(q)}".</p>`;
     return;
   }
 
-  // ── Vista normal: solo materiales de esta profesión ─────────────────────
-  const { materias, externos, crafteados } = materiasDeProfesion(prof);
-  const todos = [...materias, ...externos, ...crafteados];
+  // ── Vista normal: solo materiales usados en recetas visibles ─────────────
+  const usadosEnVista = new Set();
+  if (listaRecetas && listaRecetas.length) {
+    for (const { r } of listaRecetas)
+      for (const g of r.reagents) usadosEnVista.add(g.item_id);
+  } else {
+    // Si no hay lista (p.ej. al iniciar), mostrar todos los materiales de la profesión
+    for (const r of indice.lista) {
+      if (r.profession !== prof) continue;
+      for (const g of r.reagents) usadosEnVista.add(g.item_id);
+    }
+  }
 
-  const conPrecio = todos.filter((id) => estado.precios[id] != null).length;
-  const prog = $(`#mat-prog-${prof}`);
-  if (prog) prog.textContent = `${conPrecio}/${todos.length} con precio`;
+  const sortNom = (a, b) => normalizar(nombreItem(a)).localeCompare(normalizar(nombreItem(b)), "es");
+  const materias   = [...usadosEnVista].filter(id => {
+    const it = indice.items.get(id);
+    return it && !it.crafted_by_other_profession && !esCrafteable(indice, id);
+  }).sort(sortNom);
+  const crafteados = [...usadosEnVista].filter(id => {
+    const it = indice.items.get(id);
+    return it && !it.crafted_by_other_profession && esCrafteable(indice, id);
+  }).sort(sortNom);
+  const externos   = [...usadosEnVista].filter(id => {
+    const it = indice.items.get(id);
+    return it && it.crafted_by_other_profession;
+  }).sort(sortNom);
+
+  const todos = [...materias, ...externos, ...crafteados];
+  const conPrecio = todos.filter(id => estado.precios[id] != null).length;
+  if (prog) prog.textContent = todos.length ? `${conPrecio}/${todos.length} con precio` : "";
 
   const grupo = (titulo, ids) => {
     if (!ids.length) return "";
@@ -280,11 +304,11 @@ function renderMateriales(prof) {
   };
 
   const html = [
-    grupo("🌿 Materias primas", materias),
-    grupo("⚒️ Se pueden craftear aquí", crafteados),
-    grupo("⚗️ Otras profesiones", externos),
+    grupo("Materias primas", materias),
+    grupo("Crafteables aquí", crafteados),
+    grupo("Otras profesiones", externos),
   ].join("");
-  body.innerHTML = html || `<p class="vacio" style="font-size:.82rem">Sin resultados.</p>`;
+  body.innerHTML = html || `<p class="mat-vacio">No hay ingredientes para las recetas visibles.</p>`;
 }
 
 const PROFS_CFG = [
@@ -407,46 +431,38 @@ function htmlItemMat(id, prof, showChips = false) {
   return html;
 }
 
-// ── chips de categoría ────────────────────────────────────────────────────────
+// ── select de categoría (dentro del panel de filtros) ─────────────────────────
 function renderChips(prof) {
   const counts = {};
   for (const r of datos.recipes) {
     if (r.profession !== prof) continue;
     counts[r.category] = (counts[r.category] || 0) + 1;
   }
-  const orden  = Object.keys(counts).sort((a, b) => (CATEGORIAS[a] || a).localeCompare(CATEGORIAS[b] || b, "es"));
-  const total  = datos.recipes.filter((r) => r.profession === prof).length;
-  const activo = ui.cats[prof];
-  const contenedor = $(`#chips-${prof}`);
-  if (!contenedor) return;
-  contenedor.innerHTML =
-    `<button class="chip${activo === "" ? " activo" : ""}" data-prof="${prof}" data-cat="">
-       🗂️ Todas <span class="chip-count">${total}</span>
-     </button>` +
+  const orden = Object.keys(counts).sort((a, b) => (CATEGORIAS[a] || a).localeCompare(CATEGORIAS[b] || b, "es"));
+  const sel   = $(`#cat-sel-${prof}`);
+  if (!sel) return;
+  sel.innerHTML =
+    `<option value="">Todas las categorías</option>` +
     orden.map((c) =>
-      `<button class="chip${activo === c ? " activo" : ""}" data-prof="${prof}" data-cat="${esc(c)}">
-         ${CAT_EMOJI[c] || "📌"} ${esc(CATEGORIAS[c] || c)} <span class="chip-count">${counts[c]}</span>
-       </button>`
+      `<option value="${esc(c)}"${ui.cats[prof] === c ? " selected" : ""}>${esc(CATEGORIAS[c] || c)} (${counts[c]})</option>`
     ).join("");
 }
 
-// ── tarjetas de resumen ───────────────────────────────────────────────────────
-const cardHtml = (val, label, cls = "") =>
-  `<div class="card ${cls}"><span class="card-valor">${esc(String(val))}</span><span class="card-label">${esc(label)}</span></div>`;
-
+// ── barra de resumen compacta ─────────────────────────────────────────────────
 function renderResumen(prof, lista) {
+  const el = $(`#resumen-${prof}`);
+  if (!el) return;
   const completas = lista.filter(({ a }) => a.ganancia != null);
   const rentables = completas.filter(({ a }) => a.ganancia > 0);
   const mejorGan  = completas.reduce((m, x) => (!m || x.a.ganancia > m.a.ganancia ? x : m), null);
-  const mejorMar  = completas.reduce((m, x) =>
-    (x.a.margen != null && (!m || x.a.margen > m.a.margen) ? x : m), null);
-  $(`#resumen-${prof}`).innerHTML = [
-    cardHtml(lista.length, "recetas visibles", "c-prof"),
-    cardHtml(completas.length, "con todos los precios"),
-    cardHtml(rentables.length, "con ganancia", rentables.length > 0 ? "c-ok" : ""),
-    mejorGan ? cardHtml(formatPrecio(mejorGan.a.ganancia), `mayor ganancia · ${mejorGan.r.name_es}`, "c-ok") : cardHtml("—", "mayor ganancia"),
-    mejorMar ? cardHtml(formatPorcentaje(mejorMar.a.margen), `mejor margen · ${mejorMar.r.name_es}`, "c-ok") : cardHtml("—", "mejor margen"),
-  ].join("");
+
+  if (!lista.length) { el.textContent = ""; return; }
+
+  const partes = [`<span class="res-total">${lista.length} recetas</span>`];
+  if (completas.length) partes.push(`<span class="res-sep">·</span><span>${completas.length} con precios</span>`);
+  if (rentables.length) partes.push(`<span class="res-sep">·</span><span class="res-ok">${rentables.length} rentables</span>`);
+  if (mejorGan) partes.push(`<span class="res-sep">·</span><span class="res-ok">mejor ganancia: <b>${formatPrecio(mejorGan.a.ganancia)}</b> — ${esc(mejorGan.r.name_es)}</span>`);
+  el.innerHTML = partes.join("");
 }
 
 // ── filtrado ──────────────────────────────────────────────────────────────────
@@ -501,14 +517,14 @@ function estadoTexto(r, a) {
   let s;
   if (a.faltanPrecios.length) {
     const n = a.faltanPrecios.length;
-    s = `<span class="estado-falta">❓ ${n} ingrediente${n > 1 ? "s" : ""} sin precio</span>`;
+    s = `<span class="estado-falta">Sin precio (${n})</span>`;
   } else if (a.sinPrecioVenta) {
-    s = `<span class="estado-venta">🏷️ Falta precio de venta</span>`;
+    s = `<span class="estado-venta">Sin precio de venta</span>`;
   } else {
-    s = `<span class="estado-ok">✅ Lista</span>`;
+    s = `<span class="estado-ok">Lista</span>`;
   }
   if (r.verification.status !== "verificado")
-    s += `<span class="estado-rev" title="${esc(r.verification.notes.join(" "))}">⚠️ ${VERIF[r.verification.status]}</span>`;
+    s += `<span class="estado-rev" title="${esc(r.verification.notes.join(" "))}"> · ${VERIF[r.verification.status]}</span>`;
   return s;
 }
 
@@ -547,22 +563,22 @@ function filaReceta({ r, a, aCompra, aCraft }, prof) {
     (cambio === "Changed from Classic" ? `<span class="badge-cambio badge-cambiado">Cambiado</span>` : "");
 
   const esResaltada = ui.resaltada.prof === prof && ui.resaltada.id === r.id;
+  const catLabel = esc(CATEGORIAS[r.category] || r.category || "");
   const filas = [
     `<tr class="fila-receta${abierta ? " abierta" : ""}${a.ganancia > 0 ? " rentable" : a.ganancia < 0 ? " perdida" : ""}${esResaltada ? " resaltada" : ""}"
         data-id="${r.id}" data-prof="${prof}">
       <td>${flecha}<span class="nombre-es">${esc(r.name_es)}${badges}</span>
-          <span class="nombre-en">${esc(r.name_en)} · ${esc(CATEGORIAS[r.category] || r.category)}</span></td>
+          <span class="fila-meta">${esc(r.name_en)} · ${catLabel}</span></td>
       <td class="num">${habilidadBase(r) || "—"}</td>
       <td class="num costo-dual-cell">${htmlCostoDual(aCompra, aCraft)}</td>
       <td class="num">${inputPrecio(claveVenta, valorVenta)}${unidades}</td>
       <td class="num ${claseGan(a.ganancia)}">${a.ganancia == null ? "—" : formatPrecio(a.ganancia)}</td>
       <td class="num ${claseGan(a.margen)}">${formatPorcentaje(a.margen)}</td>
-      <td class="num ${claseGan(a.roi)}">${formatPorcentaje(a.roi)}</td>
       <td>${estadoTexto(r, a)}</td>
     </tr>`,
   ];
   if (abierta)
-    filas.push(`<tr class="tr-detalle"><td colspan="8">${detalleReceta(r, a, aCompra, aCraft)}</td></tr>`);
+    filas.push(`<tr class="tr-detalle"><td colspan="7">${detalleReceta(r, a, aCompra, aCraft)}</td></tr>`);
   return filas.join("");
 }
 
@@ -729,14 +745,29 @@ function detalleReceta(r, a, aCompra, aCraft) {
 // ── render de pestaña de profesión ────────────────────────────────────────────
 function renderProfTab(prof) {
   renderChips(prof);
-  renderMateriales(prof);
   const lista = recetasFiltradas(prof);
+  renderMateriales(prof, lista);
   renderResumen(prof, lista);
 
   const tbody = $(`.tabla-recetas[data-prof="${prof}"] tbody`);
-  tbody.innerHTML = lista.length
-    ? lista.map((x) => filaReceta(x, prof)).join("")
-    : `<tr><td colspan="8" class="vacio">No hay recetas con esos filtros.</td></tr>`;
+  if (lista.length) {
+    tbody.innerHTML = lista.map((x) => filaReceta(x, prof)).join("");
+  } else {
+    const q = ui.qs[prof] || "";
+    const hayFiltros = q || ui.cats[prof] || ui.skills[prof] || ui.ok[prof] || ui.gana[prof];
+    tbody.innerHTML = `<tr><td colspan="7" class="vacio-estado">${
+      hayFiltros
+        ? `<span>Sin recetas que coincidan con los filtros actuales.</span>`
+        : `<div class="guia-inicio">
+            <h3>Cómo usar la calculadora</h3>
+            <ol>
+              <li><strong>Paso 1 — Precios de materiales:</strong> En el panel izquierdo, escribe cuánto cuesta cada ingrediente en la Casa de Subastas.</li>
+              <li><strong>Paso 2 — Precio de venta:</strong> En la columna "Precio de venta" de cada receta, escribe por cuánto vendes el producto.</li>
+              <li><strong>Paso 3 — Analiza:</strong> La tabla muestra automáticamente el costo (comprando vs. crafteando intermedios), la ganancia y el margen. Haz clic en una receta para ver el desglose completo.</li>
+            </ol>
+          </div>`
+    }</td></tr>`;
+  }
 
   // ordenación visual en cabeceras
   const thead = $(`.tabla-recetas[data-prof="${prof}"] thead`);
@@ -914,13 +945,28 @@ function iniciarEventos() {
     if (e.key === "Enter" && e.target.matches?.("input[data-key]")) e.target.blur();
   });
 
-  // Click en chips de categoría
-  document.addEventListener("click", (e) => {
-    const chip = e.target.closest(".chip[data-prof][data-cat]");
-    if (chip) {
-      ui.cats[chip.dataset.prof] = chip.dataset.cat;
-      setTimeout(render, 0);
+  // Cambio en select de categoría
+  document.addEventListener("change", (e) => {
+    for (const p of ALL_PROFS) {
+      if (e.target.id === `cat-sel-${p}`) {
+        ui.cats[p] = e.target.value;
+        setTimeout(render, 0);
+        return;
+      }
     }
+  });
+
+  // Toggle panel de filtros avanzados
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".btn-filtros[id^='btn-filtros-']");
+    if (!btn) return;
+    const panelId = btn.getAttribute("aria-controls");
+    const panel   = document.getElementById(panelId);
+    if (!panel) return;
+    const abierto = !panel.hidden;
+    panel.hidden  = abierto;
+    btn.setAttribute("aria-expanded", String(!abierto));
+    btn.textContent = !abierto ? "Filtros ▴" : "Filtros ▾";
   });
 
   // Click en receta del panel de uso → resaltar en tabla, cambiar pestaña si hace falta

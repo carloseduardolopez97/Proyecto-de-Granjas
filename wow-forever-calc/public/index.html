@@ -4,93 +4,92 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>⚗️ Calculadora WoW: Forever</title>
+  <title>Calculadora WoW: Forever</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
 
 <header class="cabecera">
-  <div class="cabecera-logo">
-    <h1>⚗️ <span class="marca">WoW: Forever</span> — Calculadora de recetas</h1>
-    <p class="cabecera-sub" id="sub-datos">Cargando datos…</p>
+  <div class="cabecera-izq">
+    <span class="cabecera-titulo">WoW: Forever — Calculadora de recetas</span>
+    <span class="cabecera-sub" id="sub-datos">Cargando…</span>
   </div>
-  <label class="comision-label" title="Casa de tu facción: 5% · Casa neutral Blackwater: 15% · No aplica a encantamientos ni comida">
-    🏛️ Comisión de subasta
-    <span class="comision-row">
+  <div class="cabecera-der">
+    <label class="comision-label" title="Facción: 5% · Blackwater neutral: 15%">
+      Comisión
       <input id="f-comision" type="number" min="0" max="100" step="0.5" value="5" />%
-    </span>
-  </label>
-  <div class="cabecera-acciones">
-    <button id="btn-csv"      title="Exportar recetas como CSV">📊 CSV</button>
-    <button id="btn-exportar" title="Guardar precios en un archivo">💾 Guardar</button>
-    <label  class="btn-archivo" title="Cargar precios desde archivo">📂 Cargar<input id="inp-importar" type="file" accept="application/json" hidden /></label>
-    <button id="btn-reset" class="btn-peligro" title="Borrar todos los precios">🗑️</button>
+    </label>
+    <div class="cabecera-acciones">
+      <button id="btn-csv"      title="Exportar CSV">CSV</button>
+      <button id="btn-exportar" title="Guardar precios">Guardar</button>
+      <label  class="btn-archivo" title="Cargar precios">Cargar<input id="inp-importar" type="file" accept="application/json" hidden /></label>
+      <button id="btn-reset" class="btn-peligro" title="Borrar todos los precios">Borrar</button>
+    </div>
   </div>
 </header>
 
 <nav class="nav-tabs" role="tablist" aria-label="Profesiones">
   <div class="nav-tabs-izq">
-    <button role="tab" data-tab="tailoring"  aria-selected="true"  class="tab-btn tab-tai">
-      <span class="tab-emoji">🧵</span><span class="tab-label">Sastrería</span>
-      <span class="tab-badge" id="badge-tailoring">—</span>
+    <button role="tab" data-tab="tailoring"     aria-selected="true"  class="tab-btn tab-tai">
+      Sastrería <span class="tab-badge" id="badge-tailoring"></span>
     </button>
-    <button role="tab" data-tab="enchanting" aria-selected="false" class="tab-btn tab-enc">
-      <span class="tab-emoji">✨</span><span class="tab-label">Encantamiento</span>
-      <span class="tab-badge" id="badge-enchanting">—</span>
+    <button role="tab" data-tab="enchanting"    aria-selected="false" class="tab-btn tab-enc">
+      Encantamiento <span class="tab-badge" id="badge-enchanting"></span>
     </button>
     <button role="tab" data-tab="cooking"       aria-selected="false" class="tab-btn tab-cook">
-      <span class="tab-emoji">🍖</span><span class="tab-label">Cocina</span>
-      <span class="tab-badge" id="badge-cooking">—</span>
+      Cocina <span class="tab-badge" id="badge-cooking"></span>
     </button>
     <button role="tab" data-tab="blacksmithing" aria-selected="false" class="tab-btn tab-bs">
-      <span class="tab-emoji">⚒️</span><span class="tab-label">Herrería</span>
-      <span class="tab-badge" id="badge-blacksmithing">—</span>
+      Herrería <span class="tab-badge" id="badge-blacksmithing"></span>
     </button>
     <button role="tab" data-tab="mining"        aria-selected="false" class="tab-btn tab-mine">
-      <span class="tab-emoji">⛏️</span><span class="tab-label">Minería</span>
-      <span class="tab-badge" id="badge-mining">—</span>
+      Minería <span class="tab-badge" id="badge-mining"></span>
     </button>
   </div>
   <div class="nav-tabs-der">
-    <button role="tab" data-tab="fuentes" aria-selected="false" class="tab-btn tab-util">ℹ️ Fuentes</button>
+    <button role="tab" data-tab="fuentes" aria-selected="false" class="tab-btn tab-util">Fuentes</button>
   </div>
 </nav>
 
 <main>
 
-  <!-- 🧵 SASTRERÍA -->
+  <!-- SASTRERÍA -->
   <section id="tab-tailoring" class="tab-content">
     <div class="prof-layout">
       <aside class="mat-sidebar" id="mat-sidebar-tailoring">
         <div class="mat-sidebar-hdr">
-          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-titulo">Materiales</span>
           <span class="mat-prog" id="mat-prog-tailoring"></span>
         </div>
         <div class="mat-sidebar-filtro">
-          <input type="search" id="mat-q-tailoring" class="buscador buscador-sm" placeholder="🔍 Buscar en todos los oficios…" />
+          <input type="search" id="mat-q-tailoring" class="buscador buscador-sm" placeholder="Buscar ingrediente…" />
         </div>
         <div class="mat-body" id="mat-body-tailoring"></div>
       </aside>
       <div class="recetas-main">
-        <div id="chips-tailoring" class="chips-row"></div>
-        <div class="barra-filtros">
-          <input id="q-tailoring" type="search" class="buscador" placeholder="🔍  Buscar receta…" />
-          <label class="filtro-num">Hab. máx.<input id="skill-tailoring" type="number" min="1" max="400" /></label>
-          <label class="filtro-check"><input id="ok-tailoring"   type="checkbox" /> ✅ Solo completas</label>
-          <label class="filtro-check"><input id="gana-tailoring" type="checkbox" /> 📈 Solo rentables</label>
+        <div class="barra-principal">
+          <input id="q-tailoring" type="search" class="buscador buscador-main" placeholder="Buscar receta…" />
+          <button class="btn-filtros" id="btn-filtros-tailoring" aria-expanded="false" aria-controls="filtros-tailoring">Filtros ▾</button>
         </div>
-        <div id="resumen-tailoring" class="resumen-cards"></div>
+        <div class="filtros-panel" id="filtros-tailoring" hidden>
+          <label class="filtro-num">Hab. máx. <input id="skill-tailoring" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-tailoring"   type="checkbox" /> Solo completas</label>
+          <label class="filtro-check"><input id="gana-tailoring" type="checkbox" /> Solo rentables</label>
+          <label class="filtro-num">Categoría
+            <select id="cat-sel-tailoring"></select>
+          </label>
+        </div>
+        <div id="resumen-tailoring" class="resumen-bar"></div>
         <div class="tabla-wrap">
           <table class="tabla-recetas" data-prof="tailoring">
             <thead><tr>
-              <th data-sort="nombre" class="th-nombre">🧵 Receta</th>
-              <th data-sort="skill" class="num">Hab.</th>
-              <th data-sort="costo" class="num">💰 Costo · 🛒comprar / ⚒️craftear</th>
-              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
-              <th data-sort="ganancia" class="num">📈 Ganancia</th>
-              <th data-sort="margen" class="num">Margen</th>
-              <th data-sort="roi" class="num">ROI</th>
+              <th data-sort="nombre" class="th-nombre">Receta</th>
+              <th data-sort="skill"    class="num">Hab.</th>
+              <th data-sort="costo"    class="num">Costo · Comprar / Craftear</th>
+              <th data-sort="venta"    class="num">Precio de venta</th>
+              <th data-sort="ganancia" class="num">Ganancia</th>
+              <th data-sort="margen"   class="num">Margen</th>
               <th class="th-estado">Estado</th>
             </tr></thead>
             <tbody></tbody>
@@ -100,38 +99,42 @@
     </div>
   </section>
 
-  <!-- ✨ ENCANTAMIENTO -->
+  <!-- ENCANTAMIENTO -->
   <section id="tab-enchanting" class="tab-content" hidden>
     <div class="prof-layout">
       <aside class="mat-sidebar" id="mat-sidebar-enchanting">
         <div class="mat-sidebar-hdr">
-          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-titulo">Materiales</span>
           <span class="mat-prog" id="mat-prog-enchanting"></span>
         </div>
         <div class="mat-sidebar-filtro">
-          <input type="search" id="mat-q-enchanting" class="buscador buscador-sm" placeholder="🔍 Buscar en todos los oficios…" />
+          <input type="search" id="mat-q-enchanting" class="buscador buscador-sm" placeholder="Buscar ingrediente…" />
         </div>
         <div class="mat-body" id="mat-body-enchanting"></div>
       </aside>
       <div class="recetas-main">
-        <div id="chips-enchanting" class="chips-row"></div>
-        <div class="barra-filtros">
-          <input id="q-enchanting" type="search" class="buscador" placeholder="🔍  Buscar encantamiento…" />
-          <label class="filtro-num">Hab. máx.<input id="skill-enchanting" type="number" min="1" max="400" /></label>
-          <label class="filtro-check"><input id="ok-enchanting"   type="checkbox" /> ✅ Solo completas</label>
-          <label class="filtro-check"><input id="gana-enchanting" type="checkbox" /> 📈 Solo rentables</label>
+        <div class="barra-principal">
+          <input id="q-enchanting" type="search" class="buscador buscador-main" placeholder="Buscar encantamiento…" />
+          <button class="btn-filtros" id="btn-filtros-enchanting" aria-expanded="false" aria-controls="filtros-enchanting">Filtros ▾</button>
         </div>
-        <div id="resumen-enchanting" class="resumen-cards"></div>
+        <div class="filtros-panel" id="filtros-enchanting" hidden>
+          <label class="filtro-num">Hab. máx. <input id="skill-enchanting" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-enchanting"   type="checkbox" /> Solo completas</label>
+          <label class="filtro-check"><input id="gana-enchanting" type="checkbox" /> Solo rentables</label>
+          <label class="filtro-num">Categoría
+            <select id="cat-sel-enchanting"></select>
+          </label>
+        </div>
+        <div id="resumen-enchanting" class="resumen-bar"></div>
         <div class="tabla-wrap">
           <table class="tabla-recetas" data-prof="enchanting">
             <thead><tr>
-              <th data-sort="nombre" class="th-nombre">✨ Encantamiento</th>
-              <th data-sort="skill" class="num">Hab.</th>
-              <th data-sort="costo" class="num">💰 Costo · 🛒comprar / ⚒️craftear</th>
-              <th data-sort="venta" class="num">🏷️ Precio servicio</th>
-              <th data-sort="ganancia" class="num">📈 Ganancia</th>
-              <th data-sort="margen" class="num">Margen</th>
-              <th data-sort="roi" class="num">ROI</th>
+              <th data-sort="nombre" class="th-nombre">Encantamiento</th>
+              <th data-sort="skill"    class="num">Hab.</th>
+              <th data-sort="costo"    class="num">Costo · Comprar / Craftear</th>
+              <th data-sort="venta"    class="num">Precio servicio</th>
+              <th data-sort="ganancia" class="num">Ganancia</th>
+              <th data-sort="margen"   class="num">Margen</th>
               <th class="th-estado">Estado</th>
             </tr></thead>
             <tbody></tbody>
@@ -141,38 +144,42 @@
     </div>
   </section>
 
-  <!-- 🍖 COCINA -->
+  <!-- COCINA -->
   <section id="tab-cooking" class="tab-content" hidden>
     <div class="prof-layout">
       <aside class="mat-sidebar" id="mat-sidebar-cooking">
         <div class="mat-sidebar-hdr">
-          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-titulo">Materiales</span>
           <span class="mat-prog" id="mat-prog-cooking"></span>
         </div>
         <div class="mat-sidebar-filtro">
-          <input type="search" id="mat-q-cooking" class="buscador buscador-sm" placeholder="🔍 Buscar en todos los oficios…" />
+          <input type="search" id="mat-q-cooking" class="buscador buscador-sm" placeholder="Buscar ingrediente…" />
         </div>
         <div class="mat-body" id="mat-body-cooking"></div>
       </aside>
       <div class="recetas-main">
-        <div id="chips-cooking" class="chips-row"></div>
-        <div class="barra-filtros">
-          <input id="q-cooking" type="search" class="buscador" placeholder="🔍  Buscar receta de cocina…" />
-          <label class="filtro-num">Hab. máx.<input id="skill-cooking" type="number" min="1" max="400" /></label>
-          <label class="filtro-check"><input id="ok-cooking"   type="checkbox" /> ✅ Solo completas</label>
-          <label class="filtro-check"><input id="gana-cooking" type="checkbox" /> 📈 Solo rentables</label>
+        <div class="barra-principal">
+          <input id="q-cooking" type="search" class="buscador buscador-main" placeholder="Buscar receta de cocina…" />
+          <button class="btn-filtros" id="btn-filtros-cooking" aria-expanded="false" aria-controls="filtros-cooking">Filtros ▾</button>
         </div>
-        <div id="resumen-cooking" class="resumen-cards"></div>
+        <div class="filtros-panel" id="filtros-cooking" hidden>
+          <label class="filtro-num">Hab. máx. <input id="skill-cooking" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-cooking"   type="checkbox" /> Solo completas</label>
+          <label class="filtro-check"><input id="gana-cooking" type="checkbox" /> Solo rentables</label>
+          <label class="filtro-num">Categoría
+            <select id="cat-sel-cooking"></select>
+          </label>
+        </div>
+        <div id="resumen-cooking" class="resumen-bar"></div>
         <div class="tabla-wrap">
           <table class="tabla-recetas" data-prof="cooking">
             <thead><tr>
-              <th data-sort="nombre" class="th-nombre">🍖 Receta de cocina</th>
-              <th data-sort="skill" class="num">Hab.</th>
-              <th data-sort="costo" class="num">💰 Costo · 🛒comprar / ⚒️craftear</th>
-              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
-              <th data-sort="ganancia" class="num">📈 Ganancia</th>
-              <th data-sort="margen" class="num">Margen</th>
-              <th data-sort="roi" class="num">ROI</th>
+              <th data-sort="nombre" class="th-nombre">Receta</th>
+              <th data-sort="skill"    class="num">Hab.</th>
+              <th data-sort="costo"    class="num">Costo · Comprar / Craftear</th>
+              <th data-sort="venta"    class="num">Precio de venta</th>
+              <th data-sort="ganancia" class="num">Ganancia</th>
+              <th data-sort="margen"   class="num">Margen</th>
               <th class="th-estado">Estado</th>
             </tr></thead>
             <tbody></tbody>
@@ -182,38 +189,42 @@
     </div>
   </section>
 
-  <!-- ⚒️ HERRERÍA -->
+  <!-- HERRERÍA -->
   <section id="tab-blacksmithing" class="tab-content" hidden>
     <div class="prof-layout">
       <aside class="mat-sidebar" id="mat-sidebar-blacksmithing">
         <div class="mat-sidebar-hdr">
-          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-titulo">Materiales</span>
           <span class="mat-prog" id="mat-prog-blacksmithing"></span>
         </div>
         <div class="mat-sidebar-filtro">
-          <input type="search" id="mat-q-blacksmithing" class="buscador buscador-sm" placeholder="🔍 Buscar en todos los oficios…" />
+          <input type="search" id="mat-q-blacksmithing" class="buscador buscador-sm" placeholder="Buscar ingrediente…" />
         </div>
         <div class="mat-body" id="mat-body-blacksmithing"></div>
       </aside>
       <div class="recetas-main">
-        <div id="chips-blacksmithing" class="chips-row"></div>
-        <div class="barra-filtros">
-          <input id="q-blacksmithing" type="search" class="buscador" placeholder="🔍  Buscar receta de herrería…" />
-          <label class="filtro-num">Hab. máx.<input id="skill-blacksmithing" type="number" min="1" max="400" /></label>
-          <label class="filtro-check"><input id="ok-blacksmithing"   type="checkbox" /> ✅ Solo completas</label>
-          <label class="filtro-check"><input id="gana-blacksmithing" type="checkbox" /> 📈 Solo rentables</label>
+        <div class="barra-principal">
+          <input id="q-blacksmithing" type="search" class="buscador buscador-main" placeholder="Buscar receta de herrería…" />
+          <button class="btn-filtros" id="btn-filtros-blacksmithing" aria-expanded="false" aria-controls="filtros-blacksmithing">Filtros ▾</button>
         </div>
-        <div id="resumen-blacksmithing" class="resumen-cards"></div>
+        <div class="filtros-panel" id="filtros-blacksmithing" hidden>
+          <label class="filtro-num">Hab. máx. <input id="skill-blacksmithing" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-blacksmithing"   type="checkbox" /> Solo completas</label>
+          <label class="filtro-check"><input id="gana-blacksmithing" type="checkbox" /> Solo rentables</label>
+          <label class="filtro-num">Categoría
+            <select id="cat-sel-blacksmithing"></select>
+          </label>
+        </div>
+        <div id="resumen-blacksmithing" class="resumen-bar"></div>
         <div class="tabla-wrap">
           <table class="tabla-recetas" data-prof="blacksmithing">
             <thead><tr>
-              <th data-sort="nombre" class="th-nombre">⚒️ Receta de herrería</th>
-              <th data-sort="skill" class="num">Hab.</th>
-              <th data-sort="costo" class="num">💰 Costo · 🛒comprar / ⚒️craftear</th>
-              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
-              <th data-sort="ganancia" class="num">📈 Ganancia</th>
-              <th data-sort="margen" class="num">Margen</th>
-              <th data-sort="roi" class="num">ROI</th>
+              <th data-sort="nombre" class="th-nombre">Receta</th>
+              <th data-sort="skill"    class="num">Hab.</th>
+              <th data-sort="costo"    class="num">Costo · Comprar / Craftear</th>
+              <th data-sort="venta"    class="num">Precio de venta</th>
+              <th data-sort="ganancia" class="num">Ganancia</th>
+              <th data-sort="margen"   class="num">Margen</th>
               <th class="th-estado">Estado</th>
             </tr></thead>
             <tbody></tbody>
@@ -223,38 +234,42 @@
     </div>
   </section>
 
-  <!-- ⛏️ MINERÍA -->
+  <!-- MINERÍA -->
   <section id="tab-mining" class="tab-content" hidden>
     <div class="prof-layout">
       <aside class="mat-sidebar" id="mat-sidebar-mining">
         <div class="mat-sidebar-hdr">
-          <span class="mat-titulo">🌿 Materias primas &amp; ingredientes</span>
+          <span class="mat-titulo">Materiales</span>
           <span class="mat-prog" id="mat-prog-mining"></span>
         </div>
         <div class="mat-sidebar-filtro">
-          <input type="search" id="mat-q-mining" class="buscador buscador-sm" placeholder="🔍 Buscar en todos los oficios…" />
+          <input type="search" id="mat-q-mining" class="buscador buscador-sm" placeholder="Buscar ingrediente…" />
         </div>
         <div class="mat-body" id="mat-body-mining"></div>
       </aside>
       <div class="recetas-main">
-        <div id="chips-mining" class="chips-row"></div>
-        <div class="barra-filtros">
-          <input id="q-mining" type="search" class="buscador" placeholder="🔍  Buscar receta de minería…" />
-          <label class="filtro-num">Hab. máx.<input id="skill-mining" type="number" min="1" max="400" /></label>
-          <label class="filtro-check"><input id="ok-mining"   type="checkbox" /> ✅ Solo completas</label>
-          <label class="filtro-check"><input id="gana-mining" type="checkbox" /> 📈 Solo rentables</label>
+        <div class="barra-principal">
+          <input id="q-mining" type="search" class="buscador buscador-main" placeholder="Buscar receta de minería…" />
+          <button class="btn-filtros" id="btn-filtros-mining" aria-expanded="false" aria-controls="filtros-mining">Filtros ▾</button>
         </div>
-        <div id="resumen-mining" class="resumen-cards"></div>
+        <div class="filtros-panel" id="filtros-mining" hidden>
+          <label class="filtro-num">Hab. máx. <input id="skill-mining" type="number" min="1" max="400" /></label>
+          <label class="filtro-check"><input id="ok-mining"   type="checkbox" /> Solo completas</label>
+          <label class="filtro-check"><input id="gana-mining" type="checkbox" /> Solo rentables</label>
+          <label class="filtro-num">Categoría
+            <select id="cat-sel-mining"></select>
+          </label>
+        </div>
+        <div id="resumen-mining" class="resumen-bar"></div>
         <div class="tabla-wrap">
           <table class="tabla-recetas" data-prof="mining">
             <thead><tr>
-              <th data-sort="nombre" class="th-nombre">⛏️ Receta de minería</th>
-              <th data-sort="skill" class="num">Hab.</th>
-              <th data-sort="costo" class="num">💰 Costo · 🛒comprar / ⚒️craftear</th>
-              <th data-sort="venta" class="num">🏷️ Precio de venta</th>
-              <th data-sort="ganancia" class="num">📈 Ganancia</th>
-              <th data-sort="margen" class="num">Margen</th>
-              <th data-sort="roi" class="num">ROI</th>
+              <th data-sort="nombre" class="th-nombre">Receta</th>
+              <th data-sort="skill"    class="num">Hab.</th>
+              <th data-sort="costo"    class="num">Costo · Comprar / Craftear</th>
+              <th data-sort="venta"    class="num">Precio de venta</th>
+              <th data-sort="ganancia" class="num">Ganancia</th>
+              <th data-sort="margen"   class="num">Margen</th>
               <th class="th-estado">Estado</th>
             </tr></thead>
             <tbody></tbody>
@@ -264,10 +279,10 @@
     </div>
   </section>
 
-  <!-- ℹ️ FUENTES -->
+  <!-- FUENTES -->
   <section id="tab-fuentes" class="tab-content" hidden></section>
 
 </main>
-<script type="module" src="app.js?v=11"></script>
+<script type="module" src="app.js?v=12"></script>
 </body>
 </html>
